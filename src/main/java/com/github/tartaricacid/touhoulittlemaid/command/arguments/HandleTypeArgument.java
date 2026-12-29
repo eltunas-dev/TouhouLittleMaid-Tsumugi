@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.command.arguments;
 
+import net.minecraft.commands.suggestions.SuggestLiteralString;
 import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -24,11 +25,7 @@ public final class HandleTypeArgument {
     }
 
     public static RequiredArgumentBuilder<CommandSourceStack, String> argument(String name) {
-        return Commands.argument(name, StringArgument.word()).suggests((context, builder) -> {
-            String typed = builder.getRemainingLowerCase();
-            HANDLE_TYPES.stream().filter(type -> type.startsWith(typed)).forEach(builder::suggest);
-            return builder.buildFuture();
-        });
+        return Commands.argument(name, StringArgument.word()).suggests(SuggestLiteralString.suggestLiteral(HANDLE_TYPES.toArray(String[]::new)));
     }
 
     public static String getType(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
