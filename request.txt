@@ -1,2 +1,13 @@
-schema
-data data/minecraft/advancement/recipes/misc/stick.json
+schema v
+data data/minecraft/loot_table/blocks/red_bed.json
+data data/minecraft/loot_table/chests/simple_dungeon.json
+data data/minecraft/advancement/adventure/kill_a_mob.json
+data data/minecraft/advancement/nether/distract_piglin.json
+sig net.minecraft.advancements.AdvancementRewards
+sig net.minecraft.client.renderer.item.ClientItem$Properties
+sig net.minecraft.world.level.storage.loot.LootPool
+sig net.minecraft.world.level.storage.loot.LootTable CODEC|Codec|codec
+code net.minecraft.world.level.storage.loot.LootPool lambda.static
+code net.minecraft.world.level.storage.loot.functions.LootItemFunctions static \{\}
+code net.minecraft.client.renderer.item.ClientItem$Properties lambda.static
+code net.minecraft.advancements.AdvancementRewards lambda.static

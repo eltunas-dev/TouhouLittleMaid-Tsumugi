@@ -38,3 +38,9 @@ for root in ('mod/src/main/generated','mod/src/main/resources'):
                     for key in out[c]:
                         if key not in V[c] and (k,c,key) not in seen:
                             seen.add((k,c,key)); print('KEY?',k,c,key[0]+':'+key[1],'=',ex[(c,)+key][:110],'|',p.name,'| vanilla:',sorted(x[0]+':'+x[1] for x in V[c])[:14])
+if len(sys.argv)>1:
+    print('======VANILLA')
+    for k in ('data/%s/loot_table/','data/%s/advancement/'):
+        V,E=van[k]
+        for c in sorted(V):
+            if any(w in c for w in ('survives','block_state_prop','entity_prop','enchant_rand','set_count','set_damage','set_comp','all_of','advancement_reward','trigger=minecraft:player_killed_entity','thrown_item','item_modifier','sequence')): print(k[7:12],c,{x[0]+':'+x[1]:E[(c,)+x][:130] for x in V[c]})
