@@ -1,7 +1,2 @@
-sig net.minecraft.server.permissions.PermissionProviderCheck
-find PermissionPredicates
-sig net.fabricmc.fabric.api.permission.v1.PermissionPredicates
-sig net.minecraft.commands.Commands ermission
-code net.minecraft.commands.Commands hasPermission
-sig net.minecraft.server.permissions.PermissionCheck$AlwaysPass
-find server/permissions/PermissionCheck
+find [Pp]ermission
+code net.minecraft.commands.arguments.PermissionCheckNope
