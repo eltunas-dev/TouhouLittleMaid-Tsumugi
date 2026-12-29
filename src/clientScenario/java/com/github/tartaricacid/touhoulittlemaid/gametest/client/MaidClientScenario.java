@@ -74,6 +74,15 @@ public class MaidClientScenario implements FabricClientGameTest {
             context.waitTicks(40);
             step("maid", () -> shot(context, "world_maid"));
 
+            step("chat key", () -> {
+                context.getInput().pressKey(options -> options.keyChat);
+                context.waitTicks(3);
+                String shown = context.computeOnClient(client -> String.valueOf(client.gui.screen()));
+                check(shown.contains("ChatScreen") && !shown.contains("touhoulittlemaid"), "the chat key opened " + shown);
+                context.setScreen(() -> null);
+                context.waitTicks(2);
+            });
+
             step("skins", () -> {
                 List<String> ids = context.computeOnClient(client -> CustomPackLoader.MAID_MODELS.getModelIdSet().stream().sorted().toList());
                 for (int i = 0; i < ids.size(); i++) {
@@ -102,6 +111,17 @@ public class MaidClientScenario implements FabricClientGameTest {
 
             step("model gui", () -> screen(context, "model_gui", client -> new MaidModelGui(clientMaid(client))));
             step("ai chat gui", () -> screen(context, "ai_chat", client -> new AIChatScreen(clientMaid(client))));
+
+            step("spanish", () -> {
+                context.runOnClient(client -> {
+                    client.options.languageCode = "es_es";
+                    client.getLanguageManager().setSelected("es_es");
+                    client.reloadResourcePacks();
+                });
+                context.waitTicks(200);
+                openMenu(context, world, maid -> {
+                }, TabIndex.MAID_CONFIG, "spanish");
+            });
 
             step("furniture", () -> {
                 world.getServer().runOnServer(server -> {

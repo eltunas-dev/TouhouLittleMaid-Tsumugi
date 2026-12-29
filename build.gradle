@@ -260,6 +260,12 @@ dependencies {
         implementation fabricApi.module("fabric-client-gametest-api-v1", project.fabric_version)
     }
 
+    productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    productionRuntimeMods "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forge_config_api_port_version}"
+    if (withClientTests) {
+        productionRuntimeMods fabricApi.module("fabric-client-gametest-api-v1", project.fabric_version)
+    }
+
     compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
     annotationProcessor 'com.google.code.findbugs:jsr305:3.0.2'
 
@@ -388,6 +394,25 @@ shadowJar {
 
 assemble {
     dependsOn shadowJar
+}
+
+// Starts the packaged JAR outside the development environment, with only its required mods next to it.
+if (withClientTests) {
+    tasks.register('productionClient', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+        mods.setFrom(shadowJar, configurations.productionRuntimeMods)
+        jvmArgs.add('-Dfabric.client.gametest')
+        runDir = layout.buildDirectory.dir('client-scenario')
+        useXVFB = true
+    }
+}
+if (withGameTests) {
+    tasks.register('productionServer', net.fabricmc.loom.task.prod.ServerProductionRunTask) {
+        mods.setFrom(shadowJar, configurations.productionRuntimeMods)
+        installerVersion = '2.0.1'
+        loaderVersion = project.loader_version
+        jvmArgs.add('-Dfabric-api.gametest')
+        runDir = layout.buildDirectory.dir('gametest')
+    }
 }
 
 tasks.compileJava {

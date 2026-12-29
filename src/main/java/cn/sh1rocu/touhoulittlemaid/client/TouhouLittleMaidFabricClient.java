@@ -32,7 +32,6 @@ import net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEve
 import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
-import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.Event;
 
 import static cn.sh1rocu.touhoulittlemaid.TouhouLittleMaidFabric.LOW;
@@ -75,7 +74,6 @@ public class TouhouLittleMaidFabricClient implements ClientModInitializer {
         LevelRenderEvents.COLLECT_SUBMITS.register(CompassRenderEvent::onRender);
         LevelRenderEvents.COLLECT_SUBMITS.register(MaidAreaRenderEvent::onRender);
         InteractMaidEvent.CALLBACK.register(UseNameTagEvent::onInteractClient);
-        ServerPlayerEvents.JOIN.register(PlayerLoggedInNotice::onEnterGame);
         PlaySoundEvent.CALLBACK.register(MaidSoundFreqEvent::onPlaySoundEvent);
         PlaySoundSourceEvent.CALLBACK.register(PlayMaidSoundEvent::onPlaySoundSource);
         KeyInputCallback.EVENT.register(PressAIChatKeyEvent::onOpenConfig);
