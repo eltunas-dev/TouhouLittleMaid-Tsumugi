@@ -1,38 +1,22 @@
-sig com.mojang.blaze3d.Blaze3D
-sig net.minecraft.commands.Commands ermission
-code net.minecraft.commands.Commands hasPermission
-sig net.minecraft.server.permissions.PermissionCheck$Require
-sig net.minecraft.server.permissions.LevelBasedPermissionSet
-code net.minecraft.commands.arguments.ParticleArgument parse\(|readParticle
-sig net.minecraft.commands.arguments.ParticleArgument
-code net.minecraft.world.level.pathfinder.WalkNodeEvaluator getPathTypeFromState|getPathTypeStatic
-codeold net.minecraft.world.level.pathfinder.WalkNodeEvaluator getPathTypeFromState
-code net.minecraft.world.entity.player.Inventory placeItemBackInInventory
-code net.minecraft.world.entity.player.Player ItemEntity.drop
-code net.minecraft.world.entity.LivingEntity ^.*ItemEntity.drop
-sig net.minecraft.client.gui.screens.inventory.CraftingScreen
-sig net.minecraft.world.inventory.InventoryMenu
-sig net.minecraft.world.inventory.ResultSlot
-sig net.minecraft.world.inventory.FurnaceResultSlot
-code net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity getLootContext|createLootContext
-sig net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity
-sig net.minecraft.world.level.block.entity.BaseContainerBlockEntity ootC
-find LootContextParamSets$
-sig net.minecraft.world.level.storage.loot.LootParams$Builder
-sig net.minecraft.world.level.storage.loot.LootContext$Builder
-code net.minecraft.world.level.block.entity.BlockEntity getLootContext
-sig net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
-code net.minecraft.core.component.TypedEntityData type
-sig net.minecraft.world.item.component.TypedEntityData
-sig net.minecraft.client.gui.components.inventory.SlotWidget
-sig net.minecraft.client.gui.GuiGraphicsExtractor blitTiledSprite|preedit
-sig net.minecraft.util.valueproviders.IntProvider
-find UniformInt$
-sig net.minecraft.world.level.block.BaseEntityBlock
-code net.minecraft.world.entity.LivingEntity knockback
-sig net.minecraft.world.level.block.BedBlock getMap
-code net.minecraft.world.level.block.Blocks lambda.*[Bb]ed
-sig net.minecraft.world.item.DyeColor olor
-sig net.minecraft.world.level.material.MapColor static.*(PINK|DyeColor|Color)
-sig net.minecraft.world.level.material.FluidState
-sig net.minecraft.client.gui.components.toasts.ToastManager NOPE
+sig net.minecraft.sounds.SoundEvents WOOL|GLASS_BR|GENERIC_DRINK
+sig net.minecraft.world.level.block.sounds.BlockSoundSets WOOL|GLASS
+sig net.minecraft.world.level.block.sounds.BlockSoundSet
+sig net.minecraft.client.core.registries.BuiltInClientRegistries
+sig net.minecraft.client.renderer.special.SpecialModelRenderers
+sig net.neoforged.fml.config.ModConfig$Type
+code net.minecraft.world.entity.LivingEntity (void )?(baseTick|aiStep|tick)\(
+sig net.minecraft.world.entity.SwingState
+code net.minecraft.world.entity.LivingEntity swing\(|getSwingAnimation|isSwinging|getCurrentSwing
+sig net.minecraft.world.level.block.state.StateHolder
+code net.minecraft.client.renderer.entity.EntityRenderers createEntityRenderers|validate|register
+sig net.minecraft.util.ColorCollection
+find ColorCollection$
+sig net.minecraft.world.item.component.Consumable
+sig net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager
+sig net.minecraft.core.registries.BuiltInRegistries (MENU|LOOT)
+sig net.minecraft.world.entity.item.ItemEntity vuln
+sig net.minecraft.world.entity.Entity vuln|markHurt|syncVel
+sig net.minecraft.commands.ParseContext
+code net.minecraft.client.gui.screens.social.EntityPortraitWidget extractEntityInInventoryFollowsMouse
+sig net.minecraft.client.renderer.SubmitNodeCollector
+sig net.minecraft.client.renderer.OrderedSubmitNodeCollector
