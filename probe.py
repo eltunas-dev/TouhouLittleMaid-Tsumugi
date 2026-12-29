@@ -29,6 +29,11 @@ if os.path.exists('request.txt'):
         l=l.strip()
         if not l: continue
         k=l.split(); print('\n#### '+l)
+        if k[0]=='schema':
+            subprocess.run('git fetch -q --depth 1 origin port/26.4.1-fabric && git worktree add -f mod FETCH_HEAD >/dev/null 2>&1',shell=True)
+            r=subprocess.run(['python3','schema.py'],capture_output=True,text=True); print(r.stdout[:60000],r.stderr[-1500:]); continue
+        if k[0]=='data':
+            print(zipfile.ZipFile('jars/mc-26.4.1.jar').read(k[1]).decode()[:1500]); continue
         if k[0]=='find':
             print('\n'.join(sorted(c for c in idx['26.4.1'] if re.search(k[1],c)))[:6000]); continue
         v=V[0] if k[0].endswith('old') else V[1]

@@ -1,2 +1,2 @@
-sig net.minecraft.world.entity.animal.parrot.Parrot MOB_SOUND|IMITATE
-code net.minecraft.world.entity.animal.parrot.Parrot static \{\}|lambda.static
+schema
+data data/minecraft/advancement/recipes/misc/stick.json
