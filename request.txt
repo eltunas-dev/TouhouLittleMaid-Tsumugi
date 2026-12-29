@@ -1,4 +1,3 @@
-sig net.minecraft.commands.arguments.BooleanArgument
-sig net.minecraft.commands.arguments.FloatArgument
-sig net.minecraft.commands.arguments.IntegerArgument
-sig net.minecraft.commands.arguments.StringArgument
+find [Ss]uggestion(Provider|Type|s?)$
+sig net.minecraft.commands.synchronization.SuggestionProviders
+find commands/.*[Ss]uggest
