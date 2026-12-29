@@ -1,16 +1,38 @@
-find /(PlayerRenderState|LevelExtractor|AvatarRenderState|KeyEvent|MouseButtonEvent)$
-sig net/minecraft/client/input/KeyEvent
-sig net/minecraft/client/input/MouseButtonEvent
-sig net/minecraft/client/KeyMapping
-sig com/mojang/blaze3d/platform/InputConstants (PRESS|RELEASE|REPEAT|MOUSE_BUTTON_LEFT|KEY_C|KEY_X|KEY_ENTER|KEY_RETURN|KEY_UP|KEY_DOWN|KEY_ESCAPE|KEYCODE_ESC|KEY_NUMPAD|getKey)\b
-sig com/mojang/blaze3d/platform/InputConstants$Type
-sig net/minecraft/client/renderer/extract/LevelExtractor (extract|submit)
-sig net/minecraft/world/level/block/sounds/BlockSoundSets  (WOOD|STONE|MUD|GRASS|EMPTY)\b
-sig net/minecraft/client/KeyboardHandler
-sig net/fabricmc/fabric/api/tag/convention/v2/ConventionalItemTags SHOVEL
-sig net/minecraft/tags/ItemTags SHOVEL
-sig net/minecraft/client/gui/screens/inventory/AbstractContainerScreen
-sig net/minecraft/client/gui/components/AbstractWidget
-sig net/minecraft/client/gui/components/Renderable
-sig net/minecraft/client/gui/components/AbstractButton
-sig net/minecraft/client/gui/components/events/GuiEventListener
+sig net.minecraft.world.inventory.Slot$Section
+find /Prediction$
+find InputConstants$
+sig net.minecraft.world.level.block.sounds.BlockSoundSets WOOD|STONE|GRASS|MUD|WOOL|GLASS
+sig net.minecraft.world.level.block.sounds.BlockSoundSet
+find EntityTypes$
+find EntityRenderersRegistry|EntityRendererRegistry|MenuScreenRegistry|BlockEntityRendererRegistry|BlockEntityRendererFactories|SpecialModelRendererRegistry|MenuScreensRegistry
+sig net.minecraft.world.item.SpawnEggItem
+sig net.minecraft.world.item.Item$Properties
+sig net.minecraft.client.renderer.OrderedSubmitNodeCollector
+find Fuel
+find Brewing
+sig net.minecraft.client.gui.Gui
+find /Hud$
+sig net.minecraft.util.Util$OS
+sig com.mojang.blaze3d.platform.Window
+sig net.minecraft.world.entity.LivingEntity$SwingDescription
+sig net.minecraft.world.item.component.SwingAnimation
+sig net.minecraft.commands.arguments.ParticleArgument readParticle
+sig net.minecraft.world.level.biome.MobSpawnSettings$SpawnerData
+find server/permissions/
+sig net.minecraft.server.permissions.PermissionCheck
+sig net.minecraft.server.permissions.Permissions
+sig net.minecraft.world.clock.ClockManager
+sig net.minecraft.network.codec.ByteBufCodecs fromCodec|registry
+sig net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase
+sig net.minecraft.world.level.block.state.BlockBehaviour$Properties
+sig net.minecraft.world.level.material.Fluid
+sig net.minecraft.client.Screenshot
+sig net.minecraft.client.renderer.GameRenderer RenderTarget
+sig net.minecraft.sounds.SoundEvents GENERIC_DRINK|UI_BUTTON
+sig net.minecraft.world.level.storage.loot.ValidationContext
+sig net.minecraft.world.level.storage.loot.LootContext
+sig net.minecraft.world.entity.Entity Invulnerable|isSame|syncVel
+sig net.minecraft.client.gui.screens.inventory.InventoryScreen
+code net.minecraft.client.gui.screens.inventory.InventoryScreen extractBackground
+sig net.minecraft.client.resources.language.I18n
+sig net.minecraft.core.TypedInstance
