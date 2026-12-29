@@ -275,6 +275,8 @@ dependencies {
 
     // JEI
     implementation "maven.modrinth:jei:${jei_version}"
+    // JEI 32.5 depends on MezzConfig, version id = 0.7.6 for Fabric 26.4
+    localRuntime "maven.modrinth:mezzconfig:KqcEYBc0"
     implementation "maven.modrinth:cloth-config:${cloth_config_version}"
     // EMI
     // compileOnly "maven.modrinth:emi:${emi_version}"
