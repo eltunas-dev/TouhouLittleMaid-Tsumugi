@@ -1,10 +1,2 @@
-code net.minecraft.client.multiplayer.ClientLevel BreakingBlock
-sig net.minecraft.client.multiplayer.ClientLevel Break|HitEffect|crack|destroy
-codeold net.minecraft.client.multiplayer.ClientLevel addBreakingBlockEffect
-code net.minecraft.world.entity.animal.parrot.Parrot imitate|Silent
-codeold net.minecraft.world.entity.animal.parrot.Parrot imitateNearbyMobs
-sig net.minecraft.world.level.NaturalSpawner mobsAt
-sigold net.minecraft.world.level.NaturalSpawner mobsAt
-code net.minecraft.world.level.block.FarmlandBlock fallOn
-codeold net.minecraft.world.level.block.FarmlandBlock fallOn
-sig net.minecraft.world.level.storage.loot.parameters.LootContextParamSets REGISTRY|register|CODEC|KEY
+sig net.minecraft.world.entity.animal.parrot.Parrot MOB_SOUND|IMITATE
+code net.minecraft.world.entity.animal.parrot.Parrot static \{\}|lambda.static
