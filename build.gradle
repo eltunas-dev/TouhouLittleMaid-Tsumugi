@@ -31,6 +31,9 @@ loom {
             name = "Client Scenario"
             vmArg "-Dfabric.client.gametest"
             runDir "build/client-scenario"
+            if (project.hasProperty('auditMixins')) {
+                vmArg "-Dmixin.debug.countInjections=true"
+            }
         }
         // 专服联机测试用的客户端。必须与 runServer 分开 runDir：两者都用 run/ 时，
         // 正在运行的服务器锁住 run/.fabric/processedMods/*.jar，客户端重映射 mod 时删不掉，
@@ -53,7 +56,11 @@ repositories {
     }
     // mavenLocal 为本机仓库
     mavenLocal()
-    mavenCentral()
+    mavenCentral {
+        content {
+            excludeGroup "maven.modrinth"
+        }
+    }
     maven {
         name = 'ParchmentMC'
         url = 'https://maven.parchmentmc.org'
@@ -407,6 +414,16 @@ processResources {
         doLast {
             def meta = new File(destinationDir, 'fabric.mod.json')
             def json = new groovy.json.JsonSlurper().parse(meta)
+            if (project.hasProperty('auditMixins')) {
+                json.entrypoints['preLaunch'] = ['com.github.tartaricacid.touhoulittlemaid.gametest.client.MixinAudit']
+                for (name in ['touhou_little_maid.mixins.json', 'touhou_little_maid_fabric.mixins.json']) {
+                    def file = new File(destinationDir, name)
+                    def config = new groovy.json.JsonSlurper().parse(file)
+                    config.required = false
+                    config.injectors.defaultRequire = 0
+                    file.setText(groovy.json.JsonOutput.toJson(config), 'UTF-8')
+                }
+            }
             json.entrypoints['fabric-client-gametest'] = ['com.github.tartaricacid.touhoulittlemaid.gametest.client.MaidClientScenario']
             meta.setText(groovy.json.JsonOutput.toJson(json), 'UTF-8')
         }
