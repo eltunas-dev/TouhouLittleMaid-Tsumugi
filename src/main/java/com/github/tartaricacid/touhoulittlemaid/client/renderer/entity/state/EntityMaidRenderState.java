@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.client.renderer.entity.state;
 
+import com.github.tartaricacid.touhoulittlemaid.util.SwingUtil;
 import com.github.tartaricacid.touhoulittlemaid.api.animation.IAnimation;
 import cn.sh1rocu.touhoulittlemaid.util.neoforge.ClientHooks;
 import com.github.tartaricacid.touhoulittlemaid.api.backpack.IMaidBackpack;
@@ -295,7 +296,7 @@ public class EntityMaidRenderState extends HumanoidRenderState {
     private static void extractBehaviorState(EntityMaid maid, EntityMaidRenderState state) {
         state.playerVehicle = maid.getVehicle() instanceof Player;
         state.sitting = maid.isMaidInSittingPose();
-        state.swingTime = maid.swingTime;
+        state.swingTime = SwingUtil.getSwingTime(maid);
         state.sleeping = maid.isSleeping();
         state.begging = maid.isBegging();
         state.swingingArms = maid.isSwingingArms();

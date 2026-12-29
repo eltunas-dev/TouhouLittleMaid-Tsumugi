@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.util;
 
+import net.minecraft.world.level.block.Blocks;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,13 +34,18 @@ public final class TeleportHelper {
         }
     }
 
+    /** BlockState#blocksMotion was removed in 26.4 */
+    private static boolean blocksMotion(BlockState state) {
+        return state.isSolid() && !state.is(Blocks.COBWEB) && !state.is(Blocks.BAMBOO_SAPLING);
+    }
+
     private static boolean teleport(EntityMaid maid, double x, double y, double z) {
         BlockPos.MutableBlockPos blockPos = new BlockPos.MutableBlockPos(x, y, z);
-        while (blockPos.getY() > maid.level.getMinY() && !maid.level.getBlockState(blockPos).blocksMotion()) {
+        while (blockPos.getY() > maid.level.getMinY() && !blocksMotion(maid.level.getBlockState(blockPos))) {
             blockPos.move(Direction.DOWN);
         }
         BlockState blockState = maid.level.getBlockState(blockPos);
-        boolean isMotion = blockState.blocksMotion();
+        boolean isMotion = blocksMotion(blockState);
         boolean isWater = blockState.getFluidState().is(FluidTags.WATER);
         if (isMotion && !isWater) {
             boolean teleportIsSuccess = maid.randomTeleport(x, y, z, true);

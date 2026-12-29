@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.client.gui.entity.maid;
 
+import com.github.tartaricacid.touhoulittlemaid.client.gui.InventoryEntityRender;
 import cn.sh1rocu.touhoulittlemaid.mixin.accessor.ScreenAccessor;
 import com.github.tartaricacid.touhoulittlemaid.TouhouLittleMaid;
 import com.github.tartaricacid.touhoulittlemaid.api.client.gui.ITooltipButton;
@@ -35,7 +36,6 @@ import net.minecraft.SharedConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.resources.language.I18n;
@@ -183,7 +183,7 @@ public abstract class AbstractMaidContainerGui<T extends AbstractMaidContainer> 
         MaidContainerGuiEvent.RENDER.invoker().onRender(new MaidContainerGuiEvent.Render(this, leftPos, topPos,
                 this.eventAddButtons, graphics, mouseX, mouseY, partialTicks));
         // 确保 Tooltip 是最后渲染的
-        this.extractTooltip(graphics, mouseX, mouseY);
+        this.extractMaidTooltip(graphics, mouseX, mouseY);
         MaidContainerGuiEvent.TOOLTIP.invoker().onTooltip(new MaidContainerGuiEvent.Tooltip(this, leftPos, topPos,
                 this.eventAddButtons, graphics, mouseX, mouseY, partialTicks));
     }
@@ -253,10 +253,8 @@ public abstract class AbstractMaidContainerGui<T extends AbstractMaidContainer> 
         this.drawSideTabGui(graphics, a, mouseX, mouseY);
     }
 
-    @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int x, int y) {
+    protected void extractMaidTooltip(GuiGraphicsExtractor graphics, int x, int y) {
         graphics.pose().pushMatrix();
-        super.extractTooltip(graphics, x, y);
         renderTransTooltip(home, graphics, x, y, "gui.touhou_little_maid.button.home");
         renderTransTooltip(pick, graphics, x, y, "gui.touhou_little_maid.button.pickup");
         renderTransTooltip(ride, graphics, x, y, "gui.touhou_little_maid.button.maid_riding_set");
@@ -320,9 +318,9 @@ public abstract class AbstractMaidContainerGui<T extends AbstractMaidContainer> 
         this.addRenderableWidget(pageUp);
         this.addRenderableWidget(pageDown);
         this.addRenderableWidget(pageClose);
-        pageUp.visible = TASK_LIST_OPEN;
-        pageDown.visible = TASK_LIST_OPEN;
-        pageClose.visible = TASK_LIST_OPEN;
+        pageUp.setVisible(TASK_LIST_OPEN);
+        pageDown.setVisible(TASK_LIST_OPEN);
+        pageClose.setVisible(TASK_LIST_OPEN);
     }
 
     private void taskPageUp() {
@@ -374,7 +372,7 @@ public abstract class AbstractMaidContainerGui<T extends AbstractMaidContainer> 
                 b -> taskButtonPressed(maidTask, enable[0]),
                 getTaskTooltips(maidTask, enable[0], enableConditionDesc), Component.empty());
         this.addRenderableWidget(button);
-        button.visible = TASK_LIST_OPEN;
+        button.setVisible(TASK_LIST_OPEN);
     }
 
     // 用于开放切换任务时对当前 GUI 的操作
@@ -569,7 +567,7 @@ public abstract class AbstractMaidContainerGui<T extends AbstractMaidContainer> 
     }
 
     private void drawMaidCharacter(GuiGraphicsExtractor graphics, int x, int y) {
-        InventoryScreen.extractEntityInInventoryFollowsMouse(
+        InventoryEntityRender.extractEntityInInventoryFollowsMouse(
                 graphics,
                 leftPos + 6,
                 topPos + 12,

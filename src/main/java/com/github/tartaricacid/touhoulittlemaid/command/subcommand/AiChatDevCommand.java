@@ -1,5 +1,7 @@
 package com.github.tartaricacid.touhoulittlemaid.command.subcommand;
 
+import net.minecraft.server.permissions.Permissions;
+import net.minecraft.server.permissions.PermissionCheck;
 import com.github.tartaricacid.touhoulittlemaid.TouhouLittleMaid;
 import com.github.tartaricacid.touhoulittlemaid.ai.manager.entity.ChatClientInfo;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
@@ -47,7 +49,7 @@ public final class AiChatDevCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         return LiteralArgumentBuilder.<CommandSourceStack>literal(NAME)
                 // 1.21.11：CommandSourceStack.hasPermission(int) 已移除，用 Commands.hasPermission(PermissionCheck)
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
                 .then(RequiredArgumentBuilder.<CommandSourceStack, net.minecraft.commands.arguments.selector.EntitySelector>
                                 argument(MAID, EntityArgument.entity())
                         .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument(LANGUAGE, StringArgumentType.word())

@@ -120,9 +120,8 @@ public class ItemBoardState extends Item {
     // 客户端执行），与 origin 在 common 类里 import Screen 的 client-in-common 形态一致。
     @Environment(EnvType.CLIENT)
     private static boolean tlm$hasShiftDown() {
-        var window = net.minecraft.client.Minecraft.getInstance().getWindow();
-        return com.mojang.blaze3d.platform.InputConstants.isKeyDown(window, com.mojang.blaze3d.platform.InputConstants.KEY_LSHIFT)
-                || com.mojang.blaze3d.platform.InputConstants.isKeyDown(window, com.mojang.blaze3d.platform.InputConstants.KEY_RSHIFT);
+        return com.mojang.blaze3d.platform.InputConstants.isKeyDown(com.mojang.blaze3d.platform.InputConstants.KEY_LSHIFT)
+                || com.mojang.blaze3d.platform.InputConstants.isKeyDown(com.mojang.blaze3d.platform.InputConstants.KEY_RSHIFT);
     }
 
     public record BoardStateInfo(String data, String description, String author) {

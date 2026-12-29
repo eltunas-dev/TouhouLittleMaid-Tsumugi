@@ -299,7 +299,7 @@ public class MenuIntegration {
             OpenAIConfigPacket.sendToServer();
             return;
         }
-        ScreenUtil.setScreen(AIChatSettingsHubScreen.openSTTConfig(minecraft.screen));
+        ScreenUtil.setScreen(AIChatSettingsHubScreen.openSTTConfig(ScreenUtil.getScreen()));
     }
 
     /** 个人配置的落盘：写本机 TOML，与世界规则那半的 session 攒改动完全不同。 */

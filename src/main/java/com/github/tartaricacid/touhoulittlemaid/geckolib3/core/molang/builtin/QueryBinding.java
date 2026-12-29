@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.geckolib3.core.molang.builtin;
 
+import com.github.tartaricacid.touhoulittlemaid.util.ClampUtil;
 import com.github.tartaricacid.touhoulittlemaid.client.animation.gecko.molang.functions.Rot2Camera;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import com.github.tartaricacid.touhoulittlemaid.geckolib3.core.molang.binding.ContextBinding;
@@ -59,7 +60,7 @@ public class QueryBinding extends ContextBinding {
         var("head_y_rotation", ctx -> ctx.data().headPitch);
         var("moon_phase", ctx ->  ctx.mc().gameRenderer.mainCamera().attributeProbe().getValue(EnvironmentAttributes.MOON_PHASE, ctx.animationEvent().getPartialTick()));
         var("time_of_day", ctx -> ctx.level().dimensionType().defaultClock().map(clock ->
-                MolangUtils.normalizeTime(ctx.level().clockManager().getTotalTicks(clock))).orElseGet(() -> 0f));
+                MolangUtils.normalizeTime(ctx.level().clockManager().getInstance(clock).totalTicks())).orElseGet(() -> 0f));
         var("time_stamp", ctx -> ctx.level().getGameTime());
         var("delta_time", ctx -> ctx.animatableEntity().getStateTracker().getRenderTickDelta() / 20);
 
@@ -184,9 +185,9 @@ public class QueryBinding extends ContextBinding {
         float d3 = Mth.sin(f * (MathUtil.PI / 180F));
         float d4 = (-Mth.cos(f * (MathUtil.PI / 180F)));
         float f1 = d1 * 10.0F;
-        f1 = Mth.clamp(f1, -6.0F, 32.0F);
+        f1 = ClampUtil.clamp(f1, -6.0F, 32.0F);
         float f2 = (d0 * d3 + d2 * d4) * 100.0F;
-        f2 = Mth.clamp(f2, 0.0F, 150.0F);
+        f2 = ClampUtil.clamp(f2, 0.0F, 150.0F);
         if (f2 < 0.0F) {
             f2 = 0.0F;
         }
@@ -197,6 +198,6 @@ public class QueryBinding extends ContextBinding {
             f1 += 25.0F;
         }
 
-        return Mth.clamp((6.0F + f2 / 2.0F + f1) / 108, 0, 1);
+        return ClampUtil.clamp((6.0F + f2 / 2.0F + f1) / 108, 0, 1);
     }
 }

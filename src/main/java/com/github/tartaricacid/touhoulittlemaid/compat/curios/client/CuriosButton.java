@@ -49,7 +49,7 @@ public class CuriosButton extends Button implements ITooltipButton {
         int i = vOffset;
         if (!this.isActive()) {
             i = vOffset + yDiff * 2;
-        } else if (this.isHoveredOrFocused()) {
+        } else if (this.isHighlighted()) {
             i = vOffset + yDiff;
         }
 

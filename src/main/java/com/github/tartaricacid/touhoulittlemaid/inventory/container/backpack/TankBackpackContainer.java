@@ -70,7 +70,7 @@ public class TankBackpackContainer extends MaidMainContainer {
 
     public static class TankInputSlot extends Slot {
         public TankInputSlot(Container container, int slot, int pX, int pY) {
-            super(container, slot, pX, pY);
+            super(container, slot, pX, pY, Slot.Section.INPUT);
         }
 
         @Override
@@ -87,7 +87,7 @@ public class TankBackpackContainer extends MaidMainContainer {
 
     public static class TankOutputSlot extends Slot {
         public TankOutputSlot(Container container, int slot, int pX, int pY) {
-            super(container, slot, pX, pY);
+            super(container, slot, pX, pY, Slot.Section.RESULT);
         }
 
         @Override

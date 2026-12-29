@@ -26,7 +26,7 @@ public class SideButton extends Button {
             graphics.fillGradient(this.getX(), this.getY(), this.getX() + 2,
                     this.getY() + this.height, 0xff_55ff55, 0xff_55ff55);
         }
-        if (this.isHoveredOrFocused() || isSelect) {
+        if (this.isHighlighted() || isSelect) {
             graphics.fillGradient(this.getX(), this.getY(), this.getX() + this.width,
                     this.getY() + this.height, 0x2f_F3EFE0, 0x2f_F3EFE0);
         }

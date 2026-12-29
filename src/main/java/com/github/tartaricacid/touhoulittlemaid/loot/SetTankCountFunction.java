@@ -1,5 +1,8 @@
 package com.github.tartaricacid.touhoulittlemaid.loot;
 
+import java.util.Optional;
+import net.minecraft.world.level.storage.loot.ValidationContext;
+import net.minecraft.core.Holder;
 import com.github.tartaricacid.touhoulittlemaid.entity.backpack.data.TankBackpackData;
 import com.github.tartaricacid.touhoulittlemaid.init.InitDataComponent;
 import com.mojang.serialization.Codec;
@@ -24,7 +27,6 @@ import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
 
 import static com.github.tartaricacid.touhoulittlemaid.init.InitDataComponent.TANK_BACKPACK_TAG;
 
@@ -45,8 +47,8 @@ public class SetTankCountFunction extends LootItemConditionalFunction {
     private final Identifier fluidId;
     private final long count;
 
-    public SetTankCountFunction(List<LootItemCondition> predicates, Identifier fluidId, long count) {
-        super(predicates);
+    public SetTankCountFunction(Optional<Holder<LootItemCondition>> condition, Identifier fluidId, long count) {
+        super(condition);
         this.fluidId = fluidId;
         this.count = count;
     }
@@ -76,6 +78,10 @@ public class SetTankCountFunction extends LootItemConditionalFunction {
         }
     }
 
+    @Override
+    protected void validateCustom(ValidationContext context) {
+    }
+
     public static class Builder extends LootItemConditionalFunction.Builder<SetTankCountFunction.Builder> {
         private final Fluid fluid;
         private final int bucketCount;
@@ -93,7 +99,7 @@ public class SetTankCountFunction extends LootItemConditionalFunction {
         @Override
         public @NotNull LootItemFunction build() {
             Identifier key = BuiltInRegistries.FLUID.getKey(fluid);
-            return new SetTankCountFunction(this.getConditions(), key, bucketCount * FluidConstants.BUCKET);
+            return new SetTankCountFunction(this.getCondition(), key, bucketCount * FluidConstants.BUCKET);
         }
     }
 }

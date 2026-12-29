@@ -57,7 +57,7 @@ public final class ClientLocalChat {
         // 与 addClientSystemMessage（SYSTEM_CLIENT）。**后者正是本方法要的语义**——
         // 这行字是本机自己打的提示，不是任何人发来的消息。两者只差 source 标记，渲染相同，
         // 都不记聊天日志（logSystemMessage 在 ChatListener 里，不在这条路上）。
-        minecraft.gui.getChat().addClientSystemMessage(message);
+        minecraft.gui.hud.getChat().addClientSystemMessage(message);
         // 无障碍不能因为绕过 ChatListener 就丢掉
         minecraft.getNarrator().saySystemChatQueued(message);
     }

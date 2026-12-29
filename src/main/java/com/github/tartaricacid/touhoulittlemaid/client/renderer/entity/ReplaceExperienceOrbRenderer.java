@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.client.renderer.entity;
 
+import com.github.tartaricacid.touhoulittlemaid.util.ClampUtil;
 import com.github.tartaricacid.touhoulittlemaid.config.subconfig.VanillaConfig;
 import com.github.tartaricacid.touhoulittlemaid.util.IdentifierUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -46,7 +47,7 @@ public class ReplaceExperienceOrbRenderer extends EntityRenderer<ExperienceOrb, 
 
     @Override
     protected int getBlockLightLevel(ExperienceOrb orb, BlockPos pos) {
-        return Mth.clamp(super.getBlockLightLevel(orb, pos) + 7, 0, 15);
+        return ClampUtil.clamp(super.getBlockLightLevel(orb, pos) + 7, 0, 15);
     }
 
     @Override
@@ -66,7 +67,7 @@ public class ReplaceExperienceOrbRenderer extends EntityRenderer<ExperienceOrb, 
         float texV2 = (float) (icon / 4 * 16) / 64.0F;
         float texV1 = (float) (icon / 4 * 16 + 16) / 64.0F;
         poseStack.translate(0.0F, 0.1F, 0.0F);
-        poseStack.mulPose(camera.orientation);
+        poseStack.rotate(camera.orientation);
         poseStack.scale(0.3F, 0.3F, 0.3F);
         collector.submitCustomGeometry(poseStack, RENDER_TYPE, (pose, buffer) -> {
             vertex(buffer, pose, -0.5F, -0.25F, texU1, texV1, state.lightCoords);

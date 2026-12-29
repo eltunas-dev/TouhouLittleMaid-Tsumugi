@@ -72,8 +72,8 @@ public class TouhouLittleMaidFabricClient implements ClientModInitializer {
         RenderHandEvent.CALLBACK.register(CarryMaidHideArmEvent::onRenderHandEvent);
         ModConfigEvents.loading(TouhouLittleMaid.MOD_ID).register(ClientPackDownloadEvent::onLoadingConfig);
         ModConfigEvents.reloading(TouhouLittleMaid.MOD_ID).register(ClientPackDownloadEvent::onReloadingConfig);
-        LevelRenderEvents.AFTER_SOLID_FEATURES.register(CompassRenderEvent::onRender);
-        LevelRenderEvents.AFTER_SOLID_FEATURES.register(MaidAreaRenderEvent::onRender);
+        LevelRenderEvents.COLLECT_SUBMITS.register(CompassRenderEvent::onRender);
+        LevelRenderEvents.COLLECT_SUBMITS.register(MaidAreaRenderEvent::onRender);
         InteractMaidEvent.CALLBACK.register(UseNameTagEvent::onInteractClient);
         ServerPlayerEvents.JOIN.register(PlayerLoggedInNotice::onEnterGame);
         PlaySoundEvent.CALLBACK.register(MaidSoundFreqEvent::onPlaySoundEvent);
@@ -85,7 +85,7 @@ public class TouhouLittleMaidFabricClient implements ClientModInitializer {
         // 改由 HUD 层的 TrackerMarkerOverlay 承担（ClientSetupEvent 注册）
         ScreenEvents.AFTER_INIT.register(ShowOptifineScreen::showOptifineWarning);
 
-        LevelRenderEvents.AFTER_SOLID_FEATURES.register(WirelessIORenderEvent::onRender);
+        LevelRenderEvents.COLLECT_SUBMITS.register(WirelessIORenderEvent::onRender);
         ClientSetupEvent.onClientSetup();
         ClientSetupEvent.onRegisterGuiLayers();
         ClientTooltipComponentCallback.EVENT.register(InitClientTooltip::onRegisterClientTooltip);
@@ -96,7 +96,7 @@ public class TouhouLittleMaidFabricClient implements ClientModInitializer {
                 new com.github.tartaricacid.touhoulittlemaid.client.init.InitSpecialItemRender());
         InitEntitiesRender.onRegisterLayers();
         ClientEntityEvents.ENTITY_LOAD.register(EntityCacheUtil::onChangeDim);
-        LevelRenderEvents.AFTER_SOLID_FEATURES.register(DebugClientRenderEvent::onRender);
+        LevelRenderEvents.COLLECT_SUBMITS.register(DebugClientRenderEvent::onRender);
         ClientTickEvents.START_CLIENT_TICK.register(ClientTickEvent::onClientTick);
         ClientTickEvents.START_CLIENT_TICK.register(_ -> GifTexture.tickAll());
     }

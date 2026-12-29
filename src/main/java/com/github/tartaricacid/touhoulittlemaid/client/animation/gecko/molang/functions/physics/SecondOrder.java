@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.client.animation.gecko.molang.functions.physics;
 
+import com.github.tartaricacid.touhoulittlemaid.util.ClampUtil;
 import com.github.tartaricacid.touhoulittlemaid.geckolib3.core.util.MathUtil;
 import net.minecraft.util.Mth;
 
@@ -19,16 +20,16 @@ public class SecondOrder implements IPhysics {
 
     public SecondOrder(float input, float frequency, float coefficient, float response) {
         this.arg0 = input;
-        this.arg1 = Mth.clamp(frequency, 0, 5);
-        this.arg2 = Mth.clamp(coefficient, 0, 1);
+        this.arg1 = ClampUtil.clamp(frequency, 0, 5);
+        this.arg2 = ClampUtil.clamp(coefficient, 0, 1);
         this.arg3 = response;
     }
 
     @Override
     public void update(float timeStep) {
         float input = arg0;
-        float frequency = Mth.clamp(arg1, 0, 5);
-        float coefficient = Mth.clamp(arg2, 0, 1);
+        float frequency = ClampUtil.clamp(arg1, 0, 5);
+        float coefficient = ClampUtil.clamp(arg2, 0, 1);
         float response = arg3;
 
         float k1 = coefficient / MathUtil.PI / frequency;

@@ -1,5 +1,10 @@
 package com.github.tartaricacid.touhoulittlemaid.client.particle;
 
+import net.minecraft.nbt.TagParser;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.core.HolderLookup;
 import com.github.tartaricacid.touhoulittlemaid.geckolib3.core.molang.context.IContext;
 import com.github.tartaricacid.touhoulittlemaid.molang.runtime.ExecutionContext;
 import com.github.tartaricacid.touhoulittlemaid.molang.runtime.Function;
@@ -71,12 +76,18 @@ public class ParticleSpawner {
         return true;
     }
 
+    private static ParticleOptions parseParticle(String id, HolderLookup.Provider registries) throws CommandSyntaxException {
+        StringReader reader = new StringReader(id);
+        ParticleType<?> type = ParticleArgument.readParticleType(reader, registries.lookupOrThrow(Registries.PARTICLE_TYPE));
+        return ParticleArgument.readParticle(TagParser.create(NbtOps.INSTANCE), reader, type, registries);
+    }
+
     @SuppressWarnings("all")
     private static void spawnParticle(Entity entity, String id, Vector3d pos, Vector3d delta,
                                       double particleSpeed, int count, int particleLifeTime, boolean absPos, RandomSource random)
             throws CommandSyntaxException, ExecutionException {
         ParticleOptions particleOptions = PARTICLE_OPTIONS_CACHE.get(id, () ->
-                ParticleArgument.readParticle(new StringReader(id), entity.level().registryAccess()));
+                parseParticle(id, entity.level().registryAccess()));
         if (particleOptions == null) {
             return;
         }

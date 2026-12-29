@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.client.gui.entity.maid.ai;
 
+import net.minecraft.locale.Language;
 import cn.sh1rocu.touhoulittlemaid.mixin.accessor.ScreenAccessor;
 import com.github.tartaricacid.touhoulittlemaid.ai.manager.entity.ChatClientInfo;
 import com.github.tartaricacid.touhoulittlemaid.ai.manager.entity.MaidAIChatManager;
@@ -447,7 +448,7 @@ public class AIChatScreen extends Screen {
             return "—";
         }
         String key = "ai.touhou_little_maid.chat.site.%s.name".formatted(siteId);
-        return I18n.exists(key) ? I18n.get(key) : siteId;
+        return Language.getInstance().has(key) ? I18n.get(key) : siteId;
     }
 
     /** 系统语音这类站点没有「模型」可言，此时只显示站点名，而不是拼一个「 / *」出来 */

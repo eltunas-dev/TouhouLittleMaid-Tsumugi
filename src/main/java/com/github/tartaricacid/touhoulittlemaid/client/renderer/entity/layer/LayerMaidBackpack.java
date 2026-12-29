@@ -47,10 +47,7 @@ public class LayerMaidBackpack extends RenderLayer<EntityMaidRenderState, Entity
         var backpackModel = data.getBackpackModel();
         var backpackTexture = data.getBackpackTexture();
         if (backpackModel != null && backpackTexture != null) {
-            submitNode.submitModel(
-                    backpackModel, state, poseStack, RenderTypes.entityCutout(backpackTexture),
-                    state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, null
-            );
+            submitNode.submitModel(backpackModel, state, poseStack, RenderTypes.entityCutout(backpackTexture), state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
         }
         poseStack.popPose();
     }

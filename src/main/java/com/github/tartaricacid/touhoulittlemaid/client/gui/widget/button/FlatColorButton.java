@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.client.gui.widget.button;
 
+import com.github.tartaricacid.touhoulittlemaid.util.ClampUtil;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -61,7 +62,7 @@ public class FlatColorButton extends Button {
     }
 
     public FlatColorButton setTextTransform(float textScale, float textOffsetX, float textOffsetY) {
-        this.textScale = Mth.clamp(textScale, 0.5f, 2.0f);
+        this.textScale = ClampUtil.clamp(textScale, 0.5f, 2.0f);
         this.textOffsetX = textOffsetX;
         this.textOffsetY = textOffsetY;
         return this;
@@ -81,7 +82,7 @@ public class FlatColorButton extends Button {
         } else {
             graphics.fillGradient(this.getX(), this.getY(), this.getX() + this.width, this.getY() + this.height, 0xff_434242, 0xff_434242);
         }
-        if (this.isHoveredOrFocused()) {
+        if (this.isHighlighted()) {
             graphics.fillGradient(this.getX(), this.getY() + 1, this.getX() + 1, this.getY() + this.height - 1, 0xff_F3EFE0, 0xff_F3EFE0);
             graphics.fillGradient(this.getX(), this.getY(), this.getX() + this.width, this.getY() + 1, 0xff_F3EFE0, 0xff_F3EFE0);
             graphics.fillGradient(this.getX() + this.width - 1, this.getY() + 1, this.getX() + this.width, this.getY() + this.height - 1, 0xff_F3EFE0, 0xff_F3EFE0);

@@ -22,7 +22,6 @@ import com.github.tartaricacid.touhoulittlemaid.init.InitTrigger;
 import com.github.tartaricacid.touhoulittlemaid.item.ItemGohei;
 import com.github.tartaricacid.touhoulittlemaid.network.message.GomokuClientPackage;
 import com.github.tartaricacid.touhoulittlemaid.network.message.SpawnParticlePackage;
-import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -84,7 +83,6 @@ public class BlockGomoku extends BlockJoy implements IBoardGameBlock, IBlockExpl
     public static final VoxelShape RIGHT_DOWN = Block.box(0, 0, 0, 8, 2, 8);
     public static final VoxelShape RIGHT_DOWN_WITH_BOX = Shapes.or(RIGHT_DOWN, Block.box(0, 0, 9, 5, 4, 14));
 
-    private static final MapCodec<BlockGomoku> CODEC = simpleCodec(BlockGomoku::new);
 
     public BlockGomoku(Identifier id) {
         super(BlockBehaviour.Properties.of()
@@ -480,11 +478,6 @@ public class BlockGomoku extends BlockJoy implements IBoardGameBlock, IBlockExpl
             return new BlockEntityGomoku(pos, state);
         }
         return null;
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

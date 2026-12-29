@@ -70,7 +70,7 @@ public class TaskButton extends Button implements ITooltipButton {
     public void extractContents(GuiGraphicsExtractor graphics) {
         Minecraft minecraft = Minecraft.getInstance();
         int i = this.yTexStart;
-        if (this.isHoveredOrFocused()) {
+        if (this.isHighlighted()) {
             i += this.yDiffTex;
         }
         GuiTools.guiBlit(graphics, this.resourceLocation, this.getX(), this.getY(), this.xTexStart, i, this.width, this.height, this.textureWidth, this.textureHeight);

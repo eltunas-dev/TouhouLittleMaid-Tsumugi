@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.client.gui.entity.cache;
 
+import com.github.tartaricacid.touhoulittlemaid.client.gui.InventoryEntityRender;
 import com.github.tartaricacid.touhoulittlemaid.api.client.render.MaidRenderState;
 import com.github.tartaricacid.touhoulittlemaid.blockentity.BlockEntityModelSwitcher;
 import com.github.tartaricacid.touhoulittlemaid.client.gui.block.ModelSwitcherGui;
@@ -17,7 +18,6 @@ import com.github.tartaricacid.touhoulittlemaid.util.EntityCacheUtil;
 import com.github.tartaricacid.touhoulittlemaid.util.migrate.ScreenUtil;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntitySpawnReason;
 
@@ -102,7 +102,7 @@ public final class CacheIconManager {
                     }
                     int half = scaleModified / 2;
                     int yOffset = scaleModified * 6 / 5;
-                    InventoryScreen.extractEntityInInventoryFollowsMouse(
+                    InventoryEntityRender.extractEntityInInventoryFollowsMouse(
                             graphics,
                             posX,
                             posY - 3,
@@ -124,7 +124,7 @@ public final class CacheIconManager {
 
                     int half = scaleModified / 2;
                     int yOffset = scaleModified * 3 / 2;
-                    InventoryScreen.extractEntityInInventoryFollowsMouse(
+                    InventoryEntityRender.extractEntityInInventoryFollowsMouse(
                             graphics,
                             posX,
                             posY,

@@ -49,7 +49,7 @@ public class TouhouStateSwitchButton extends AbstractWidget {
             i += this.xDiffTex;
         }
 
-        if (this.isHoveredOrFocused()) {
+        if (this.isHighlighted()) {
             j += this.yDiffTex;
         }
 

@@ -1,5 +1,7 @@
 package com.github.tartaricacid.touhoulittlemaid.command;
 
+import net.minecraft.server.permissions.Permissions;
+import net.minecraft.server.permissions.PermissionCheck;
 import com.github.tartaricacid.touhoulittlemaid.command.subcommand.*;
 import com.github.tartaricacid.touhoulittlemaid.debug.command.MaidDebugCommand;
 import com.mojang.brigadier.CommandDispatcher;
@@ -12,7 +14,7 @@ import java.util.function.Predicate;
 public final class RootCommand {
     private static final String ROOT_NAME = "tlm";
     private static final Predicate<CommandSourceStack> GAME_MASTER =
-            Commands.hasPermission(Commands.LEVEL_GAMEMASTERS);
+            Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER));
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal(ROOT_NAME)

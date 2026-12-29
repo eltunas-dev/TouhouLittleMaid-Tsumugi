@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.entity.task;
 
+import com.github.tartaricacid.touhoulittlemaid.util.ClampUtil;
 import cn.sh1rocu.touhoulittlemaid.util.transfer.CombinedResourceHandler;
 import com.github.tartaricacid.touhoulittlemaid.util.IdentifierUtil;
 import com.github.tartaricacid.touhoulittlemaid.api.task.IRangedAttackTask;
@@ -103,8 +104,8 @@ public class TaskBowAttack implements IRangedAttackTask {
                 double z = target.getZ() - shooter.getZ();
                 // 依据距离调整箭速和不准确度
                 float distance = shooter.distanceTo(target);
-                float velocity = Mth.clamp(distance / 10f, 1.6f, 3.2f);
-                float inaccuracy = 1 - Mth.clamp(distance / 100f, 0, 0.9f);
+                float velocity = ClampUtil.clamp(distance / 10f, 1.6f, 3.2f);
+                float inaccuracy = 1 - ClampUtil.clamp(distance / 100f, 0, 0.9f);
                 // 射出的箭忽略重力，从而能让女仆百发百中
                 entityArrow.setNoGravity(true);
                 entityArrow.shoot(x, y, z, velocity, inaccuracy);

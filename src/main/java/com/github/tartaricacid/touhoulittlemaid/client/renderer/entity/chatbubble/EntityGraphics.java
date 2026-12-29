@@ -36,7 +36,11 @@ public class EntityGraphics {
     }
 
     public void fill(int minX, int minY, int maxX, int maxY, int z, int color) {
-        this.fill(RenderTypes.textBackground(), minX, minY, maxX, maxY, z, color);
+        this.poseStack.pushPose();
+        this.poseStack.translate(0, 0, z);
+        this.submitNode.submitTextBackground(this.poseStack, Math.min(minX, maxX), Math.min(minY, maxY),
+                Math.max(minX, maxX), Math.max(minY, maxY), color, Font.DisplayMode.NORMAL, this.packedLight);
+        this.poseStack.popPose();
     }
 
     public void fill(RenderType renderType, int minX, int minY, int maxX, int maxY, int color) {

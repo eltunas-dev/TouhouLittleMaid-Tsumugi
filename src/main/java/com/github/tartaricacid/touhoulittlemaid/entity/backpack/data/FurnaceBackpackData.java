@@ -1,5 +1,18 @@
 package com.github.tartaricacid.touhoulittlemaid.entity.backpack.data;
 
+import java.util.Optional;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
+import net.minecraft.world.item.component.CookingFuel;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.BlockPos;
+import com.github.tartaricacid.touhoulittlemaid.util.ClampUtil;
 import com.github.tartaricacid.touhoulittlemaid.api.backpack.IBackpackData;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import net.minecraft.nbt.CompoundTag;
@@ -44,6 +57,8 @@ public class FurnaceBackpackData extends SimpleContainer implements IBackpackDat
     private int cookingTotalTime;
     private final RecipeManager.CachedCheck<SingleRecipeInput, SmeltingRecipe> quickCheck;
     private final Level level;
+    private final EntityMaid maid;
+    private float speedMultiplier = 1.0F;
     private final ContainerData dataAccess = new ContainerData() {
         @Override
         public int get(int index) {
@@ -76,6 +91,7 @@ public class FurnaceBackpackData extends SimpleContainer implements IBackpackDat
         super(3);
         this.quickCheck = RecipeManager.createCheck(RecipeType.SMELTING);
         this.level = maid.level;
+        this.maid = maid;
     }
 
     @Override
@@ -121,6 +137,7 @@ public class FurnaceBackpackData extends SimpleContainer implements IBackpackDat
         // 计时字段必须在放置物品**之后**恢复：本类覆写的 setItem 会在输入槽内容变化时
         // 把 cookingProgress 清零，先读后放会让烧制进度每次重进世界都归零。
         this.litTime = tag.getIntOr("BurnTime", 0);
+        this.speedMultiplier = tag.getFloatOr("SpeedMultiplier", 1.0F);
         this.cookingProgress = tag.getIntOr("CookTime", 0);
         this.cookingTotalTime = tag.getIntOr("CookTimeTotal", 0);
         this.litDuration = this.getBurnDuration(this.getItem(FUEL_INDEX));
@@ -129,6 +146,7 @@ public class FurnaceBackpackData extends SimpleContainer implements IBackpackDat
     @Override
     public void save(CompoundTag tag, EntityMaid maid) {
         tag.putInt("BurnTime", this.litTime);
+        tag.putFloat("SpeedMultiplier", this.speedMultiplier);
         tag.putInt("CookTime", this.cookingProgress);
         tag.putInt("CookTimeTotal", this.cookingTotalTime);
         TagValueOutput itemsOutput = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, this.level.registryAccess());
@@ -170,6 +188,8 @@ public class FurnaceBackpackData extends SimpleContainer implements IBackpackDat
             if (!this.isLit() && this.canBurn(recipe, this, maxStackSize)) {
                 this.litTime = this.getBurnDuration(fuelItem);
                 this.litDuration = this.litTime;
+                this.speedMultiplier = this.getSpeedMultiplier(fuelItem);
+                this.cookingTotalTime = getTotalCookTime((ServerLevel) level);
                 // 如果此时点燃了，消耗燃料（26.1.2 idiom：shrink 后空则以 ItemStackTemplate 生成残留物，
                 // 比如熔岩桶烧完剩一个桶）
                 if (this.isLit() && fuelNotEmpty) {
@@ -202,7 +222,7 @@ public class FurnaceBackpackData extends SimpleContainer implements IBackpackDat
             }
         } else if (this.cookingProgress > 0) {
             // 什么，燃料不足，那就逐 tick 递减烧制进度
-            this.cookingProgress = Mth.clamp(this.cookingProgress - 2, 0, this.cookingTotalTime);
+            this.cookingProgress = ClampUtil.clamp(this.cookingProgress - 2, 0, this.cookingTotalTime);
         }
     }
 
@@ -234,7 +254,31 @@ public class FurnaceBackpackData extends SimpleContainer implements IBackpackDat
     }
 
     private int getBurnDuration(ItemStack fuel) {
-        return fuel.isEmpty() ? 0 : this.level.fuelValues().burnDuration(fuel);
+        if (fuel.isEmpty() || !(this.level instanceof ServerLevel serverLevel)) {
+            return 0;
+        }
+        return ResolvableInt.getFromItem(fuel, DataComponents.COOKING_FUEL, CookingFuel::burnTime, this.fuelContext(serverLevel), 0);
+    }
+
+    private float getSpeedMultiplier(ItemStack fuel) {
+        if (fuel.isEmpty() || !(this.level instanceof ServerLevel serverLevel)) {
+            return 1.0F;
+        }
+        return ResolvableFloat.getFromItem(fuel, DataComponents.COOKING_FUEL, CookingFuel::speedMultiplier, this.fuelContext(serverLevel), 1.0F);
+    }
+
+    /**
+     * 26.4 fuels are data driven and may depend on the block that burns them, so the backpack presents itself as a plain furnace.
+     */
+    private LootContext fuelContext(ServerLevel serverLevel) {
+        BlockPos pos = this.maid.blockPosition();
+        BlockState state = Blocks.FURNACE.defaultBlockState();
+        return new LootContext.Builder(new LootParams.Builder(serverLevel)
+                .withParameter(LootContextParams.BLOCK_STATE, state)
+                .withParameter(LootContextParams.BLOCK_ENTITY, new FurnaceBlockEntity(pos, state))
+                .withParameter(LootContextParams.ORIGIN, this.maid.position())
+                .withParameter(LootContextParams.CONTAINER, this)
+                .create(LootContextParamSets.CONTAINER_PROCESS)).create(Optional.empty());
     }
 
     private boolean canBurn(@Nullable SmeltingRecipe recipe, SimpleContainer container, int maxStackSize) {
@@ -292,7 +336,8 @@ public class FurnaceBackpackData extends SimpleContainer implements IBackpackDat
     }
 
     private int getTotalCookTime(ServerLevel level) {
-        return quickCheck.getRecipeFor(new SingleRecipeInput(this.getItem(INPUT_INDEX)), level)
+        int time = quickCheck.getRecipeFor(new SingleRecipeInput(this.getItem(INPUT_INDEX)), level)
                 .map(recipeHolder -> recipeHolder.value().cookingTime()).orElse(200);
+        return this.speedMultiplier > 0 ? Math.max(1, (int) Math.ceil(time / this.speedMultiplier)) : time;
     }
 }

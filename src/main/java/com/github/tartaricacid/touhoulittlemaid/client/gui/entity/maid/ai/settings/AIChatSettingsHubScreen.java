@@ -1,5 +1,7 @@
 package com.github.tartaricacid.touhoulittlemaid.client.gui.entity.maid.ai.settings;
 
+import cn.sh1rocu.touhoulittlemaid.mixin.accessor.ScreenAccessor;
+import net.minecraft.locale.Language;
 import com.github.tartaricacid.touhoulittlemaid.ai.manager.site.AvailableSites;
 import com.github.tartaricacid.touhoulittlemaid.ai.service.Site;
 import com.github.tartaricacid.touhoulittlemaid.ai.service.SupportModelSelect;
@@ -179,10 +181,17 @@ public abstract class AIChatSettingsHubScreen extends Screen {
         this.addRowLabel(y, text, null);
     }
 
+    /** 26.4 dropped Screen#addRenderableOnly; the renderable list itself is unchanged. */
+    protected void addRenderableOnly(Renderable renderable) {
+        ((ScreenAccessor) this).tlm$getRenderables().add(renderable);
+    }
+
     /** 带悬停说明的行首标签：紧凑标签装不下的解释性长文案（代理格式、继承语义）挂在这里 */
     protected void addRowLabel(int y, Component text, @Nullable Component tooltip) {
         int x = this.getContentX() + 2;
-        this.addRenderableOnly((Renderable) (graphics, mouseX, mouseY, partialTick) -> {
+        this.addRenderableOnly((Renderable) graphics -> {
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
             graphics.text(this.font, text, x, y + 6, 0xFFC6C6C6, false);
             if (tooltip != null && mouseX >= x && mouseX < x + LABEL_WIDTH
                     && mouseY >= y && mouseY < y + 20) {
@@ -250,7 +259,7 @@ public abstract class AIChatSettingsHubScreen extends Screen {
             this.init();
         });
         String tooltipKey = labelKey + ".tooltip";
-        if (I18n.exists(tooltipKey)) {
+        if (Language.getInstance().has(tooltipKey)) {
             button.setTooltip(Tooltip.create(Component.translatable(tooltipKey)));
         }
         return button;
@@ -285,7 +294,7 @@ public abstract class AIChatSettingsHubScreen extends Screen {
 
     protected static String siteDisplayName(String siteId) {
         String key = "ai.touhou_little_maid.chat.site.%s.name".formatted(siteId);
-        return I18n.exists(key) ? I18n.get(key) : siteId;
+        return Language.getInstance().has(key) ? I18n.get(key) : siteId;
     }
 
     protected static String pairLabel(List<SitePair> pairs, String siteId, String modelId, String builtinSiteId) {

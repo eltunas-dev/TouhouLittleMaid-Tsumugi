@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.client.gui.entity.maid.ai.editor;
 
+import com.github.tartaricacid.touhoulittlemaid.util.migrate.ScreenUtil;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import com.github.tartaricacid.touhoulittlemaid.client.ClientLocalChat;
@@ -37,7 +38,7 @@ public interface SiteCheckResultDisplay {
      */
     static void dispatch(String messageKey, Component detail, int argb) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.screen instanceof SiteCheckResultDisplay display) {
+        if (ScreenUtil.getScreen() instanceof SiteCheckResultDisplay display) {
             display.showSiteCheckResult(shortVerdict(messageKey), detail, argb);
             return;
         }

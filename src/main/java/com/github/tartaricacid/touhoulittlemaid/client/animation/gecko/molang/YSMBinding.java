@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.client.animation.gecko.molang;
 
+import com.github.tartaricacid.touhoulittlemaid.util.SwingUtil;
 import com.github.tartaricacid.touhoulittlemaid.client.animation.gecko.molang.functions.*;
 import com.github.tartaricacid.touhoulittlemaid.client.animation.gecko.molang.variable.FirstPersonModHideVariable;
 import com.github.tartaricacid.touhoulittlemaid.client.animation.gecko.molang.variable.LadderFacingVariable;
@@ -128,13 +129,13 @@ public class YSMBinding extends ContextBinding {
         livingEntityVar("offhand_charged_crossbow", ctx -> isChargedCrossbow(ctx, InteractionHand.OFF_HAND));
         maidEntityVar("is_fishing", YSMBinding::isFishing);
 
-        livingEntityVar("swinging", ctx -> ctx.entity().swinging);
-        livingEntityVar("swing_time", ctx -> ctx.entity().swingTime);
+        livingEntityVar("swinging", ctx -> ctx.entity().isSwinging());
+        livingEntityVar("swing_time", ctx -> SwingUtil.getSwingTime(ctx.entity()));
         livingEntityVar("swinging_arm", ctx -> {
-            InteractionHand hand = ctx.entity().swingingArm;
+            InteractionHand hand = SwingUtil.getSwingingArm(ctx.entity());
             return hand == InteractionHand.MAIN_HAND ? 0 : 1;
         });
-        livingEntityVar("attack_time", ctx -> ctx.entity().getAttackAnim(ctx.animationEvent().getPartialTick()));
+        livingEntityVar("attack_time", ctx -> ctx.entity().getSwingAnimation(ctx.animationEvent().getPartialTick()));
 
         playerVar("texture_name", new TextureNameVariable());
         playerVar("first_person_mod_hide", new FirstPersonModHideVariable());

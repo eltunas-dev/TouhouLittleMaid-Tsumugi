@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.client.gui.block;
 
+import com.github.tartaricacid.touhoulittlemaid.client.gui.InventoryEntityRender;
 import cn.sh1rocu.touhoulittlemaid.mixin.accessor.ScreenAccessor;
 import com.github.tartaricacid.touhoulittlemaid.blockentity.BlockEntityModelSwitcher;
 import com.github.tartaricacid.touhoulittlemaid.client.gui.widget.button.DirectButton;
@@ -20,7 +21,6 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -173,7 +173,7 @@ public class ModelSwitcherGui extends Screen {
         }
         graphics.centeredText(font, String.format("%d/%d", page + 1, (infoList.size() - 1) / maxRow + 1), leftPos + 193, topPos + 12, 0xFFffffff);
         if (this.description != null) {
-            InventoryScreen.extractEntityInInventoryFollowsMouse(
+            InventoryEntityRender.extractEntityInInventoryFollowsMouse(
                     graphics,
                     leftPos + 9,
                     topPos + 8,

@@ -2,7 +2,6 @@ package com.github.tartaricacid.touhoulittlemaid.block;
 
 import com.github.tartaricacid.touhoulittlemaid.blockentity.BlockEntityComputer;
 import com.github.tartaricacid.touhoulittlemaid.entity.favorability.Type;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.BlockGetter;
@@ -25,7 +24,6 @@ public class BlockComputer extends BlockJoy {
             Block.box(0, 12, 0, 16, 14, 16)
     );
 
-    private static final MapCodec<BlockComputer> CODEC = simpleCodec(BlockComputer::new);
 
     public BlockComputer(Properties properties) {
         super(properties);
@@ -64,10 +62,5 @@ public class BlockComputer extends BlockJoy {
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context) {
         return SHAPE;
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 }

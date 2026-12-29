@@ -46,7 +46,7 @@ public class TouhouImageButton extends Button {
         int i = pVOffset;
         if (!this.isActive()) {
             i = pVOffset + diff * 2;
-        } else if (this.isHoveredOrFocused()) {
+        } else if (this.isHighlighted()) {
             i = pVOffset + diff;
         }
 

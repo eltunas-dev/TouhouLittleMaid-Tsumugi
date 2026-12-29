@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.data;
 
+import com.github.tartaricacid.touhoulittlemaid.util.ClampUtil;
 import com.github.tartaricacid.touhoulittlemaid.TouhouLittleMaid;
 import com.github.tartaricacid.touhoulittlemaid.config.ServerRuleConfig;
 import com.github.tartaricacid.touhoulittlemaid.config.subconfig.AIConfig;
@@ -58,7 +59,7 @@ public class ChatTokensAttachment {
     }
 
     public void set(int num) {
-        this.num = Mth.clamp(num, 0, getMaxNum());
+        this.num = ClampUtil.clamp(num, 0, getMaxNum());
     }
 
     public int getMaxNum() {

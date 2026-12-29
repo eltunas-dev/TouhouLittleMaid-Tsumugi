@@ -9,7 +9,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
-import net.minecraft.util.Util;
 import net.minecraft.util.profiling.ProfilerFiller;
 import org.apache.commons.lang3.time.StopWatch;
 

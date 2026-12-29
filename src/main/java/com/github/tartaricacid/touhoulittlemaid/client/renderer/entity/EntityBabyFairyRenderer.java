@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.client.renderer.entity;
 
+import com.github.tartaricacid.touhoulittlemaid.util.ClampUtil;
 import com.github.tartaricacid.touhoulittlemaid.util.IdentifierUtil;
 import com.github.tartaricacid.touhoulittlemaid.client.renderer.entity.state.EntityFairyRenderState;
 import com.github.tartaricacid.touhoulittlemaid.client.resource.bedrock.InternalBedrockModelRegistry;
@@ -47,7 +48,7 @@ public class EntityBabyFairyRenderer extends MobRenderer<EntityFairy, EntityFair
         if (state.isRick) {
             return TEXTURE_RICK;
         }
-        int index = Mth.clamp(state.fairyTypeOrdinal, 0, TEXTURE.length - 1);
+        int index = ClampUtil.clamp(state.fairyTypeOrdinal, 0, TEXTURE.length - 1);
         return TEXTURE[index];
     }
 
@@ -55,7 +56,7 @@ public class EntityBabyFairyRenderer extends MobRenderer<EntityFairy, EntityFair
     protected void setupRotations(EntityFairyRenderState state, PoseStack poseStack, float bodyRot, float scale) {
         super.setupRotations(state, poseStack, bodyRot, scale);
         if (!state.isOnGround) {
-            poseStack.mulPose(Axis.XN.rotation(8 * (float) Math.PI / 180.0f));
+            poseStack.rotate(Axis.XN.rotation(8 * (float) Math.PI / 180.0f));
         }
     }
 }

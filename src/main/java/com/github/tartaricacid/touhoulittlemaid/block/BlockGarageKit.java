@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.block;
 
+import net.minecraft.world.item.component.TypedEntityData;
 import com.github.tartaricacid.touhoulittlemaid.blockentity.BlockEntityGarageKit;
 import com.github.tartaricacid.touhoulittlemaid.client.resource.loader.CustomPackLoader;
 import com.github.tartaricacid.touhoulittlemaid.entity.data.ProfileData;
@@ -8,7 +9,6 @@ import com.github.tartaricacid.touhoulittlemaid.init.InitDataComponent;
 import com.github.tartaricacid.touhoulittlemaid.init.InitEntities;
 import com.github.tartaricacid.touhoulittlemaid.item.ItemGarageKit;
 import com.google.common.collect.Lists;
-import com.mojang.serialization.MapCodec;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
@@ -59,7 +59,6 @@ import static net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE;
 
 public class BlockGarageKit extends HorizontalDirectionalBlock implements EntityBlock {
     public static final VoxelShape BLOCK_AABB = Block.box(4, 0, 4, 12, 16, 12);
-    private static final MapCodec<BlockGarageKit> CODEC = simpleCodec(BlockGarageKit::new);
 
     public BlockGarageKit(Identifier id) {
         super(BlockBehaviour.Properties.of()
@@ -159,7 +158,7 @@ public class BlockGarageKit extends HorizontalDirectionalBlock implements Entity
         if (!(be instanceof BlockEntityGarageKit garageKit)) {
             return InteractionResult.PASS;
         }
-        EntityType<?> type = SpawnEggItem.getType(stack);
+        EntityType<?> type = TypedEntityData.getType(stack);
         if (type == null) {
             return InteractionResult.PASS;
         }
@@ -198,10 +197,5 @@ public class BlockGarageKit extends HorizontalDirectionalBlock implements Entity
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 }

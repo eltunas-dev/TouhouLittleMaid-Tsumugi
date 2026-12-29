@@ -50,7 +50,7 @@ public final class IconCache {
      */
     public static void capturePair(int scaleImage, int magentaXPhysical, BiConsumer<NativeImage, NativeImage> callback) {
         // 尝试全屏截图
-        Screenshot.takeScreenshot(Minecraft.getInstance().getMainRenderTarget(), imageFull -> {
+        Screenshot.takeScreenshot(Minecraft.getInstance().gameRenderer.mainRenderTarget(), imageFull -> {
             NativeImage greenShot = cropRegion(imageFull, 0, 0, scaleImage);
             NativeImage magentaShot = cropRegion(imageFull, magentaXPhysical, 0, scaleImage);
             // 关闭全屏截图的缓存

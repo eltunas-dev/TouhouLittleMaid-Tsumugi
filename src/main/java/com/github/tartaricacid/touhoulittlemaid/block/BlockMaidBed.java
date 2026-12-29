@@ -1,9 +1,10 @@
 package com.github.tartaricacid.touhoulittlemaid.block;
 
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import cn.sh1rocu.touhoulittlemaid.api.extension.IBedBlock;
 import com.github.tartaricacid.touhoulittlemaid.blockentity.BlockEntityMaidBed;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -46,19 +47,18 @@ public class BlockMaidBed extends HorizontalDirectionalBlock implements EntityBl
     public static final BooleanProperty OCCUPIED = BlockStateProperties.OCCUPIED;
 
     private static final VoxelShape BASE = Block.box(0.0, 0.0, 0.0, 16.0, 9.0, 16.0);
-    private static final MapCodec<BlockMaidBed> CODEC = simpleCodec(p -> new BlockMaidBed(p, DyeColor.PINK));
 
     private final DyeColor color;
 
     public BlockMaidBed(Identifier id, DyeColor color) {
         super(BlockBehaviour.Properties.of()
-                .mapColor(color)
+                .mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color))
                 .setId(ResourceKey.create(Registries.BLOCK, id))
                 .sound(BlockSoundSets.WOOD)
                 .strength(0.2F)
                 .bounceRestitution(0.75F)
                 .noOcclusion()
-                .pushReaction(PushReaction.DESTROY));
+                .pushReaction(PushReaction.POPPED));
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(PART, BedPart.FOOT)
                 .setValue(OCCUPIED, false));
@@ -176,11 +176,6 @@ public class BlockMaidBed extends HorizontalDirectionalBlock implements EntityBl
 
     private Direction getNeighbourDirection(BedPart part, Direction direction) {
         return part == BedPart.FOOT ? direction : direction.getOpposite();
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

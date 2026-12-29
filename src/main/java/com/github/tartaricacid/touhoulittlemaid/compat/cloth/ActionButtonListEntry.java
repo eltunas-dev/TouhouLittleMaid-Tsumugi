@@ -69,14 +69,12 @@ final class ActionButtonListEntry extends TooltipListEntry<Void> {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor extractor, int index, int y, int x,
-                                   int entryWidth, int entryHeight, int mouseX, int mouseY,
-                                   boolean hovered, float partialTick) {
-        super.extractRenderState(extractor, index, y, x, entryWidth, entryHeight,
-                mouseX, mouseY, hovered, partialTick);
+                                   int entryWidth, int entryHeight, boolean hovered) {
+        super.extractRenderState(extractor, index, y, x, entryWidth, entryHeight, hovered);
         this.button.setX(x + entryWidth - this.button.getWidth());
         this.button.setY(y);
         extractor.text(Minecraft.getInstance().font, this.getDisplayedFieldName(),
                 x, y + LABEL_Y_OFFSET, this.getPreferredTextColor(), false);
-        this.button.extractRenderState(extractor, mouseX, mouseY, partialTick);
+        this.button.extractRenderState(extractor);
     }
 }

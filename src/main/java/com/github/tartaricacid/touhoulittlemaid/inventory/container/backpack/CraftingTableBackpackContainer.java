@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.inventory.container.backpack;
 
+import net.minecraft.util.Prediction;
 import com.github.tartaricacid.touhoulittlemaid.api.backpack.ITriggerSlotChange;
 import com.github.tartaricacid.touhoulittlemaid.inventory.container.MaidMainContainer;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
@@ -35,7 +36,7 @@ public class CraftingTableBackpackContainer extends MaidMainContainer {
         this.addSlot(this.resultSlot);
         for (int i = 0; i < 3; ++i) {
             for (int j = 0; j < 3; ++j) {
-                this.addSlot(new Slot(this.craftSlots, j + i * 3, 152 + j * 18, 101 + i * 18));
+                this.addSlot(new Slot(this.craftSlots, j + i * 3, 152 + j * 18, 101 + i * 18, Slot.Section.INPUT));
             }
         }
     }
@@ -95,7 +96,7 @@ public class CraftingTableBackpackContainer extends MaidMainContainer {
                 slotChange.onShiftTakeoff(player, stack1);
             }
             if (index == resultSlot.index) {
-                player.drop(stack2, false);
+                player.drop(stack2, false, Prediction.PREDICTED);
             }
         }
         return stack1;

@@ -313,11 +313,17 @@ public class EntityMaid extends MaidManagerHost implements IEntity, CrossbowAtta
         }
     }
 
+    /**
+     * 26.4 made the swing animation an explicit argument; this keeps the old one argument call used by the tasks.
+     */
+    public void swing(InteractionHand hand) {
+        this.swing(hand, this.getItemInHand(hand).getInteractAnimation());
+    }
+
     @Override
     public void aiStep() {
         super.aiStep();
 
-        this.updateSwingTime();
         this.getNavigationManager().tick();
 
         if (!level.isClientSide()) {
@@ -847,7 +853,7 @@ public class EntityMaid extends MaidManagerHost implements IEntity, CrossbowAtta
     }
 
     public void setSyncInvulnerable(boolean isInvulnerable) {
-        super.setInvulnerable(isInvulnerable);
+        super.setPermanentlyInvulnerable(isInvulnerable);
         this.entityData.set(DATA_SYNC_INVULNERABLE, isInvulnerable);
     }
 

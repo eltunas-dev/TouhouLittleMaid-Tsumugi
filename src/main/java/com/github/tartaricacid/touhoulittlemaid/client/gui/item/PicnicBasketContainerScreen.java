@@ -17,14 +17,6 @@ public class PicnicBasketContainerScreen extends AbstractContainerScreen<PicnicB
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
-        int mouseX = guiGraphics.mouseX();
-        int mouseY = guiGraphics.mouseY();
-        super.extractRenderState(guiGraphics);
-        this.extractTooltip(guiGraphics, mouseX, mouseY);
-    }
-
-    @Override
     public void extractContents(GuiGraphicsExtractor guiGraphics) {
         int middleX = (this.width - this.imageWidth) / 2;
         int middleY = (this.height - this.imageHeight) / 2;

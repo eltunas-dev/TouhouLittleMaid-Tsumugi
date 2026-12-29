@@ -48,8 +48,8 @@ public class GunMaidRender {
         if (!isLeft && itemStack.getItem() instanceof IGun gun) {
             matrixStack.translate(0, -0.125, 0);
             if (TacCompat.MINIGUN_ID.equals(gun.getGunId(itemStack))) {
-                matrixStack.mulPose(Axis.ZP.rotationDegrees(20));
-                matrixStack.mulPose(Axis.XP.rotationDegrees(50));
+                matrixStack.rotate(Axis.ZP.rotationDegrees(20));
+                matrixStack.rotate(Axis.XP.rotationDegrees(50));
             }
         }
     }
@@ -67,14 +67,14 @@ public class GunMaidRender {
                 modelState.visitLocatorGroup(GeoLocatorType.TAC_PISTOL, poseStack, locator -> {
                     locator.translate(0, -0.125, 0);
                     locator.scale(0.65f, 0.65f, 0.65f);
-                    locator.mulPose(Axis.YP.rotationDegrees(-90.0F));
-                    locator.mulPose(Axis.ZP.rotationDegrees(90.0F));
+                    locator.rotate(Axis.YP.rotationDegrees(-90.0F));
+                    locator.rotate(Axis.ZP.rotationDegrees(90.0F));
                     submitGun(locator, submitNode, packedLight, heldItem, maid);
                 });
             } else {
                 modelState.visitLocatorGroup(GeoLocatorType.TAC_RIFLE, poseStack, locator -> {
                     locator.scale(0.65f, 0.65f, 0.65f);
-                    locator.mulPose(Axis.YP.rotationDegrees(-180.0F));
+                    locator.rotate(Axis.YP.rotationDegrees(-180.0F));
                     submitGun(locator, submitNode, packedLight, heldItem, maid);
                 });
             }

@@ -43,14 +43,14 @@
 //
 //    public static void renderMaidBackSlashBlade(PoseStack matrixStack, MultiBufferSource bufferIn, int lightIn, ItemStack stack) {
 //        matrixStack.translate(0.9, -0.25, 0.05);
-//        matrixStack.mulPose(Axis.ZN.rotationDegrees(15));
+//        matrixStack.rotate(Axis.ZN.rotationDegrees(15));
 //        matrixStack.scale(0.007F, 0.007F, 0.007F);
 //        renderSlashBlade(matrixStack, bufferIn, lightIn, stack);
 //    }
 //
 //    public static void renderGeckoMaidBackSlashBlade(PoseStack matrixStack, MultiBufferSource bufferIn, int lightIn, ItemStack stack) {
 //        matrixStack.translate(1.25, -0.25, 0);
-//        matrixStack.mulPose(Axis.ZN.rotationDegrees(15));
+//        matrixStack.rotate(Axis.ZN.rotationDegrees(15));
 //        matrixStack.scale(0.01F, 0.01F, 0.01F);
 //        renderSlashBlade(matrixStack, bufferIn, lightIn, stack);
 //    }
@@ -63,11 +63,11 @@
 //                model.translateToPositioningWaist(HumanoidArm.LEFT, matrixStack);
 //            } else {
 //                matrixStack.translate(0.25, 0.85, 0);
-//                matrixStack.mulPose(Axis.XP.rotationDegrees(-20));
+//                matrixStack.rotate(Axis.XP.rotationDegrees(-20));
 //            }
 //            matrixStack.translate(0, 0, -0.5);
 //            matrixStack.scale(0.007F, 0.007F, 0.007F);
-//            matrixStack.mulPose(Axis.YP.rotationDegrees(90));
+//            matrixStack.rotate(Axis.YP.rotationDegrees(90));
 //            if (stack.isEmpty()) {
 //                return;
 //            }
@@ -86,8 +86,8 @@
 //                if (time < 5) {
 //                    float i = time + partialTicks;
 //                    matrixStack.translate(0, 0, -0.5 / 0.007);
-//                    matrixStack.mulPose(Axis.YP.rotationDegrees(60 + i * 48));
-//                    matrixStack.mulPose(Axis.XP.rotationDegrees(90));
+//                    matrixStack.rotate(Axis.YP.rotationDegrees(60 + i * 48));
+//                    matrixStack.rotate(Axis.XP.rotationDegrees(90));
 //                }
 //                BladeRenderState.renderOverrided(stack, obj, part, texture, matrixStack, bufferIn, lightIn);
 //                BladeRenderState.renderOverridedLuminous(stack, obj, part + "_luminous", texture, matrixStack, bufferIn, lightIn);
@@ -104,12 +104,12 @@
 //                translateToWaist(HumanoidArm.LEFT, matrixStack, model);
 //            } else {
 //                matrixStack.translate(-0.25, 1.25, 0);
-//                matrixStack.mulPose(Axis.XP.rotationDegrees(20));
+//                matrixStack.rotate(Axis.XP.rotationDegrees(20));
 //            }
 //            matrixStack.translate(0, 0, -0.7);
 //            matrixStack.scale(0.01F, 0.01F, 0.01F);
-//            matrixStack.mulPose(Axis.YP.rotationDegrees(-90));
-//            matrixStack.mulPose(Axis.ZP.rotationDegrees(180));
+//            matrixStack.rotate(Axis.YP.rotationDegrees(-90));
+//            matrixStack.rotate(Axis.ZP.rotationDegrees(180));
 //            if (stack.isEmpty()) {
 //                return;
 //            }
@@ -128,8 +128,8 @@
 //                if (time < 5) {
 //                    float i = time + partialTicks;
 //                    matrixStack.translate(0, 0, -0.5 / 0.007);
-//                    matrixStack.mulPose(Axis.YP.rotationDegrees(60 + i * 48));
-//                    matrixStack.mulPose(Axis.XP.rotationDegrees(90));
+//                    matrixStack.rotate(Axis.YP.rotationDegrees(60 + i * 48));
+//                    matrixStack.rotate(Axis.XP.rotationDegrees(90));
 //                }
 //                BladeRenderState.renderOverrided(stack, obj, part, texture, matrixStack, bufferIn, lightIn);
 //                BladeRenderState.renderOverridedLuminous(stack, obj, part + "_luminous", texture, matrixStack, bufferIn, lightIn);
@@ -146,11 +146,11 @@
 //                model.translateToPositioningWaist(HumanoidArm.RIGHT, matrixStack);
 //            } else {
 //                matrixStack.translate(-0.25, 0.85, 0);
-//                matrixStack.mulPose(Axis.XP.rotationDegrees(-5));
+//                matrixStack.rotate(Axis.XP.rotationDegrees(-5));
 //            }
 //            matrixStack.translate(0, 0, -0.5);
 //            matrixStack.scale(0.007F, 0.007F, 0.007F);
-//            matrixStack.mulPose(Axis.YP.rotationDegrees(90));
+//            matrixStack.rotate(Axis.YP.rotationDegrees(90));
 //            SlashBladeRender.renderSlashBlade(matrixStack, bufferIn, lightIn, stack);
 //            matrixStack.popPose();
 //        }
@@ -164,12 +164,12 @@
 //                translateToWaist(HumanoidArm.RIGHT, matrixStack, model);
 //            } else {
 //                matrixStack.translate(0.25, 1.25, 0);
-//                matrixStack.mulPose(Axis.XP.rotationDegrees(5));
+//                matrixStack.rotate(Axis.XP.rotationDegrees(5));
 //            }
 //            matrixStack.translate(0, 0, -0.7);
 //            matrixStack.scale(0.01F, 0.01F, 0.01F);
-//            matrixStack.mulPose(Axis.YP.rotationDegrees(-90));
-//            matrixStack.mulPose(Axis.ZP.rotationDegrees(180));
+//            matrixStack.rotate(Axis.YP.rotationDegrees(-90));
+//            matrixStack.rotate(Axis.ZP.rotationDegrees(180));
 //            SlashBladeRender.renderSlashBlade(matrixStack, bufferIn, lightIn, stack);
 //            matrixStack.popPose();
 //        }

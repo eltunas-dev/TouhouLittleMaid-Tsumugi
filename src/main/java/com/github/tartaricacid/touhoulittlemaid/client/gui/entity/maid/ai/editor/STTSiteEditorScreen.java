@@ -176,7 +176,7 @@ public class STTSiteEditorScreen extends Screen {
 
         graphics.text(this.font, box.getMessage(), x + 2, y - 12, 0xFF777777, false);
         graphics.fill(x, y, x + width, y + height, 0xAA111111);
-        box.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        box.extractRenderState(graphics);
     }
 
     @Override

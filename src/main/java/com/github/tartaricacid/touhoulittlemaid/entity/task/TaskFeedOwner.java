@@ -135,7 +135,7 @@ public class TaskFeedOwner implements IFeedTask {
         // `getDrinkingSound()`——音效挪进了 `Consumable` 组件的 `sound()`。
         if (stack.getUseAnimation() == ItemUseAnimation.DRINK) {
             Consumable consumable = stack.get(DataComponents.CONSUMABLE);
-            SoundEvent drinkSound = consumable != null ? consumable.sound().value() : SoundEvents.GENERIC_DRINK.value();
+            SoundEvent drinkSound = (consumable != null ? consumable.sound().orElse(SoundEvents.GENERIC_DRINK) : SoundEvents.GENERIC_DRINK).value();
             owner.level.playSound(null, owner, drinkSound, SoundSource.NEUTRAL,
                     0.5f, owner.level.getRandom().nextFloat() * 0.1f + 0.9f);
         }

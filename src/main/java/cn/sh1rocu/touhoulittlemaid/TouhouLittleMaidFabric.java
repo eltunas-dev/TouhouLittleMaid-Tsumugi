@@ -116,7 +116,8 @@ public class TouhouLittleMaidFabric implements ModInitializer {
 
         ServerRuleConfig.initializeDefaults();
         AiServerRuleConfig.initializeDefaults();
-        ConfigRegistry.INSTANCE.register(TouhouLittleMaid.MOD_ID, ModConfig.Type.COMMON, CommonConfig.init());
+        ConfigRegistry.INSTANCE.register(TouhouLittleMaid.MOD_ID, ModConfig.Type.LOCAL, CommonConfig.init(),
+                TouhouLittleMaid.MOD_ID + "-common.toml");
 
         ServerLifecycleEvents.SERVER_STARTING.register(server -> {
             if (!ServerRuleConfig.loadForServer(server)) {

@@ -1,5 +1,8 @@
 package com.github.tartaricacid.touhoulittlemaid.loot;
 
+import java.util.Optional;
+import net.minecraft.world.level.storage.loot.ValidationContext;
+import net.minecraft.core.Holder;
 import com.github.tartaricacid.touhoulittlemaid.datapack.BoardStateData;
 import com.github.tartaricacid.touhoulittlemaid.datapack.pojo.BoardStateRecord;
 import com.github.tartaricacid.touhoulittlemaid.item.ItemBoardState;
@@ -39,8 +42,8 @@ public class RandomBoardStateFunction extends LootItemConditionalFunction {
     /** 会被选中的残局所需具有的 tag */
     private final List<String> tags;
 
-    protected RandomBoardStateFunction(List<LootItemCondition> predicates, List<String> tags) {
-        super(predicates);
+    protected RandomBoardStateFunction(Optional<Holder<LootItemCondition>> condition, List<String> tags) {
+        super(condition);
         this.tags = tags;
     }
 
@@ -82,6 +85,10 @@ public class RandomBoardStateFunction extends LootItemConditionalFunction {
         return CODEC;
     }
 
+    @Override
+    protected void validateCustom(ValidationContext context) {
+    }
+
     public static class Builder extends LootItemConditionalFunction.Builder<Builder> {
         private final List<String> tags = Lists.newArrayList();
 
@@ -97,7 +104,7 @@ public class RandomBoardStateFunction extends LootItemConditionalFunction {
 
         @Override
         public LootItemFunction build() {
-            return new RandomBoardStateFunction(this.getConditions(), this.tags);
+            return new RandomBoardStateFunction(this.getCondition(), this.tags);
         }
     }
 }

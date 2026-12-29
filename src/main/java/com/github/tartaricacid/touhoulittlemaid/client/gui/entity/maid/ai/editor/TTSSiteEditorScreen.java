@@ -371,7 +371,7 @@ public class TTSSiteEditorScreen extends Screen implements SiteCheckResultDispla
 
         graphics.text(this.font, box.getMessage(), x + 2, y - 12, LABEL_COLOR, false);
         graphics.fill(x, y, x + width, y + height, 0xAA111111);
-        box.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        box.extractRenderState(graphics);
     }
 
     private void renderModelArea(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
@@ -401,8 +401,8 @@ public class TTSSiteEditorScreen extends Screen implements SiteCheckResultDispla
                         0xAA111111
                 );
 
-                row.idBox.extractRenderState(graphics, mouseX, mouseY, partialTick);
-                row.nameBox.extractRenderState(graphics, mouseX, mouseY, partialTick);
+                row.idBox.extractRenderState(graphics);
+                row.nameBox.extractRenderState(graphics);
             }
         }
         graphics.disableScissor();

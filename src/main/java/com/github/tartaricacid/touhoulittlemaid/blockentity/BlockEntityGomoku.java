@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.blockentity;
 
+import com.github.tartaricacid.touhoulittlemaid.util.ClampUtil;
 import com.github.tartaricacid.touhoulittlemaid.api.block.IBoardGameEntityBlock;
 import com.github.tartaricacid.touhoulittlemaid.api.game.gomoku.GomokuCodec;
 import com.github.tartaricacid.touhoulittlemaid.api.game.gomoku.Point;
@@ -117,7 +118,7 @@ public class BlockEntityGomoku extends BlockEntityJoy implements IBoardGameEntit
     }
 
     public Statue getStatue() {
-        return Statue.values()[Mth.clamp(statue, 0, Statue.values().length - 1)];
+        return Statue.values()[ClampUtil.clamp(statue, 0, Statue.values().length - 1)];
     }
 
     /** 残局道具用：把整局棋打包出去 */

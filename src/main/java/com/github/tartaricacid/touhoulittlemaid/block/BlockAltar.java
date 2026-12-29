@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.block;
 
+import net.minecraft.util.Prediction;
 import cn.sh1rocu.touhoulittlemaid.api.extension.HasClientExtensionsBlock;
 import cn.sh1rocu.touhoulittlemaid.api.extension.IBlockExploded;
 import cn.sh1rocu.touhoulittlemaid.api.extension.client.IClientBlockExtensions;
@@ -151,7 +152,7 @@ public class BlockAltar extends Block implements EntityBlock, IBlockExploded, Ha
     private void takeOutItem(Level world, BlockEntityAltar altar, Player player) {
         if (altar.isCanPlaceItem() && !ItemUtil.getStack(altar.handler, 0).isEmpty()) {
             ItemStack extractItem = ItemsUtil.extractItem(altar.handler, 0, 1, false, null);
-            player.getInventory().placeItemBackInInventory(extractItem);
+            player.getInventory().placeItemBackInInventory(extractItem, Prediction.SERVER_ONLY);
             world.playSound(null, altar.getBlockPos(), ITEM_FRAME_REMOVE_ITEM, PLAYERS, 1, 1);
             altarCraft(world, altar, player);
         }

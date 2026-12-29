@@ -2,7 +2,6 @@ package com.github.tartaricacid.touhoulittlemaid.block;
 
 import com.github.tartaricacid.touhoulittlemaid.blockentity.BlockEntityKeyboard;
 import com.github.tartaricacid.touhoulittlemaid.entity.favorability.Type;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.BlockGetter;
@@ -18,7 +17,6 @@ import javax.annotation.Nullable;
 
 public class BlockKeyboard extends BlockJoy {
     public static final VoxelShape SHAPE = Block.box(4, 0, 4, 12, 10, 12);
-    private static final MapCodec<BlockKeyboard> CODEC = simpleCodec(BlockKeyboard::new);
 
     public BlockKeyboard(Properties properties) {
         super(properties);
@@ -52,10 +50,5 @@ public class BlockKeyboard extends BlockJoy {
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context) {
         return SHAPE;
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 }

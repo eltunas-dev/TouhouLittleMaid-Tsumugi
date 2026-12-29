@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.entity.task;
 
+import com.github.tartaricacid.touhoulittlemaid.util.ClampUtil;
 import com.github.tartaricacid.touhoulittlemaid.util.IdentifierUtil;
 import com.github.tartaricacid.touhoulittlemaid.api.task.IRangedAttackTask;
 import com.github.tartaricacid.touhoulittlemaid.config.subconfig.MaidConfig;
@@ -142,8 +143,8 @@ public class TaskDanmakuAttack implements IRangedAttackTask {
 
                 // 依据距离调整弹幕速度和不准确度
                 float distance = shooter.distanceTo(target);
-                speed = speed + Mth.clamp(distance / 40f - 0.4f, 0, 2.4f);
-                float inaccuracy = 1 - Mth.clamp(distance / 100f, 0, 0.8f);
+                speed = speed + ClampUtil.clamp(distance / 40f - 0.4f, 0, 2.4f);
+                float inaccuracy = 1 - ClampUtil.clamp(distance / 100f, 0, 0.8f);
 
                 if (entityCount <= 1) {
                     if (multiShotLevel > 0) {

@@ -1,5 +1,7 @@
 package com.github.tartaricacid.touhoulittlemaid.block;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.util.Prediction;
 import cn.sh1rocu.touhoulittlemaid.api.extension.IBlockExploded;
 import cn.sh1rocu.touhoulittlemaid.util.transfer.ItemStacksResourceHandler;
 import cn.sh1rocu.touhoulittlemaid.util.transfer.ResourceHandlerUtil;
@@ -179,7 +181,7 @@ public class BlockPicnicMat extends Block implements EntityBlock, IBlockExploded
                     }
 
                     ItemStack extract = resource.toStack(extractCount);
-                    playerIn.getInventory().placeItemBackInInventory(extract);
+                    playerIn.getInventory().placeItemBackInInventory(extract, Prediction.SERVER_ONLY);
 
                     tx.commit();
                     picnicMatCenter.refresh();

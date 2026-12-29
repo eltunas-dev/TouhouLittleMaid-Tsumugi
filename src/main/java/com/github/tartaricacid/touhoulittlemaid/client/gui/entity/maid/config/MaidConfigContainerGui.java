@@ -190,7 +190,7 @@ public class MaidConfigContainerGui extends AbstractMaidContainerGui<MaidConfigC
         for (int index = 0; index < this.configButtons.size(); index++) {
             MaidConfigButton button = this.configButtons.get(index);
             boolean visible = MaidConfigLayout.isVisible(index, this.scrollOffset);
-            button.visible = visible;
+            button.setVisible(visible);
             if (visible) {
                 button.setY(topPos + MaidConfigLayout.visibleButtonY(index, this.scrollOffset));
             }

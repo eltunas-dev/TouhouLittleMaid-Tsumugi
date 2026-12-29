@@ -26,15 +26,15 @@ public class EnderChestBackpackContainer extends MaidMainContainer {
     protected void addBackpackInv(Inventory inventory) {
         PlayerEnderChestContainer enderChestContainer = inventory.player.getEnderChestInventory();
         for (int i = 0; i < 6; i++) {
-            addSlot(new Slot(enderChestContainer, i, 143 + 18 * i, 61));
+            addSlot(new Slot(enderChestContainer, i, 143 + 18 * i, 61, Slot.Section.CONTAINER));
         }
         for (int j = 0; j < 3; j++) {
             for (int i = 0; i < 5; i++) {
-                addSlot(new Slot(enderChestContainer, 6 + 5 * j + i, 161 + 18 * i, 79 + j * 18));
+                addSlot(new Slot(enderChestContainer, 6 + 5 * j + i, 161 + 18 * i, 79 + j * 18, Slot.Section.CONTAINER));
             }
         }
         for (int i = 0; i < 6; i++) {
-            addSlot(new Slot(enderChestContainer, 21 + i, 143 + 18 * i, 133));
+            addSlot(new Slot(enderChestContainer, 21 + i, 143 + 18 * i, 133, Slot.Section.CONTAINER));
         }
     }
 }

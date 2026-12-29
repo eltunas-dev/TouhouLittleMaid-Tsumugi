@@ -18,7 +18,6 @@ import com.github.tartaricacid.touhoulittlemaid.init.InitSounds;
 import com.github.tartaricacid.touhoulittlemaid.init.InitTrigger;
 import com.github.tartaricacid.touhoulittlemaid.network.message.WChessToClientPackage;
 import com.github.tartaricacid.touhoulittlemaid.util.WChessUtil;
-import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -65,7 +64,6 @@ public class BlockWChess extends BlockJoy implements IBoardGameBlock, IBlockExpl
     public static final EnumProperty<GomokuPart> PART = EnumProperty.create("part", GomokuPart.class);
     public static final VoxelShape AABB = Block.box(0, 0, 0, 16, 2, 16);
 
-    private static final MapCodec<BlockWChess> CODEC = simpleCodec(BlockWChess::new);
 
     public BlockWChess(Identifier id) {
         super(BlockBehaviour.Properties.of()
@@ -429,11 +427,6 @@ public class BlockWChess extends BlockJoy implements IBoardGameBlock, IBlockExpl
             return new BlockEntityWChess(pos, state);
         }
         return null;
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

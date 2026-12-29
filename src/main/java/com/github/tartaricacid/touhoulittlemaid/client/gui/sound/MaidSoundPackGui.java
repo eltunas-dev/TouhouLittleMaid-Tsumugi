@@ -1,5 +1,7 @@
 package com.github.tartaricacid.touhoulittlemaid.client.gui.sound;
 
+import java.net.URI;
+import com.mojang.blaze3d.Blaze3D;
 import cn.sh1rocu.touhoulittlemaid.mixin.accessor.ScreenAccessor;
 import com.github.tartaricacid.touhoulittlemaid.util.IdentifierUtil;
 import com.github.tartaricacid.touhoulittlemaid.util.migrate.ScreenUtil;
@@ -126,10 +128,10 @@ public class MaidSoundPackGui extends Screen {
                 if (StringUtils.isNotBlank(url) && minecraft != null) {
                     ScreenUtil.setScreen(new ConfirmLinkScreen(yes -> {
                         if (yes) {
-                            Util.getPlatform().openUri(url);
+                            Blaze3D.openUri(URI.create(url));
                         }
                         ScreenUtil.setScreen(this);
-                    }, url, false));
+                    }, URI.create(url), false));
                 }
             }
         }).setTooltips("tooltips.touhou_little_maid.custom_sound.open_url"));

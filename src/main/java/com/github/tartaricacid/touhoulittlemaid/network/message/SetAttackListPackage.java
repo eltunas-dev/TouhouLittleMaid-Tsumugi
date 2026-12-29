@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.network.message;
 
+import net.minecraft.nbt.NbtAccounter;
 import com.github.tartaricacid.touhoulittlemaid.entity.data.AttackListData;
 import com.github.tartaricacid.touhoulittlemaid.entity.misc.MonsterType;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
@@ -23,7 +24,7 @@ public record SetAttackListPackage(int entityId,
     public static final CustomPacketPayload.Type<SetAttackListPackage> TYPE = new CustomPacketPayload.Type<>(modLoc("set_attack_list"));
     public static final StreamCodec<ByteBuf, Map<Identifier, MonsterType>> LIST_STREAM_CODEC = ByteBufCodecs.map(HashMap::new,
             Identifier.STREAM_CODEC,
-            ByteBufCodecs.fromCodec(MonsterType.CODEC),
+            ByteBufCodecs.fromCodec(MonsterType.CODEC, NbtAccounter::defaultQuota),
             65536
     );
 

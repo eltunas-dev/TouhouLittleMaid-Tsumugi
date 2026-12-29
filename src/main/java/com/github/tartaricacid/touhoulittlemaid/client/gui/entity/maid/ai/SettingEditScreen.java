@@ -1,5 +1,7 @@
 package com.github.tartaricacid.touhoulittlemaid.client.gui.entity.maid.ai;
 
+import com.github.tartaricacid.touhoulittlemaid.client.gui.InventoryEntityRender;
+import com.github.tartaricacid.touhoulittlemaid.util.ClampUtil;
 import com.github.tartaricacid.touhoulittlemaid.TouhouLittleMaid;
 import com.github.tartaricacid.touhoulittlemaid.ai.manager.entity.MaidAIChatManager;
 import com.github.tartaricacid.touhoulittlemaid.ai.manager.setting.CharacterSetting;
@@ -20,7 +22,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.MultiLineEditBox;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -166,7 +167,7 @@ public class SettingEditScreen extends Screen {
         if (time < MAX_TIP_TIME) {
             double value = (double) (time) / MAX_TIP_TIME * Math.PI;
             int alpha = (int) (Math.sin(value) * 0xFF);
-            alpha = Mth.clamp(alpha, 15, 240);
+            alpha = ClampUtil.clamp(alpha, 15, 240);
             graphics.centeredText(font, Component.translatable("gui.touhou_little_maid.button.maid_ai_chat_config.edit_custom_setting.saved"),
                     customSetting.getX() + customSetting.getWidth() + 73, customSetting.getY() - 12, (alpha << 24) + 0xFF1111);
         }
@@ -193,7 +194,7 @@ public class SettingEditScreen extends Screen {
             maid.setModelId(modelInfo.getModelId().toString());
         }
         float renderItemScale = modelInfo.getRenderItemScale();
-        InventoryScreen.extractEntityInInventoryFollowsMouse(
+        InventoryEntityRender.extractEntityInInventoryFollowsMouse(
                 graphics,
                 posX - 45,
                 posY - 45,

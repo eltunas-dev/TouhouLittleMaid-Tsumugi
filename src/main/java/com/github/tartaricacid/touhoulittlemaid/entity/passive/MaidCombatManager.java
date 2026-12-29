@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.entity.passive;
 
+import com.github.tartaricacid.touhoulittlemaid.util.ClampUtil;
 import cn.sh1rocu.touhoulittlemaid.util.enchant.EnchantmentUtil;
 import cn.sh1rocu.touhoulittlemaid.util.transfer.ItemUtil;
 import com.github.tartaricacid.touhoulittlemaid.api.event.MaidAttackEvent;
@@ -136,7 +137,7 @@ public class MaidCombatManager {
         }
         if (source.getEntity() instanceof Player player && maid.isAlliedTo(player)) {
             // 主人和同 Team 玩家对自己女仆的伤害数值为 1/5，最大为 2
-            amount = Mth.clamp(amount / 5, 0, 2);
+            amount = ClampUtil.clamp(amount / 5, 0, 2);
             return superHurtServer.test(level, source, amount);
         }
         // 使用盾牌

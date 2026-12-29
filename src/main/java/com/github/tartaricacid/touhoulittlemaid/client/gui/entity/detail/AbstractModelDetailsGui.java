@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.client.gui.entity.detail;
 
+import com.github.tartaricacid.touhoulittlemaid.util.ClampUtil;
 import cn.sh1rocu.touhoulittlemaid.mixin.accessor.ScreenAccessor;
 import com.github.tartaricacid.touhoulittlemaid.util.IdentifierUtil;
 import com.github.tartaricacid.touhoulittlemaid.client.gui.widget.button.TouhouImageButton;
@@ -183,7 +184,7 @@ public abstract class AbstractModelDetailsGui<T extends LivingEntity, E extends 
 
     private void changeScaleValue(float amount) {
         float tmp = scale + amount * scale;
-        scale = Mth.clamp(tmp, SCALE_MIN, SCALE_MAX);
+        scale = ClampUtil.clamp(tmp, SCALE_MIN, SCALE_MAX);
     }
 
 

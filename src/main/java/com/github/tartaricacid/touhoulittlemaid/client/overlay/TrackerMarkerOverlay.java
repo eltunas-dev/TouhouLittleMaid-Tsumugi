@@ -1,11 +1,11 @@
 package com.github.tartaricacid.touhoulittlemaid.client.overlay;
 
+import com.github.tartaricacid.touhoulittlemaid.util.migrate.ScreenUtil;
 import com.github.tartaricacid.touhoulittlemaid.init.InitItems;
 import com.github.tartaricacid.touhoulittlemaid.item.ItemFoxScroll;
 import com.github.tartaricacid.touhoulittlemaid.item.ItemServantBell;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.minecraft.client.Camera;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -54,10 +54,10 @@ public class TrackerMarkerOverlay implements HudElement {
     private static final double MIN_FORWARD_DEPTH = 0.1;
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, @NotNull DeltaTracker deltaTracker) {
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
-        if (player == null || mc.level == null || mc.options.hideGui) {
+        if (player == null || mc.level == null || ScreenUtil.isHideGui()) {
             return;
         }
         Optional<ItemFoxScroll.TrackInfo> trackInfo = getInfo(player, player.getMainHandItem());
@@ -68,7 +68,7 @@ public class TrackerMarkerOverlay implements HudElement {
         if (!info.dimension().equals(player.level.dimension().identifier().toString())) {
             return;
         }
-        Camera camera = mc.gameRenderer.getMainCamera();
+        Camera camera = mc.gameRenderer.mainCamera();
         if (!camera.isInitialized()) {
             return;
         }

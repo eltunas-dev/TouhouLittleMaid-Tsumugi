@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.inventory.container.backpack;
 
+import net.minecraft.core.component.DataComponents;
 import com.github.tartaricacid.touhoulittlemaid.entity.backpack.data.FurnaceBackpackData;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.MaidItemManager;
 import com.github.tartaricacid.touhoulittlemaid.inventory.container.MaidMainContainer;
@@ -32,7 +33,7 @@ public class FurnaceBackpackContainer extends MaidMainContainer {
             furnaceData = new FurnaceBackpackData(this.getMaid());
         }
         this.data = furnaceData.getDataAccess();
-        this.addSlot(new Slot(furnaceData, 0, 161, 101) {
+        this.addSlot(new Slot(furnaceData, 0, 161, 101, Slot.Section.INPUT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 // 26.1：canInsertItem 由 EntityMaid 挪进了 MaidItemManager（manager 拆分）
@@ -55,7 +56,7 @@ public class FurnaceBackpackContainer extends MaidMainContainer {
     }
 
     private boolean isFuel(ItemStack stack) {
-        return this.getMaid().level().fuelValues().isFuel(stack);
+        return stack.has(DataComponents.COOKING_FUEL);
     }
 
     public int getBurnProgress() {
@@ -80,7 +81,7 @@ public class FurnaceBackpackContainer extends MaidMainContainer {
         private final FurnaceBackpackContainer furnaceBackpackContainer;
 
         public FurnaceBackpackFuelSlot(FurnaceBackpackContainer furnaceBackpackContainer, Container container, int slot, int pX, int pY) {
-            super(container, slot, pX, pY);
+            super(container, slot, pX, pY, Slot.Section.FUEL);
             this.furnaceBackpackContainer = furnaceBackpackContainer;
         }
 

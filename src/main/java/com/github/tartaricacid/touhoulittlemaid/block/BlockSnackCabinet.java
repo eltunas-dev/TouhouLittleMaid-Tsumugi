@@ -1,8 +1,8 @@
 package com.github.tartaricacid.touhoulittlemaid.block;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.github.tartaricacid.touhoulittlemaid.blockentity.BlockEntitySnackCabinet;
 import com.github.tartaricacid.touhoulittlemaid.datagen.tag.TagBlock;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -35,7 +35,6 @@ import org.jetbrains.annotations.Nullable;
 
 @SuppressWarnings("deprecation")
 public class BlockSnackCabinet extends BaseEntityBlock {
-    public static final MapCodec<BlockSnackCabinet> CODEC = simpleCodec(BlockSnackCabinet::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final IntegerProperty TYPE = IntegerProperty.create("type", 0, 2);
 
@@ -129,11 +128,6 @@ public class BlockSnackCabinet extends BaseEntityBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, TYPE);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

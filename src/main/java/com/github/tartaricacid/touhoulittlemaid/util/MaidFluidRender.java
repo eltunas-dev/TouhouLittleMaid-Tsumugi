@@ -31,7 +31,7 @@ public final class MaidFluidRender {
 
     public static Component getFluidName(String fluidId, long amount) {
         Fluid fluid = BuiltInRegistries.FLUID.getValue(Identifier.parse(fluidId));
-        if (amount <= 0 || fluid == null || fluid.isSame(Fluids.EMPTY)) {
+        if (amount <= 0 || fluid == null || fluid == Fluids.EMPTY) {
             return Component.translatable("tooltips.touhou_little_maid.tank_backpack.empty_fluid");
         }
         return FluidVariantAttributes.getName(FluidVariant.of(fluid));
@@ -39,7 +39,7 @@ public final class MaidFluidRender {
 
     public static void drawFluid(GuiGraphicsExtractor graphics, int x, int y, int width, int height, String fluidId, long amount, long capacity) {
         Fluid fluid = BuiltInRegistries.FLUID.getValue(Identifier.parse(fluidId));
-        if (amount <= 0 || fluid == null || fluid.isSame(Fluids.EMPTY)) {
+        if (amount <= 0 || fluid == null || fluid == Fluids.EMPTY) {
             return;
         }
         FluidVariant fluidStack = FluidVariant.of(fluid);

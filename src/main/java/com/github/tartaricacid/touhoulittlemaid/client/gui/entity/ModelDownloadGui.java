@@ -1,5 +1,7 @@
 package com.github.tartaricacid.touhoulittlemaid.client.gui.entity;
 
+import java.net.URI;
+import com.mojang.blaze3d.Blaze3D;
 import cn.sh1rocu.touhoulittlemaid.mixin.accessor.ScreenAccessor;
 import com.github.tartaricacid.touhoulittlemaid.TouhouLittleMaid;
 import com.github.tartaricacid.touhoulittlemaid.client.download.InfoGetManager;
@@ -168,7 +170,7 @@ public class ModelDownloadGui extends Screen {
                         ClientPlayNetworking.send(new OpenMaidGuiPackage(this.maid.getId()));
                     }
                 }).setTooltips("gui.touhou_little_maid.skin.button.close"));
-        this.addRenderableWidget(Button.builder(Component.translatable("gui.touhou_little_maid.resources_download.open_folder"), b -> Util.getPlatform().openFile(CustomPackLoader.PACK_FOLDER.toFile()))
+        this.addRenderableWidget(Button.builder(Component.translatable("gui.touhou_little_maid.resources_download.open_folder"), b -> Blaze3D.openPath(CustomPackLoader.PACK_FOLDER))
                 .pos(x + 270, y + 218).size(150, 20).build());
     }
 
@@ -240,7 +242,7 @@ public class ModelDownloadGui extends Screen {
         graphics.text(font, Component.translatable("gui.touhou_little_maid.resources_download.hot_search"), x + 274, y + 102, 0xFFFFFFFF);
         graphics.textWithWordWrap(font, Component.translatable("gui.touhou_little_maid.resources_download.hot_search_key"),
                 x + 274, y + 115, 146, 0xFFAAAAAA);
-        textField.extractRenderState(graphics, pMouseX, pMouseY, pPartialTick);
+        textField.extractRenderState(graphics);
         if (textField.getValue().isEmpty() && !textField.isFocused()) {
             graphics.text(font, Component.translatable("gui.touhou_little_maid.resources_download.search").withStyle(ChatFormatting.ITALIC), x + 277, y + 83, 0xFF777777);
         }
@@ -371,10 +373,10 @@ public class ModelDownloadGui extends Screen {
         if (StringUtils.isNotBlank(website)) {
             ScreenUtil.setScreen(new ConfirmLinkScreen(yes -> {
                 if (yes) {
-                    Util.getPlatform().openUri(website);
+                    Blaze3D.openUri(URI.create(website));
                 }
                 ScreenUtil.setScreen(this);
-            }, website, false));
+            }, URI.create(website), false));
         }
     }
 

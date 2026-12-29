@@ -152,7 +152,7 @@ public class AIChatSettingsSTTConfigScreen extends AIChatSettingsHubScreen {
                 : "ai.touhou_little_maid.chat.settings.hub.source.unset");
         int nameColor = selected ? 0xFFFFFFFF : 0xFFAAAAAA;
         int statusColor = configured ? 0xFF55FF55 : 0xFF999999;
-        this.addRenderableOnly((Renderable) (graphics, mouseX, mouseY, partialTick) -> {
+        this.addRenderableOnly((Renderable) graphics -> {
             if (selected) {
                 graphics.fill(x + 1, y + 1, x + 3, y + SOURCE_ROW_HEIGHT - 1, 0xFF55FF55);
             }

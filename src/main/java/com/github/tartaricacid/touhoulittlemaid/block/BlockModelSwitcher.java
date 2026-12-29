@@ -1,11 +1,11 @@
 package com.github.tartaricacid.touhoulittlemaid.block;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import cn.sh1rocu.touhoulittlemaid.api.extension.IRedstoneConnect;
 import com.github.tartaricacid.touhoulittlemaid.blockentity.BlockEntityModelSwitcher;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import com.github.tartaricacid.touhoulittlemaid.item.ItemModelSwitcher;
 import com.github.tartaricacid.touhoulittlemaid.network.message.OpenSwitcherGuiPackage;
-import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -40,7 +40,6 @@ import java.util.UUID;
 
 public class BlockModelSwitcher extends BaseEntityBlock implements IRedstoneConnect {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
-    private static final MapCodec<BlockModelSwitcher> CODEC = simpleCodec(BlockModelSwitcher::new);
 
     public BlockModelSwitcher(Identifier id) {
         super(BlockBehaviour.Properties.of()
@@ -181,11 +180,6 @@ public class BlockModelSwitcher extends BaseEntityBlock implements IRedstoneConn
             ItemModelSwitcher.itemStackToBlockEntity(level.registryAccess(), stack, switcher);
             switcher.refresh();
         }
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

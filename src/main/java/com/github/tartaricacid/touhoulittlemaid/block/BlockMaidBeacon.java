@@ -1,12 +1,12 @@
 package com.github.tartaricacid.touhoulittlemaid.block;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.github.tartaricacid.touhoulittlemaid.block.properties.BeaconPosition;
 import com.github.tartaricacid.touhoulittlemaid.blockentity.BlockEntityMaidBeacon;
 import com.github.tartaricacid.touhoulittlemaid.init.InitBlocks;
 import com.github.tartaricacid.touhoulittlemaid.init.InitItems;
 import com.github.tartaricacid.touhoulittlemaid.item.ItemMaidBeacon;
 import com.github.tartaricacid.touhoulittlemaid.network.message.OpenBeaconGuiPackage;
-import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -46,7 +46,6 @@ public class BlockMaidBeacon extends BaseEntityBlock {
     private static final VoxelShape UP_AABB = Block.box(3, 1, 3, 13, 16, 13);
     private static final VoxelShape DOWN_AABB = Block.box(6.5, 0, 6.5, 9.5, 26, 9.5);
 
-    private static final MapCodec<BlockMaidBeacon> CODEC = simpleCodec(BlockMaidBeacon::new);
 
     public BlockMaidBeacon(Identifier id) {
         super(BlockBehaviour.Properties.of()
@@ -55,18 +54,13 @@ public class BlockMaidBeacon extends BaseEntityBlock {
                 .strength(2, 2)
                 .noOcclusion()
                 .lightLevel(s -> s.getValue(POSITION) == BeaconPosition.DOWN ? 0 : 15)
-                .pushReaction(PushReaction.BLOCK));
+                .pushReaction(PushReaction.IMMOVEABLE));
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(POSITION, BeaconPosition.DOWN));
     }
 
     public BlockMaidBeacon(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Nullable

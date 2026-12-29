@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.entity.favorability;
 
+import com.github.tartaricacid.touhoulittlemaid.util.ClampUtil;
 import com.github.tartaricacid.touhoulittlemaid.advancements.maid.TriggerType;
 import com.github.tartaricacid.touhoulittlemaid.api.event.MaidFavorabilityLevelChangeEvent;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
@@ -235,7 +236,7 @@ public class FavorabilityManager {
     public void add(int addPoint) {
         int favorability = maid.getFavorability();
         int levelBefore = getLevel();
-        int result = Mth.clamp(favorability + addPoint, 0, LEVEL_3_POINT);
+        int result = ClampUtil.clamp(favorability + addPoint, 0, LEVEL_3_POINT);
         maid.setFavorability(result);
         int levelAfter = getLevel();
 
@@ -277,14 +278,14 @@ public class FavorabilityManager {
     public void reduce(int reducePoint) {
         int favorability = maid.getFavorability();
         int pointByLevel = getPointByLevel(getLevel());
-        int result = Mth.clamp(favorability - reducePoint, pointByLevel, LEVEL_3_POINT);
+        int result = ClampUtil.clamp(favorability - reducePoint, pointByLevel, LEVEL_3_POINT);
         maid.setFavorability(result);
     }
 
     public void reduceWithoutLevel(int reducePoint) {
         int favorability = maid.getFavorability();
         int levelBefore = getLevel();
-        int result = Mth.clamp(favorability - reducePoint, 0, LEVEL_3_POINT);
+        int result = ClampUtil.clamp(favorability - reducePoint, 0, LEVEL_3_POINT);
         maid.setFavorability(result);
         int levelAfter = getLevel();
 

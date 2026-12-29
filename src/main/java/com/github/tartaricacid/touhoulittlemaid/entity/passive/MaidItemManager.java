@@ -201,7 +201,7 @@ public class MaidItemManager {
                 Block.popResource(level, pos, remindItemStack);
             }
         });
-        state.spawnAfterBreak(serverLevel, pos, tool, true);
+        state.spawnAfterBreak(serverLevel, pos, tool, true, maid);
     }
 
     /**
@@ -210,7 +210,7 @@ public class MaidItemManager {
     public void hurtAndBreak(ItemStack stack, int amount) {
         if (maid.level instanceof ServerLevel serverLevel) {
             stack.hurtAndBreak(amount, serverLevel, null/*maid*/, stackIn -> {
-                ItemStack instance = stackIn.getDefaultInstance();
+                ItemStack instance = stackIn.getItem().getDefaultInstance();
                 ItemBreakPackage msg = new ItemBreakPackage(maid.getId(), instance);
                 NetworkHandler.sendToNearby(maid, msg);
             });

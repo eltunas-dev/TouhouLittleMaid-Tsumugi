@@ -1,5 +1,8 @@
 package com.github.tartaricacid.touhoulittlemaid.loot;
 
+import java.util.Optional;
+import net.minecraft.world.level.storage.loot.ValidationContext;
+import net.minecraft.core.Holder;
 import com.github.tartaricacid.touhoulittlemaid.util.IdentifierUtil;
 import com.github.tartaricacid.touhoulittlemaid.init.InitItems;
 import com.github.tartaricacid.touhoulittlemaid.item.ItemSmartSlab;
@@ -15,7 +18,6 @@ import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
-import java.util.List;
 import java.util.UUID;
 
 public class SetInitMaidOwnerFunction extends LootItemConditionalFunction {
@@ -24,8 +26,8 @@ public class SetInitMaidOwnerFunction extends LootItemConditionalFunction {
             instance -> commonFields(instance).apply(instance, SetInitMaidOwnerFunction::new)
     );
 
-    protected SetInitMaidOwnerFunction(List<LootItemCondition> predicates) {
-        super(predicates);
+    protected SetInitMaidOwnerFunction(Optional<Holder<LootItemCondition>> condition) {
+        super(condition);
     }
 
     @Override
@@ -40,13 +42,17 @@ public class SetInitMaidOwnerFunction extends LootItemConditionalFunction {
     @Override
     protected ItemStack run(ItemStack stack, LootContext context) {
         if (stack.is(InitItems.SMART_SLAB_INIT)) {
-            Entity entity = context.getOptionalParameter(LootContextParams.THIS_ENTITY);
+            Entity entity = context.getOptional(LootContextParams.THIS_ENTITY);
             if (entity instanceof Player player) {
                 UUID uuid = player.getUUID();
                 ItemSmartSlab.setInitMaidOwner(stack, uuid);
             }
         }
         return stack;
+    }
+
+    @Override
+    protected void validateCustom(ValidationContext context) {
     }
 
     public static class Builder extends LootItemConditionalFunction.Builder<SetInitMaidOwnerFunction.Builder> {
@@ -57,7 +63,7 @@ public class SetInitMaidOwnerFunction extends LootItemConditionalFunction {
 
         @Override
         public LootItemFunction build() {
-            return new SetInitMaidOwnerFunction(this.getConditions());
+            return new SetInitMaidOwnerFunction(this.getCondition());
         }
     }
 }
