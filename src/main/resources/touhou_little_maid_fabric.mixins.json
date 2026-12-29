@@ -10,7 +10,6 @@
     "accessor.EntityAccessor",
     "accessor.ExperienceOrbAccessor",
     "accessor.LivingEntityAccessor",
-    "accessor.LootContextParamSetsAccessor",
     "accessor.MobAccessor",
     "accessor.NonNullListAccessor",
     "accessor.ReloadableResourceManagerAccessor",

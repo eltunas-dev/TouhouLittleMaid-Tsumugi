@@ -40,7 +40,7 @@ public abstract class ClientLevelMixin extends Level {
     }
 
     @WrapOperation(
-            method = "addBreakingBlockEffect",
+            method = "addBreakingBlockEffects",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;shouldSpawnTerrainParticles()Z")
     )
     private boolean tlm$addHitEffects(BlockState instance, Operation<Boolean> original) {

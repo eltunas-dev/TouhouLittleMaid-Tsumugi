@@ -24,13 +24,13 @@ public abstract class ParrotMixin {
             method = "imitateNearbyMobs",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/entity/Mob;isSilent()Z"
+                    target = "Lnet/minecraft/world/entity/Mob;getType()Lnet/minecraft/world/entity/EntityType;"
             ),
             cancellable = true
     )
     private static void mobIsSilent(Level level, Entity parrot, CallbackInfoReturnable<Boolean> cir, @Local Mob mob) {
         // 因为女仆模组对应的客户端 Sound Instance 非常特殊，需要自行处理发包
-        if (mob instanceof EntityMaid maid) {
+        if (mob instanceof EntityMaid maid && !maid.isSilent()) {
             SoundEvent soundevent = SoundUtil.environmentSound(maid, InitSounds.MAID_IDLE, 0.5f);
             // 服务端发送在鹦鹉坐标播放女仆语音的包
             if (!level.isClientSide()) {
