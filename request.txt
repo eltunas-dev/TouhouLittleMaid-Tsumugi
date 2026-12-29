@@ -1,32 +1,16 @@
-find BlockSoundSet
-find fabric/api/(object|registry|event/registry|block|villager|content)
-sig net/minecraft/world/level/block/sounds/BlockSoundSet
-sig net/minecraft/world/entity/ai/village/poi/PoiTypes
-sig net/minecraft/world/entity/ai/village/poi/PoiType
-code net/minecraft/world/entity/ai/village/poi/PoiTypes (register|registerBlockStates|forState)\(
-sig net/minecraft/client/renderer/texture/TextureProvider2d
-sig net/minecraft/client/renderer/texture/TextureProviderMipped2d
-sig net/minecraft/client/renderer/texture/VanillaTextureProvider2d
-sig net/minecraft/client/renderer/texture/ExternalTextureProvider
-sig net/minecraft/client/renderer/texture/ExternalTextureProvider$ExternalTexture
-sig net/minecraft/client/renderer/texture/ExternalTextureProvider$Dumper
-sig net/minecraft/client/renderer/texture/TextureManager$Entry
-code net/minecraft/client/renderer/texture/TextureManager (registerProvider|getTexture|release|reload)\(
-code net/minecraft/client/renderer/texture/TextureProvider2d (prepareState|createTexture|releaseTexture|missingState|loadContents)\(
-code net/minecraft/client/renderer/texture/TextureResources from2dImage
-sig com/mojang/renderpearl/api/commands/CommandEncoder
-sig net/minecraft/client/gui/GuiPipeline
-sig net/minecraft/client/gui/render/TextureSetup
-sig net/minecraft/commands/arguments/SerializableArgumentTypes
-sig net/minecraft/commands/ArgumentUtils
-sig net/minecraft/commands/suggestions/SuggestionProviders
-sig net/fabricmc/fabric/api/client/rendering/v1/level/LevelSubmitContext
-sig net/fabricmc/fabric/api/client/rendering/v1/level/LevelTerrainRenderContext
-sig net/minecraft/client/renderer/state/level/LevelRenderState
-sig net/minecraft/client/renderer/entity/player/PlayerRenderState
-sig net/minecraft/world/item/Item$Properties shovel|Shovel
-sig net/minecraft/world/level/storage/loot/predicates/LootItemCondition
-sig net/minecraft/world/entity/monster/cubemob/Slime
-sig net/minecraft/world/entity/monster/cubemob/MagmaCube
-sig net/minecraft/client/renderer/entity/state/SlimeRenderState
-code net/minecraft/client/renderer/LevelRenderer (render|addMainThreadGizmos|collectPerFrameRenderThreadGizmos)\(
+find /(PlayerRenderState|LevelExtractor|AvatarRenderState|KeyEvent|MouseButtonEvent)$
+sig net/minecraft/client/input/KeyEvent
+sig net/minecraft/client/input/MouseButtonEvent
+sig net/minecraft/client/KeyMapping
+sig com/mojang/blaze3d/platform/InputConstants (PRESS|RELEASE|REPEAT|MOUSE_BUTTON_LEFT|KEY_C|KEY_X|KEY_ENTER|KEY_RETURN|KEY_UP|KEY_DOWN|KEY_ESCAPE|KEYCODE_ESC|KEY_NUMPAD|getKey)\b
+sig com/mojang/blaze3d/platform/InputConstants$Type
+sig net/minecraft/client/renderer/extract/LevelExtractor (extract|submit)
+sig net/minecraft/world/level/block/sounds/BlockSoundSets  (WOOD|STONE|MUD|GRASS|EMPTY)\b
+sig net/minecraft/client/KeyboardHandler
+sig net/fabricmc/fabric/api/tag/convention/v2/ConventionalItemTags SHOVEL
+sig net/minecraft/tags/ItemTags SHOVEL
+sig net/minecraft/client/gui/screens/inventory/AbstractContainerScreen
+sig net/minecraft/client/gui/components/AbstractWidget
+sig net/minecraft/client/gui/components/Renderable
+sig net/minecraft/client/gui/components/AbstractButton
+sig net/minecraft/client/gui/components/events/GuiEventListener
