@@ -1,5 +1,4 @@
-find commands/arguments/[A-Za-z]*(Float|Int|String|Bool|Double|Word|Number|Long)[A-Za-z]*$
-find ArgumentTypeInfos
-code net.minecraft.commands.synchronization.ArgumentTypeInfos bootstrap
-code net.minecraft.commands.CommandBox validate|onvert.*rgument
-code net.minecraft.server.commands.TimeCommand register
+sig net.minecraft.commands.arguments.BooleanArgument
+sig net.minecraft.commands.arguments.FloatArgument
+sig net.minecraft.commands.arguments.IntegerArgument
+sig net.minecraft.commands.arguments.StringArgument
