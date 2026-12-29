@@ -6,7 +6,7 @@ import com.github.tartaricacid.touhoulittlemaid.data.PowerAttachment;
 import com.github.tartaricacid.touhoulittlemaid.init.InitDataAttachment;
 import com.github.tartaricacid.touhoulittlemaid.network.message.SyncDataPackage;
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.FloatArgumentType;
+import net.minecraft.commands.arguments.FloatArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -32,7 +32,7 @@ public final class PowerCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         LiteralArgumentBuilder<CommandSourceStack> pack = Commands.literal(POWER_NAME);
         RequiredArgumentBuilder<CommandSourceStack, EntitySelector> targets = Commands.argument(TARGETS_NAME, EntityArgument.players());
-        RequiredArgumentBuilder<CommandSourceStack, Float> count = Commands.argument(COUNT_NAME, FloatArgumentType.floatArg(0, PowerAttachment.MAX_POWER));
+        RequiredArgumentBuilder<CommandSourceStack, Float> count = Commands.argument(COUNT_NAME, FloatArgument.floatArg(0, PowerAttachment.MAX_POWER));
         RequiredArgumentBuilder<CommandSourceStack, String> handleType = HandleTypeArgument.argument(HANDLE_NAME);
 
         pack.then(Commands.literal(GET_NAME).then(targets.executes(PowerCommand::getPower)));
@@ -42,7 +42,7 @@ public final class PowerCommand {
 
     private static int handlePower(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         Collection<ServerPlayer> players = EntityArgument.getPlayers(context, TARGETS_NAME);
-        float count = FloatArgumentType.getFloat(context, COUNT_NAME);
+        float count = FloatArgument.getFloat(context, COUNT_NAME);
         String type = HandleTypeArgument.getType(context, HANDLE_NAME);
         for (ServerPlayer player : players) {
             PowerAttachment powerAttachment = player.getAttachedOrCreate(InitDataAttachment.POWER_NUM, () -> new PowerAttachment(0));

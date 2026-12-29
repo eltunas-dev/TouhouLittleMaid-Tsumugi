@@ -4,7 +4,7 @@ import com.github.tartaricacid.touhoulittlemaid.command.arguments.HandleTypeArgu
 import com.github.tartaricacid.touhoulittlemaid.data.MaidNumAttachment;
 import com.google.common.base.Supplier;
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -31,7 +31,7 @@ public final class MaidNumCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         LiteralArgumentBuilder<CommandSourceStack> pack = Commands.literal(MAID_NUM_NAME);
         RequiredArgumentBuilder<CommandSourceStack, EntitySelector> targets = Commands.argument(TARGETS_NAME, EntityArgument.players());
-        RequiredArgumentBuilder<CommandSourceStack, Integer> count = Commands.argument(COUNT_NAME, IntegerArgumentType.integer(0));
+        RequiredArgumentBuilder<CommandSourceStack, Integer> count = Commands.argument(COUNT_NAME, IntegerArgument.integer(0));
         RequiredArgumentBuilder<CommandSourceStack, String> handleType = HandleTypeArgument.argument(HANDLE_NAME);
 
         pack.then(Commands.literal(GET_NAME).then(targets.executes(MaidNumCommand::getMaidNum)));
@@ -41,7 +41,7 @@ public final class MaidNumCommand {
 
     private static int handleMaidNum(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         Collection<ServerPlayer> players = EntityArgument.getPlayers(context, TARGETS_NAME);
-        int count = IntegerArgumentType.getInteger(context, COUNT_NAME);
+        int count = IntegerArgument.getInteger(context, COUNT_NAME);
         String type = HandleTypeArgument.getType(context, HANDLE_NAME);
         Supplier<MaidNumAttachment> defaultAttach = () -> new MaidNumAttachment(0);
         for (Player player : players) {

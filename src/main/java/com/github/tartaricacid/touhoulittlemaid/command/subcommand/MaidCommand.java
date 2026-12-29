@@ -2,8 +2,8 @@ package com.github.tartaricacid.touhoulittlemaid.command.subcommand;
 
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -31,8 +31,8 @@ public class MaidCommand {
         LiteralArgumentBuilder<CommandSourceStack> noAi = Commands.literal(NO_AI_NAME);
         LiteralArgumentBuilder<CommandSourceStack> xp = Commands.literal(XP);
 
-        RequiredArgumentBuilder<CommandSourceStack, Boolean> booleanResult = Commands.argument(RESULT_NAME, BoolArgumentType.bool());
-        RequiredArgumentBuilder<CommandSourceStack, Integer> intResult = Commands.argument(RESULT_NAME, IntegerArgumentType.integer());
+        RequiredArgumentBuilder<CommandSourceStack, Boolean> booleanResult = Commands.argument(RESULT_NAME, BooleanArgument.bool());
+        RequiredArgumentBuilder<CommandSourceStack, Integer> intResult = Commands.argument(RESULT_NAME, IntegerArgument.integer());
 
         pack.then(targets.then(noAi.then(booleanResult.executes(MaidCommand::handleMaidNoAi))));
         pack.then(targets.then(xp.then(intResult.executes(MaidCommand::handleMaidXp))));
@@ -42,7 +42,7 @@ public class MaidCommand {
 
     private static int handleMaidNoAi(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         Entity entity = EntityArgument.getEntity(context, TARGETS_NAME);
-        boolean noAi = BoolArgumentType.getBool(context, RESULT_NAME);
+        boolean noAi = BooleanArgument.getBool(context, RESULT_NAME);
         if (entity instanceof EntityMaid maid) {
             maid.setNoAi(noAi);
             context.getSource().sendSuccess(() -> Component.translatable("commands.touhou_little_maid.maid.no_ai.success", String.valueOf(noAi)), true);
@@ -54,7 +54,7 @@ public class MaidCommand {
 
     private static int handleMaidXp(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         Entity entity = EntityArgument.getEntity(context, TARGETS_NAME);
-        int xpCount = IntegerArgumentType.getInteger(context, RESULT_NAME);
+        int xpCount = IntegerArgument.getInteger(context, RESULT_NAME);
         if (entity instanceof EntityMaid maid) {
             maid.setExperience(xpCount);
             context.getSource().sendSuccess(() -> Component.translatable("commands.touhou_little_maid.maid.xp.success", String.valueOf(xpCount)), true);

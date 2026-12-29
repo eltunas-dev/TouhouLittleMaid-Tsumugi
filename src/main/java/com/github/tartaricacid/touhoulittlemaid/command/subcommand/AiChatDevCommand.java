@@ -7,7 +7,7 @@ import com.github.tartaricacid.touhoulittlemaid.ai.manager.entity.ChatClientInfo
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import com.google.common.collect.Lists;
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -52,8 +52,8 @@ public final class AiChatDevCommand {
                 .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
                 .then(RequiredArgumentBuilder.<CommandSourceStack, net.minecraft.commands.arguments.selector.EntitySelector>
                                 argument(MAID, EntityArgument.entity())
-                        .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument(LANGUAGE, StringArgumentType.word())
-                                .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument(MESSAGE, StringArgumentType.greedyString())
+                        .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument(LANGUAGE, StringArgument.word())
+                                .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument(MESSAGE, StringArgument.greedyString())
                                         .executes(AiChatDevCommand::say))));
     }
 
@@ -71,8 +71,8 @@ public final class AiChatDevCommand {
             return 0;
         }
 
-        String language = StringArgumentType.getString(context, LANGUAGE);
-        String message = StringArgumentType.getString(context, MESSAGE);
+        String language = StringArgument.getString(context, LANGUAGE);
+        String message = StringArgument.getString(context, MESSAGE);
         // name/description 只进提示词的人设段，与本探针要测的东西无关，给最小可用值
         ChatClientInfo clientInfo = new ChatClientInfo(language, maid.getName().getString(), Lists.newArrayList());
 

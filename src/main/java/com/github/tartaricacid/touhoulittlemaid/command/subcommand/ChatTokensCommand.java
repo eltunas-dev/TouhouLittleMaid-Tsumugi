@@ -4,7 +4,7 @@ import com.github.tartaricacid.touhoulittlemaid.command.arguments.HandleTypeArgu
 import com.github.tartaricacid.touhoulittlemaid.data.ChatTokensAttachment;
 import com.github.tartaricacid.touhoulittlemaid.init.InitDataAttachment;
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -29,7 +29,7 @@ public final class ChatTokensCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> get() {
         LiteralArgumentBuilder<CommandSourceStack> pack = Commands.literal(TOKENS);
         RequiredArgumentBuilder<CommandSourceStack, EntitySelector> targets = Commands.argument(TARGETS_NAME, EntityArgument.players());
-        RequiredArgumentBuilder<CommandSourceStack, Integer> count = Commands.argument(COUNT_NAME, IntegerArgumentType.integer(0));
+        RequiredArgumentBuilder<CommandSourceStack, Integer> count = Commands.argument(COUNT_NAME, IntegerArgument.integer(0));
         RequiredArgumentBuilder<CommandSourceStack, String> handleType = HandleTypeArgument.argument(HANDLE_NAME);
 
         pack.then(Commands.literal(GET_NAME).then(targets.executes(ChatTokensCommand::getTokens)));
@@ -39,7 +39,7 @@ public final class ChatTokensCommand {
 
     private static int handleTokens(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         Collection<ServerPlayer> players = EntityArgument.getPlayers(context, TARGETS_NAME);
-        int count = IntegerArgumentType.getInteger(context, COUNT_NAME);
+        int count = IntegerArgument.getInteger(context, COUNT_NAME);
         String type = HandleTypeArgument.getType(context, HANDLE_NAME);
         for (Player player : players) {
             switch (type) {
