@@ -26,6 +26,12 @@ loom {
             vmArg "-Dfabric-api.gametest.report-file=${projectDir}/build/gametest/report.xml"
             runDir "build/gametest"
         }
+        if (project.hasProperty('withClientTests')) clientScenario {
+            client()
+            name = "Client Scenario"
+            vmArg "-Dfabric.client.gametest"
+            runDir "build/client-scenario"
+        }
         // 专服联机测试用的客户端。必须与 runServer 分开 runDir：两者都用 run/ 时，
         // 正在运行的服务器锁住 run/.fabric/processedMods/*.jar，客户端重映射 mod 时删不掉，
         // 直接 FileSystemException 启动失败。
@@ -208,6 +214,13 @@ def excludedSources = [
 if (!withGameTests) {
     excludedSources += ["${tlm}/gametest/**", '**/*GameTest.java']
 }
+def withClientTests = project.hasProperty('withClientTests')
+if (withClientTests) {
+    excludedSources -= ["${tlm}/gametest/**"]
+    excludedSources += ["${tlm}/gametest/*.java"]
+} else {
+    excludedSources += ["${tlm}/gametest/client/**"]
+}
 def excludedResources = [
         '.cache/**',
         'data/tacz/**',
@@ -235,6 +248,9 @@ dependencies {
 
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    if (withClientTests) {
+        implementation fabricApi.module("fabric-client-gametest-api-v1", project.fabric_version)
+    }
 
     compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
     annotationProcessor 'com.google.code.findbugs:jsr305:3.0.2'
@@ -383,6 +399,15 @@ processResources {
     }
 
     inputs.property "withGameTests", withGameTests
+    inputs.property "withClientTests", withClientTests
+    if (withClientTests) {
+        doLast {
+            def meta = new File(destinationDir, 'fabric.mod.json')
+            def json = new groovy.json.JsonSlurper().parse(meta)
+            json.entrypoints['fabric-client-gametest'] = ['com.github.tartaricacid.touhoulittlemaid.gametest.client.MaidClientScenario']
+            meta.setText(groovy.json.JsonOutput.toJson(json), 'UTF-8')
+        }
+    }
     if (withGameTests) {
         def gameTests = fileTree('src/main/java') { include "${tlm}/gametest/**", '**/*GameTest.java' }
                 .matching { include '**/*GameTest.java' }.files
