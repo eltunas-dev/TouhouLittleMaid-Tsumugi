@@ -1,21 +1,26 @@
-sig net.minecraft.sounds.SoundEvents WOOL|GLASS_BR|GENERIC_DRINK
-sig net.minecraft.world.level.block.sounds.BlockSoundSets WOOL|GLASS
-sig net.minecraft.world.level.block.sounds.BlockSoundSet
-sig net.minecraft.client.core.registries.BuiltInClientRegistries
-sig net.minecraft.client.renderer.special.SpecialModelRenderers
-sig net.neoforged.fml.config.ModConfig$Type
-sig net.minecraft.world.entity.SwingState
-code net.minecraft.world.entity.LivingEntity swing\(|getSwingAnimation|isSwinging|getCurrentSwing
-sig net.minecraft.world.level.block.state.StateHolder
-code net.minecraft.client.renderer.entity.EntityRenderers createEntityRenderers|validate|register
-find ColorCollection$
-sig net.minecraft.world.item.component.Consumable
-sig net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager
-sig net.minecraft.core.registries.BuiltInRegistries (MENU|LOOT)
-sig net.minecraft.world.entity.item.ItemEntity vuln
-sig net.minecraft.world.entity.Entity vuln|markHurt|syncVel
-sig net.minecraft.commands.ParseContext
-code net.minecraft.client.gui.screens.social.EntityPortraitWidget extractEntityInInventoryFollowsMouse
-sig net.minecraft.client.renderer.SubmitNodeCollector
-sig net.minecraft.client.renderer.OrderedSubmitNodeCollector
-code net.minecraft.world.entity.LivingEntity ^ P void (baseTick|tick)\(
+sig net.minecraft.world.entity.LivingEntity$SwingState
+code net.minecraft.world.entity.LivingEntity$SwingState tick|start|getAnimation
+sig net.minecraft.world.entity.LivingEntity$SwingDescription
+code net.minecraft.world.entity.LivingEntity void tick\(\)
+find client/rendering/v1/[A-Za-z]*Registry$
+sig net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry
+sig net.fabricmc.fabric.api.client.screenhandler.v1.ScreenHandlerRegistry
+find neoforged/fml/config/
+find ModConfig
+sig net.minecraft.world.entity.Mob swing
+code net.minecraft.world.entity.Mob swing
+sig net.minecraft.world.item.ItemStack Animation
+sig net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction
+sig net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction$Builder
+sig net.minecraft.world.item.component.CookingFuel
+sig net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt
+code net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity getBurnDuration|getSpeedMultiplier|getTotalCookTime
+code net.minecraft.world.level.block.entity.BaseContainerBlockEntity getLootContext
+sig net.minecraft.world.level.storage.loot.parameters.LootContextParams
+code net.minecraft.world.level.storage.loot.parameters.LootContextParamSets static\$26|static\$25|static\$27
+sig net.minecraft.world.level.block.ColorCollection
+sig net.minecraft.world.level.block.sounds.BlockSoundCollection
+sig net.minecraft.world.entity.LivingEntity knockback|checkFallDamage|applyItemBlocking|hurtServer|startSleeping|onEquippedItemBroken|damageSources|dropFromLoot|createItemStackToDrop|die\(
+sig net.minecraft.world.entity.Entity checkFallDamage|playStepSound|interpolat|lerp|removeWhenFar|makeSound|onInsideBlock|tryCheckInside
+codeold net.minecraft.client.gui.screens.inventory.InventoryScreen extractEntityInInventoryFollowsMouse
+code net.minecraft.client.gui.screens.social.EntityPortraitWidget extractRenderState
