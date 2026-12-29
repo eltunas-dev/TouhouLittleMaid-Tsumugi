@@ -1,5 +1,7 @@
 package com.github.tartaricacid.touhoulittlemaid.client.renderer.entity.state;
 
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.InteractionHand;
 import com.github.tartaricacid.touhoulittlemaid.util.SwingUtil;
 import com.github.tartaricacid.touhoulittlemaid.api.animation.IAnimation;
 import cn.sh1rocu.touhoulittlemaid.util.neoforge.ClientHooks;
@@ -291,6 +293,12 @@ public class EntityMaidRenderState extends HumanoidRenderState {
         state.health = maid.getHealth();
         state.maxHealth = maid.getMaxHealth();
         state.randomNumber = maid.getUUID().getLeastSignificantBits();
+    }
+
+    /** Arm of the running swing; the main arm when idle, like the attackArm field vanilla had before 26.4 */
+    public HumanoidArm getAttackArm() {
+        boolean offHand = this.currentSwing != null && this.currentSwing.hand() == InteractionHand.OFF_HAND;
+        return offHand ? this.mainArm.getOpposite() : this.mainArm;
     }
 
     private static void extractBehaviorState(EntityMaid maid, EntityMaidRenderState state) {

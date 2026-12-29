@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.entity.passive;
 
+import java.util.Optional;
 import com.github.tartaricacid.touhoulittlemaid.util.ClampUtil;
 import cn.sh1rocu.touhoulittlemaid.util.enchant.EnchantmentUtil;
 import cn.sh1rocu.touhoulittlemaid.util.transfer.ItemUtil;
@@ -209,12 +210,12 @@ public class MaidCombatManager {
         return null;
     }
 
-    float applyItemBlocking(ServerLevel level, DamageSource source, float damage,
-                            TriFunction<ServerLevel, DamageSource, Float, Float> superMethod
+    Optional<Float> applyItemBlocking(ServerLevel level, DamageSource source, float damage,
+                            TriFunction<ServerLevel, DamageSource, Float, Optional<Float>> superMethod
     ) {
         boolean shouldPredicateBlockItemBreaking = maid.isBlocking();
         InteractionHand interactionhand = maid.getUsedItemHand();
-        float v = superMethod.apply(level, source, damage);
+        Optional<Float> v = superMethod.apply(level, source, damage);
         if (shouldPredicateBlockItemBreaking && maid.getUseItem().isEmpty()) {
             if (interactionhand == InteractionHand.MAIN_HAND) {
                 maid.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);

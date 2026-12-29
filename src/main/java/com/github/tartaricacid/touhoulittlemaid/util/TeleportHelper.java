@@ -48,7 +48,7 @@ public final class TeleportHelper {
         boolean isMotion = blocksMotion(blockState);
         boolean isWater = blockState.getFluidState().is(FluidTags.WATER);
         if (isMotion && !isWater) {
-            boolean teleportIsSuccess = maid.randomTeleport(x, y, z, true);
+            boolean teleportIsSuccess = maid.randomTeleport(x, y, z, true, _ -> false);
             if (teleportIsSuccess && !maid.isSilent()) {
                 maid.level.playSound(null, maid.xo, maid.yo, maid.zo, SoundEvents.ENDERMAN_TELEPORT, maid.getSoundSource(), 1.0F, 1.0F);
                 maid.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);

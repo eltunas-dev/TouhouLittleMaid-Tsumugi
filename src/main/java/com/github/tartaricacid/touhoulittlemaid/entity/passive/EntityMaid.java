@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.entity.passive;
 
+import java.util.Optional;
 import cn.sh1rocu.touhoulittlemaid.api.extension.IEntity;
 import cn.sh1rocu.touhoulittlemaid.util.PacketDistributor;
 import cn.sh1rocu.touhoulittlemaid.util.transfer.ItemUtil;
@@ -766,8 +767,10 @@ public class EntityMaid extends MaidManagerHost implements IEntity, CrossbowAtta
     }
 
     @Override
-    public void startSleeping(BlockPos pos) {
-        super.startSleeping(pos);
+    public boolean startSleeping(BlockPos pos) {
+        if (!super.startSleeping(pos)) {
+            return false;
+        }
 
         // 睡觉时自动满血，增加好感度，并触发睡觉成就
         this.setHealth(this.getMaxHealth());
@@ -775,6 +778,7 @@ public class EntityMaid extends MaidManagerHost implements IEntity, CrossbowAtta
         if (this.getOwner() instanceof ServerPlayer serverPlayer) {
             InitTrigger.MAID_EVENT.trigger(serverPlayer, TriggerType.MAID_SLEEP);
         }
+        return true;
     }
 
     public boolean isMaidInSittingPose() {
@@ -1023,7 +1027,7 @@ public class EntityMaid extends MaidManagerHost implements IEntity, CrossbowAtta
     }
 
     @Override
-    public float applyItemBlocking(ServerLevel level, DamageSource source, float damage) {
+    public Optional<Float> applyItemBlocking(ServerLevel level, DamageSource source, float damage) {
         return this.combatManager.applyItemBlocking(
                 level, source, damage, super::applyItemBlocking
         );
