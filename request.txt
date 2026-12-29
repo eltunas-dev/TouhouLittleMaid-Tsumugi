@@ -1,9 +1,5 @@
-sig net.fabricmc.fabric.api.permission.v1.PermissionContext
-sig net.fabricmc.fabric.api.permission.v1.PermissionContext$Key
-sig net.fabricmc.fabric.api.permission.v1.PermissionContextOwner
-sig net.fabricmc.fabric.api.permission.v1.PermissionContext$Type
-code net.fabricmc.fabric.api.permission.v1.PermissionPredicates custom
-code net.fabricmc.fabric.api.permission.v1.PermissionPredicates require.5|require.10|require.11
-sig net.fabricmc.fabric.impl.permission.FabricPermissionCommandCheck
-code net.fabricmc.fabric.impl.permission.CommandPermissionContext get|uuid|type
-sig net.minecraft.server.MinecraftServer isSingleplayer|getSingleplayer
+find commands/arguments/[A-Za-z]*(Float|Int|String|Bool|Double|Word|Number|Long)[A-Za-z]*$
+find ArgumentTypeInfos
+code net.minecraft.commands.synchronization.ArgumentTypeInfos bootstrap
+code net.minecraft.commands.CommandBox validate|onvert.*rgument
+code net.minecraft.server.commands.TimeCommand register
