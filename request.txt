@@ -1,4 +1,17 @@
-sig net.minecraft.sounds.SoundEvents GLASS
-code net.minecraft.client.renderer.feature.TextFeatureRenderer$Content$StandaloneBackground render|extract|prepare
-sig net.minecraft.client.renderer.feature.TextFeatureRenderer$Content$StandaloneBackground
-code net.minecraft.client.renderer.SubmitNodeCollection submitTextBackground
+sig net.minecraft.client.renderer.entity.state.LivingEntityRenderState
+sig net.minecraft.client.renderer.entity.state.ArmedEntityRenderState
+sig net.minecraft.client.renderer.entity.state.HumanoidRenderState
+code net.minecraft.client.renderer.entity.state.ArmedEntityRenderState extractArmed
+codeold net.minecraft.client.renderer.entity.state.ArmedEntityRenderState extractArmed
+sig net.minecraft.world.entity.Entity moveOrInter|setPosPath
+find entity/PositionPath
+sig net.minecraft.world.entity.PositionPath
+find item/.*[Hh]oe
+sig net.minecraft.tags.ItemTags HOE
+sig net.minecraft.world.entity.LivingEntity randomTeleport
+code net.minecraft.world.entity.LivingEntity randomTeleport
+sig net.minecraft.tags.BlockTags TELEP
+code net.minecraft.world.item.consume_effects.TeleportRandomlyConsumeEffect apply
+code net.minecraft.world.entity.LivingEntity Float. applyItemBlocking
+codeold net.minecraft.world.entity.LivingEntity float applyItemBlocking
+code net.minecraft.world.entity.LivingEntity boolean startSleeping
