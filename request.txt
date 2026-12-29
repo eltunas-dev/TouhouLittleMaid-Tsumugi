@@ -1,17 +1,9 @@
-sig net.minecraft.client.renderer.entity.state.LivingEntityRenderState
-sig net.minecraft.client.renderer.entity.state.ArmedEntityRenderState
-sig net.minecraft.client.renderer.entity.state.HumanoidRenderState
-code net.minecraft.client.renderer.entity.state.ArmedEntityRenderState extractArmed
-codeold net.minecraft.client.renderer.entity.state.ArmedEntityRenderState extractArmed
-sig net.minecraft.world.entity.Entity moveOrInter|setPosPath
-find entity/PositionPath
-sig net.minecraft.world.entity.PositionPath
-find item/.*[Hh]oe
-sig net.minecraft.tags.ItemTags HOE
-sig net.minecraft.world.entity.LivingEntity randomTeleport
-code net.minecraft.world.entity.LivingEntity randomTeleport
-sig net.minecraft.tags.BlockTags TELEP
-code net.minecraft.world.item.consume_effects.TeleportRandomlyConsumeEffect apply
-code net.minecraft.world.entity.LivingEntity Float. applyItemBlocking
-codeold net.minecraft.world.entity.LivingEntity float applyItemBlocking
-code net.minecraft.world.entity.LivingEntity boolean startSleeping
+find client/gametest/v1
+sig net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest
+sig net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext
+sig net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext
+sig net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext
+sig net.fabricmc.fabric.api.client.gametest.v1.context.TestClientLevelContext
+sig net.fabricmc.fabric.api.client.gametest.v1.context.TestClientWorldContext
+sig net.fabricmc.fabric.api.client.gametest.v1.TestInput
+sig net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldBuilder
