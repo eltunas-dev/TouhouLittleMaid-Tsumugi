@@ -1,5 +1,7 @@
 package cn.sh1rocu.touhoulittlemaid.mixin.common;
 
+import java.util.HashMap;
+import org.spongepowered.asm.mixin.Mutable;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import com.github.tartaricacid.touhoulittlemaid.init.InitSounds;
 import net.minecraft.sounds.SoundEvent;
@@ -18,10 +20,14 @@ import java.util.Map;
 public class ParrotMixin {
     @Shadow
     @Final
+    @Mutable
     private static Map<EntityType<?>, SoundEvent> MOB_SOUND_MAP;
 
     @Inject(method = "<clinit>", at = @At("TAIL"))
     private static void tlm$addSound(CallbackInfo ci) {
-        MOB_SOUND_MAP.put(EntityMaid.TYPE, InitSounds.MAID_IDLE);
+        // The vanilla map is immutable since 26.4
+        Map<EntityType<?>, SoundEvent> sounds = new HashMap<>(MOB_SOUND_MAP);
+        sounds.put(EntityMaid.TYPE, InitSounds.MAID_IDLE);
+        MOB_SOUND_MAP = sounds;
     }
 }
