@@ -1,22 +1,4 @@
-sig fuzs.forgeconfigapiport.fabric.fml.config.ModConfig$Type
-sig fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry
-code net.minecraft.client.renderer.blockentity.ShulkerBoxRenderer submit
-code net.minecraft.client.renderer.entity.EntityRenderer submitNameTag|submitNameDisplay|submitTextBackground
-find TextFeatureRenderer
-find TextBackground
-sig net.minecraft.client.renderer.rendertype.RenderTypes ext|ranslucent|debug|gui
-sig net.minecraft.client.renderer.blockentity.BannerRenderer submit
-code net.minecraft.client.renderer.blockentity.BannerRenderer submitBanner\(
-sig net.minecraft.world.level.Level sHolder|soundset|playSound|lockSoundSet
-sig net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase ound|olid|spawnAfter
-sig net.minecraft.world.level.block.Block spawnAfter|getDrops|dropResources|playerDestroy|popResource
-sig net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball
-sig net.minecraft.client.particle.ParticleEngine
-sig net.minecraft.client.multiplayer.ClientPacketListener rovider|ights|registryAccess|enabledFeatures
-sig net.minecraft.world.clock.ClockManager
-sig net.minecraft.client.gui.components.AbstractWidget
-sig net.minecraft.client.gui.screens.Screen add|render|children
-sig net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
-sig net.minecraft.client.gui.components.Renderable
-sig net.minecraft.world.entity.ai.behavior.CrossbowAttack
-sig net.minecraft.client.renderer.entity.EntityRenderDispatcher
+sig net.minecraft.sounds.SoundEvents GLASS
+code net.minecraft.client.renderer.feature.TextFeatureRenderer$Content$StandaloneBackground render|extract|prepare
+sig net.minecraft.client.renderer.feature.TextFeatureRenderer$Content$StandaloneBackground
+code net.minecraft.client.renderer.SubmitNodeCollection submitTextBackground
