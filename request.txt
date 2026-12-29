@@ -1,3 +1,5 @@
-find [Ss]uggestion(Provider|Type|s?)$
-sig net.minecraft.commands.synchronization.SuggestionProviders
-find commands/.*[Ss]uggest
+sig net.minecraft.commands.suggestions.SuggestLiteralString
+sig net.minecraft.commands.suggestions.CustomSuggestion
+sig net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion
+sig net.minecraft.commands.suggestions.SuggestionProviders
+code net.minecraft.commands.suggestions.SuggestLiteralString uggest
