@@ -1,36 +1,36 @@
-sig net.minecraft.client.gui.screens.social.EntityPortraitWidget extractEntity|renderEntity
-code net.minecraft.client.gui.screens.social.EntityPortraitWidget extractEntityInInventoryFollowsMouse
-code net.minecraft.client.gui.screens.inventory.InventoryScreen NOPE
-codeold net.minecraft.client.gui.screens.inventory.InventoryScreen extractEntityInInventoryFollowsMouse
-sig net.minecraft.world.level.material.Fluids
-sig net.minecraft.client.gui.Hud
-sig net.minecraft.world.entity.LivingEntity wing|ttack
-code net.minecraft.world.entity.LivingEntity getSwingAnimation|isSwinging|getCurrentSwing|tickSwing
-sig net.minecraft.util.Prediction
-sig net.minecraft.util.Util rowse|pen|latform|OS
-find DesktopIntegration|SystemOpener|Desktop|BrowserUtil|openUri
-sig com.mojang.blaze3d.platform.VideoMode
-sig net.minecraft.world.item.component.CookingFuel
-code net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity getBurnDuration|isFuel|serverTick
-sig net.minecraft.world.inventory.FurnaceFuelSlot
-code net.minecraft.world.inventory.FurnaceFuelSlot mayPlace
-sig net.minecraft.world.clock.ClockInstance
-sig net.minecraft.client.gui.screens.MenuScreens
-sig net.minecraft.client.renderer.entity.EntityRenderers
-sig net.minecraft.client.renderer.blockentity.BlockEntityRenderers
-find fabric/api/client/rendering/v1/[A-Za-z]*$
-find fabric/api/client/(screen|menu|gui)
-find fabric/api/.*(ScreenProvider|MenuScreen|MenuRegistry|MenuType)
-sigold net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase blocksMotion
-codeold net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase blocksMotion
-sig net.minecraft.world.item.ItemStack Default|is\(|isSame
-sig net.minecraft.world.level.Level uel|structure|Clock|setBlock|rewing
-sig net.minecraft.world.level.block.Block pushEntities|setBlock|UPDATE
-sig net.minecraft.client.gui.GuiGraphicsExtractor
-sig net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
-sig net.minecraft.client.Minecraft creen|gui|execute
-sig net.minecraft.client.gui.Font$DisplayMode
-find SwingAnimationType$
-sig net.minecraft.client.renderer.SubmitNodeCollector
-sig net.minecraft.client.gui.components.AbstractWidget
-sig net.minecraft.client.gui.screens.Screen
+code net.minecraft.client.renderer.entity.EntityRenderers register|entityKey|validateReg
+code net.minecraft.client.gui.screens.MenuScreens register|getConstructor|menuTypeKey
+code net.minecraft.client.renderer.blockentity.BlockEntityRenderers register|blockEntityKey|createEntityRenderers
+find net/minecraft/client/.*(Registr|registr)
+find fabric/(api|impl)/client/.*[Rr]egistr
+sig net.minecraft.client.gui.screens.social.EntityPortraitWidget
+code net.minecraft.client.gui.screens.social.EntityPortraitWidget extractRenderState\(
+sig net.minecraft.client.gui.components.SlotWidget
+find SlotWidget
+code net.minecraft.client.renderer.special.SpecialModelRenderers bootstrap
+sig net.minecraft.world.entity.LivingEntity$SwingState
+code net.minecraft.world.entity.LivingEntity$SwingState getAnimation|tick
+sig net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt
+code net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity getLootContext|getSpeedMultiplier|lambda.getBurn
+code net.minecraft.world.inventory.AbstractFurnaceMenu isFuel
+sig net.minecraft.client.gui.components.ChatComponent
+sig net.minecraft.locale.Language
+sig net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager
+sig net.minecraft.world.entity.EntityTypes SLIME|MAGMA|EXPERIENCE_ORB
+sig net.minecraft.client.renderer.blockentity.BannerRenderer
+sig net.minecraft.world.level.block.BedBlock
+sig net.minecraft.world.level.block.HorizontalDirectionalBlock
+sig net.minecraft.world.item.DyeColor apColor
+sig net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate placeIn
+sig net.minecraft.world.level.storage.loot.functions.SetItemCountFunction
+sig net.minecraft.world.level.storage.loot.LootContext$ResolverFunction
+sig net.fabricmc.fabric.api.loot.v3.LootTableEvents$Modify
+sig net.minecraft.client.Minecraft LINUX|mouse|open|LinkOr|Uri
+code net.minecraft.client.gui.screens.ConfirmLinkScreen .
+sig net.minecraft.client.gui.screens.ConfirmLinkScreen
+sig com.mojang.blaze3d.platform.InputConstants isKeyDown
+sig com.mojang.blaze3d.platform.Monitor
+sig net.minecraft.client.multiplayer.ClientLevel getEnti
+sig net.minecraft.client.gui.components.EditBox
+sig net.minecraft.client.renderer.feature.ModelFeatureRenderer$CrumblingOverlay
+find UvMapping$
