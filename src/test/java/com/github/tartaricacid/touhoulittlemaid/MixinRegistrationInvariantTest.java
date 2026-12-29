@@ -60,7 +60,9 @@ class MixinRegistrationInvariantTest {
      * 它在 `origin/1.21.1` 与 `port/1.21.11-fabric` 上都生效，已按 26.1.2 的渲染状态形态复原，
      * 条目随之删除。名单留着而缺陷已修，下一个人会以为它还坏着。</p>
      */
-    private static final Set<String> HOST_PARKED = Set.of();
+    private static final Set<String> HOST_PARKED = Set.of(
+            // Optional integrations this port does not build (see excludedSources in build.gradle)
+            "compat.improvedmobs.EventHandlerMixin", "compat.tacz.client.RecipeViewerReloadBridgeMixin");
 
     @Test
     void everyMixinSourceFileIsRegistered() throws IOException {

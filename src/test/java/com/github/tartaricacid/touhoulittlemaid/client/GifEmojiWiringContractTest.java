@@ -45,8 +45,11 @@ class GifEmojiWiringContractTest {
     @Test
     void gifTextureIsTickable() throws IOException {
         String source = stripComments(Files.readString(ROOT.resolve(TEXTURE), StandardCharsets.UTF_8));
-        assertTrue(source.contains("implements TickableTexture"),
-                "GifTexture 不再 implements TickableTexture——tick 永不被调，GIF 冻在首帧（历史上真发生过）");
+        // 26.4 removed TickableTexture, so the client tick has to drive the animation
+        assertTrue(source.contains("public static void tickAll()"), "GifTexture no longer exposes tickAll");
+        String client = stripComments(Files.readString(ROOT.resolve(
+                "src/main/java/cn/sh1rocu/touhoulittlemaid/client/TouhouLittleMaidFabricClient.java"), StandardCharsets.UTF_8));
+        assertTrue(client.contains("GifTexture.tickAll()"), "nothing ticks GifTexture: GIFs freeze on their first frame");
     }
 
     private static String methodBody(String relativeFile, String methodMarker) throws IOException {

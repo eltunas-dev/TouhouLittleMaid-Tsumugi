@@ -1,5 +1,12 @@
 package com.github.tartaricacid.touhoulittlemaid.gametest.client;
 
+import com.github.tartaricacid.touhoulittlemaid.entity.backpack.TankBackpack;
+import com.github.tartaricacid.touhoulittlemaid.entity.backpack.FurnaceBackpack;
+import com.github.tartaricacid.touhoulittlemaid.entity.backpack.CraftingTableBackpack;
+import com.github.tartaricacid.touhoulittlemaid.entity.backpack.EnderChestBackpack;
+import com.github.tartaricacid.touhoulittlemaid.entity.backpack.BigBackpack;
+import com.github.tartaricacid.touhoulittlemaid.entity.backpack.MiddleBackpack;
+import com.github.tartaricacid.touhoulittlemaid.entity.backpack.SmallBackpack;
 import com.github.tartaricacid.touhoulittlemaid.TouhouLittleMaid;
 import com.github.tartaricacid.touhoulittlemaid.client.gui.entity.maid.ai.AIChatScreen;
 import com.github.tartaricacid.touhoulittlemaid.client.gui.entity.model.MaidModelGui;
@@ -8,7 +15,6 @@ import com.github.tartaricacid.touhoulittlemaid.config.subconfig.AIConfig;
 import com.github.tartaricacid.touhoulittlemaid.entity.backpack.BackpackManager;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.TabIndex;
-import com.github.tartaricacid.touhoulittlemaid.init.InitEntities;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
@@ -52,7 +58,7 @@ public class MaidClientScenario implements FabricClientGameTest {
             context.waitTicks(60);
             world.getServer().runOnServer(server -> {
                 ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
-                EntityMaid maid = new EntityMaid(InitEntities.MAID, player.level());
+                EntityMaid maid = new EntityMaid(player.level());
                 maid.setPos(player.getX(), player.getY(), player.getZ() + 3);
                 maid.setNoAi(true);
                 player.level().addFreshEntity(maid);
@@ -83,7 +89,8 @@ public class MaidClientScenario implements FabricClientGameTest {
                 step("tab " + tab, () -> openMenu(context, world, maid -> {
                 }, tab, "tab_" + tab));
             }
-            for (Identifier id : List.copyOf(BackpackManager.getBackpackMap().keySet())) {
+            for (Identifier id : List.of(SmallBackpack.ID, MiddleBackpack.ID, BigBackpack.ID, EnderChestBackpack.ID,
+                    CraftingTableBackpack.ID, FurnaceBackpack.ID, TankBackpack.ID)) {
                 step("backpack " + id, () -> openMenu(context, world,
                         maid -> maid.setMaidBackpackType(BackpackManager.findBackpack(id).orElseThrow()), TabIndex.MAIN,
                         "backpack_" + id.getPath()));

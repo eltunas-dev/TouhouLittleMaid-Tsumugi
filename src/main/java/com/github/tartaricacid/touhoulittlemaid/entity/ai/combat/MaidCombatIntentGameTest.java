@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.entity.ai.combat;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.github.tartaricacid.touhoulittlemaid.api.entity.targeting.MaidTargetingContext;
 import com.github.tartaricacid.touhoulittlemaid.entity.data.ConfigData;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
@@ -16,7 +17,6 @@ import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.animal.cow.Cow;
 import net.minecraft.world.entity.animal.wolf.Wolf;
@@ -84,7 +84,7 @@ public class MaidCombatIntentGameTest {
     @GameTest(maxTicks = 100)
     public void peacefulOwnerTargetRequiresTwoIndependentSuccessfulHits(GameTestHelper helper) {
         OwnedMaid party = ownedMaid(helper, new BlockPos(1, 2, 1), new BlockPos(2, 2, 1));
-        Cow cow = helper.spawn(EntityType.COW, new BlockPos(3, 2, 1));
+        Cow cow = helper.spawn(EntityTypes.COW, new BlockPos(3, 2, 1));
         party.owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD));
 
         party.owner.attack(cow);
@@ -104,7 +104,7 @@ public class MaidCombatIntentGameTest {
     @GameTest(maxTicks = 100)
     public void neutralWaitsForRealHostility(GameTestHelper helper) {
         OwnedMaid neutralParty = ownedMaid(helper, new BlockPos(1, 2, 1), new BlockPos(2, 2, 1));
-        ZombifiedPiglin piglin = helper.spawn(EntityType.ZOMBIFIED_PIGLIN, new BlockPos(3, 2, 1));
+        ZombifiedPiglin piglin = helper.spawn(EntityTypes.ZOMBIFIED_PIGLIN, new BlockPos(3, 2, 1));
         MaidCombatDamageListener.onAfterDamage(
                 piglin, neutralParty.owner.damageSources().playerAttack(neutralParty.owner),
                 2, 2, false);
@@ -127,7 +127,7 @@ public class MaidCombatIntentGameTest {
     public void ownedTargetNeverQualifies(GameTestHelper helper) {
         OwnedMaid protectedParty = ownedMaid(helper, new BlockPos(1, 2, 1), new BlockPos(2, 2, 1));
         ServerPlayer wolfOwner = helper.makeMockServerPlayerInLevel();
-        Wolf wolf = helper.spawn(EntityType.WOLF, new BlockPos(3, 2, 1));
+        Wolf wolf = helper.spawn(EntityTypes.WOLF, new BlockPos(3, 2, 1));
         wolf.tame(wolfOwner);
         protectedParty.owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD));
         protectedParty.owner.attack(wolf);
@@ -143,8 +143,8 @@ public class MaidCombatIntentGameTest {
     @GameTest(maxTicks = 100)
     public void indirectOwnerDamageSourcesDoNotCreateIntent(GameTestHelper helper) {
         OwnedMaid party = ownedMaid(helper, new BlockPos(1, 2, 1), new BlockPos(2, 2, 1));
-        Cow cow = helper.spawn(EntityType.COW, new BlockPos(3, 2, 1));
-        Wolf pet = helper.spawn(EntityType.WOLF, new BlockPos(3, 2, 3));
+        Cow cow = helper.spawn(EntityTypes.COW, new BlockPos(3, 2, 1));
+        Wolf pet = helper.spawn(EntityTypes.WOLF, new BlockPos(3, 2, 3));
         pet.tame(party.owner);
 
         MaidCombatDamageListener.onAfterDamage(
@@ -161,7 +161,7 @@ public class MaidCombatIntentGameTest {
                 "indirect owner damage source created a combat target");
 
         Zombie zombie = threat(helper, new BlockPos(4, 2, 1));
-        Arrow arrow = new Arrow(EntityType.ARROW, helper.getLevel());
+        Arrow arrow = new Arrow(EntityTypes.ARROW, helper.getLevel());
         arrow.setOwner(party.owner);
         MaidCombatDamageListener.onAfterDamage(
                 zombie, party.owner.damageSources().arrow(arrow, party.owner), 2, 2, false);
@@ -173,7 +173,7 @@ public class MaidCombatIntentGameTest {
     @GameTest(maxTicks = 130)
     public void peacefulOwnerConfirmationExpiresAfterOneHundredTicks(GameTestHelper helper) {
         OwnedMaid party = ownedMaid(helper, new BlockPos(1, 2, 1), new BlockPos(2, 2, 1));
-        Cow cow = helper.spawn(EntityType.COW, new BlockPos(3, 2, 1));
+        Cow cow = helper.spawn(EntityTypes.COW, new BlockPos(3, 2, 1));
         MaidCombatDamageListener.onAfterDamage(
                 cow, party.owner.damageSources().playerAttack(party.owner), 2, 2, false);
 
@@ -332,7 +332,7 @@ public class MaidCombatIntentGameTest {
     }
 
     private static Zombie threat(GameTestHelper helper, BlockPos pos) {
-        Zombie zombie = helper.spawn(EntityType.ZOMBIE, pos);
+        Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, pos);
         zombie.setNoAi(true);
         return zombie;
     }

@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.entity.ai.targeting;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.github.tartaricacid.touhoulittlemaid.TouhouLittleMaid;
 import com.github.tartaricacid.touhoulittlemaid.api.entity.targeting.IMaidHostilityAdapter;
 import com.github.tartaricacid.touhoulittlemaid.api.entity.targeting.MaidHostilityDecision;
@@ -46,10 +47,10 @@ public class MaidTargetingPolicyGameTest {
     public void ownedEntitiesStayProtectedFromOverridesAndDirectHits(GameTestHelper helper) {
         EntityMaid maid = preparedMaid(helper, new TaskFeedAnimal());
         Player wolfOwner = helper.makeMockPlayer(GameType.CREATIVE);
-        Wolf wolf = helper.spawn(EntityType.WOLF, new BlockPos(3, 2, 2));
+        Wolf wolf = helper.spawn(EntityTypes.WOLF, new BlockPos(3, 2, 2));
         wolf.tame(wolfOwner);
         maid.setAttached(InitDataAttachment.ATTACK_LIST, new AttackListData(Map.of(
-                BuiltInRegistries.ENTITY_TYPE.getKey(EntityType.WOLF), MonsterType.HOSTILE)));
+                BuiltInRegistries.ENTITY_TYPE.getKey(EntityTypes.WOLF), MonsterType.HOSTILE)));
 
         float health = wolf.getHealth();
         assertFalse(helper, maid.canAttack(wolf),
@@ -67,8 +68,8 @@ public class MaidTargetingPolicyGameTest {
         ServerPlayer owner = helper.makeMockServerPlayerInLevel();
         owner.setGameMode(GameType.SURVIVAL);
         maid.tame(owner);
-        Zombie unrelated = helper.spawn(EntityType.ZOMBIE, new BlockPos(4, 2, 2));
-        ZombifiedPiglin piglin = helper.spawn(EntityType.ZOMBIFIED_PIGLIN, new BlockPos(3, 2, 2));
+        Zombie unrelated = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(4, 2, 2));
+        ZombifiedPiglin piglin = helper.spawn(EntityTypes.ZOMBIFIED_PIGLIN, new BlockPos(3, 2, 2));
         piglin.setTimeToRemainAngry(400);
 
         piglin.setPersistentAngerTarget(EntityReference.of(unrelated));
@@ -96,8 +97,8 @@ public class MaidTargetingPolicyGameTest {
         EntityMaid maid = preparedMaid(helper, new TaskAttack());
         ServerPlayer owner = helper.makeMockServerPlayerInLevel();
         maid.tame(owner);
-        Zombie unrelated = helper.spawn(EntityType.ZOMBIE, new BlockPos(4, 2, 2));
-        Spider spider = helper.spawn(EntityType.SPIDER, new BlockPos(3, 2, 2));
+        Zombie unrelated = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(4, 2, 2));
+        Spider spider = helper.spawn(EntityTypes.SPIDER, new BlockPos(3, 2, 2));
 
         spider.setTarget(null);
         assertFalse(helper, maid.canAttack(spider), "a calm conditional hostile was attacked");
@@ -118,7 +119,7 @@ public class MaidTargetingPolicyGameTest {
     @GameTest(maxTicks = 100)
     public void externalAdapterCanClassifyAndProtectTargets(GameTestHelper helper) {
         EntityMaid maid = preparedMaid(helper, new TaskAttack());
-        Cow cow = helper.spawn(EntityType.COW, new BlockPos(3, 2, 2));
+        Cow cow = helper.spawn(EntityTypes.COW, new BlockPos(3, 2, 2));
         IMaidHostilityAdapter hostile = (m, target, context) -> target == cow
                 ? MaidHostilityDecision.HOSTILE : MaidHostilityDecision.PASS;
         IMaidHostilityAdapter protectedTarget = (m, target, context) -> target == cow
@@ -141,9 +142,9 @@ public class MaidTargetingPolicyGameTest {
         EntityMaid maid = preparedMaid(helper, new TaskAttack());
         maid.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD));
         maid.getAttribute(Attributes.SWEEPING_DAMAGE_RATIO).setBaseValue(1.0);
-        Zombie primary = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 2, 2));
+        Zombie primary = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 2, 2));
         Player wolfOwner = helper.makeMockPlayer(GameType.CREATIVE);
-        Wolf protectedWolf = helper.spawn(EntityType.WOLF, new BlockPos(2, 2, 3));
+        Wolf protectedWolf = helper.spawn(EntityTypes.WOLF, new BlockPos(2, 2, 3));
         protectedWolf.tame(wolfOwner);
 
         float protectedHealth = protectedWolf.getHealth();

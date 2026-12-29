@@ -89,7 +89,7 @@ public class StringConstant {
             
             <game-env>
             Platform: Minecraft Java Edition
-            Version: 26.1.2
+            Version: 26.4.1
             </game-env>
             
             ## Conversation Text Requirements

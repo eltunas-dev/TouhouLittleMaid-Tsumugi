@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.ai.agent.tool.implement;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.github.tartaricacid.touhoulittlemaid.ai.manager.entity.LLMCallback;
 import com.github.tartaricacid.touhoulittlemaid.ai.service.llm.LLMMessage;
 import com.github.tartaricacid.touhoulittlemaid.api.task.IMaidTask;
@@ -15,7 +16,6 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.animal.wolf.Wolf;
@@ -34,7 +34,7 @@ public class MaidControlToolsGameTest {
     @GameTest(maxTicks = 100)
     public void missingAttackTargetLeavesEveryGameplayFieldUnchanged(GameTestHelper helper) {
         EntityMaid maid = preparedMaid(helper);
-        Zombie previousTarget = helper.spawn(EntityType.ZOMBIE, new BlockPos(4, 2, 1));
+        Zombie previousTarget = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(4, 2, 1));
         installPreviousCombatState(maid, previousTarget);
 
         String result = invokeWorkTool(maid, new SwitchWorkTaskTool.Result(TaskAttack.UID, -1));
@@ -46,7 +46,7 @@ public class MaidControlToolsGameTest {
     @GameTest(maxTicks = 100)
     public void missingAttackEntityLeavesEveryGameplayFieldUnchanged(GameTestHelper helper) {
         EntityMaid maid = preparedMaid(helper);
-        Zombie previousTarget = helper.spawn(EntityType.ZOMBIE, new BlockPos(4, 2, 1));
+        Zombie previousTarget = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(4, 2, 1));
         installPreviousCombatState(maid, previousTarget);
 
         String result = invokeWorkTool(maid, new SwitchWorkTaskTool.Result(TaskAttack.UID, Integer.MAX_VALUE));
@@ -58,11 +58,11 @@ public class MaidControlToolsGameTest {
     @GameTest(maxTicks = 100)
     public void forbiddenTamedTargetLeavesEveryGameplayFieldUnchanged(GameTestHelper helper) {
         EntityMaid maid = preparedMaid(helper);
-        Zombie previousTarget = helper.spawn(EntityType.ZOMBIE, new BlockPos(4, 2, 1));
+        Zombie previousTarget = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(4, 2, 1));
         installPreviousCombatState(maid, previousTarget);
 
         Player owner = helper.makeMockPlayer(GameType.CREATIVE);
-        Wolf forbiddenTarget = helper.spawn(EntityType.WOLF, new BlockPos(3, 2, 3));
+        Wolf forbiddenTarget = helper.spawn(EntityTypes.WOLF, new BlockPos(3, 2, 3));
         forbiddenTarget.tame(owner);
 
         String result = invokeWorkTool(maid,
@@ -77,8 +77,8 @@ public class MaidControlToolsGameTest {
     @GameTest(maxTicks = 100)
     public void validHostileTargetCommitsWithoutForgingDamageHistory(GameTestHelper helper) {
         EntityMaid maid = preparedMaid(helper);
-        Zombie previousDamageSource = helper.spawn(EntityType.ZOMBIE, new BlockPos(4, 2, 1));
-        Zombie target = helper.spawn(EntityType.ZOMBIE, new BlockPos(3, 2, 3));
+        Zombie previousDamageSource = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(4, 2, 1));
+        Zombie target = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(3, 2, 3));
         maid.setLastHurtByMob(previousDamageSource);
 
         String result = invokeWorkTool(maid, new SwitchWorkTaskTool.Result(TaskAttack.UID, target.getId()));
@@ -135,7 +135,7 @@ public class MaidControlToolsGameTest {
 
     @GameTest(maxTicks = 100)
     public void persistentToolsClearTemporaryThreatResponseEvenWhenStateIsUnchanged(GameTestHelper helper) {
-        Zombie threat = helper.spawn(EntityType.ZOMBIE, new BlockPos(7, 2, 7));
+        Zombie threat = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(7, 2, 7));
         threat.setNoAi(true);
 
         EntityMaid followMaid = emergencyMaid(helper, new BlockPos(1, 2, 1), threat);

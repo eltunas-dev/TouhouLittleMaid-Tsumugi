@@ -137,7 +137,9 @@ class ClientRenderContractTest {
         // 明确只在渲染线程上被调用的位置：注明理由，别静默放行
         Set<String> renderThreadOnly = Set.of(
                 // 缓存屏的逐模型回调本身就跑在渲染线程（RenderSystem.executePendingTasks）
-                "CacheScreen.java");
+                "CacheScreen.java",
+                // Declares registerAndLoad and asserts the render thread itself
+                "SizeTexture.java");
 
         List<String> offenders = new ArrayList<>();
         int sites = 0;

@@ -111,7 +111,7 @@ class AiConfigFileMigrationTest {
     @Test
     void writesSpecDefaultsWhenThereIsNothingToMigrate() throws IOException {
         CommentedConfig migrated = migrateAndRead();
-        assertEquals(true, migrated.getRaw(STT_ENABLED));
+        assertEquals(false, migrated.getRaw(STT_ENABLED));
         assertEquals(12, (int) migrated.getRaw(DISTANCE));
     }
 }

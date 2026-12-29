@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.entity.ai.brain.task;
 
+import net.minecraft.world.entity.EntityTypes;
 import cn.sh1rocu.touhoulittlemaid.util.transfer.ItemUtil;
 import com.github.tartaricacid.touhoulittlemaid.api.entity.targeting.MaidTargetingContext;
 import com.github.tartaricacid.touhoulittlemaid.api.task.IMaidTask;
@@ -14,7 +15,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.behavior.BlockPosTracker;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.NearestVisibleLivingEntities;
@@ -342,7 +342,7 @@ public class MaidEmergencyCombatGameTest {
     }
 
     private static Zombie threat(GameTestHelper helper, BlockPos pos) {
-        Zombie zombie = helper.spawn(EntityType.ZOMBIE, pos);
+        Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, pos);
         zombie.setNoAi(true);
         return zombie;
     }

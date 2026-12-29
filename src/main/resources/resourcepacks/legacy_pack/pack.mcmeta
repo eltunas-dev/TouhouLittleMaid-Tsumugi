@@ -3,7 +3,7 @@
     "description": {
       "translate": "pack.touhou_little_maid.legacy_resources_pack.desc"
     },
-    "min_format": 84,
-    "max_format": 84
+    "min_format": 104,
+    "max_format": 104
   }
 }

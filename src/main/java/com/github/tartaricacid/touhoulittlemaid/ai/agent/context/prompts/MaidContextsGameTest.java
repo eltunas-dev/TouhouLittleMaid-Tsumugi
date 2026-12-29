@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.ai.agent.context.prompts;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.github.tartaricacid.touhoulittlemaid.ai.agent.context.GameContextRegister;
 import com.github.tartaricacid.touhoulittlemaid.ai.manager.entity.UserPromptContexts;
 import com.github.tartaricacid.touhoulittlemaid.api.entity.targeting.MaidTargetingContext;
@@ -11,7 +12,6 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.schedule.Activity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -65,7 +65,7 @@ public class MaidContextsGameTest {
         String olderSnapshot = UserPromptContexts.addContext(maid, "older request");
         assertContains(helper, olderSnapshot, "- active_activity: ride_rest");
 
-        Zombie threat = helper.spawn(EntityType.ZOMBIE, new BlockPos(4, 2, 1));
+        Zombie threat = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(4, 2, 1));
         maid.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD));
         if (!maid.getEmergencyCombatManager().beginEmergency(threat, MaidTargetingContext.PROTECT_OWNER)) {
             throw helper.assertionException("failed to enter a valid emergency context");

@@ -58,8 +58,8 @@ class EntrypointRegistrationInvariantTest {
             }
         }
 
-        // 活性下限：本仓库 entrypoint 常年在 10 个以上，认不出这么多就是解析坏了
-        assertTrue(checked >= 10, "只解析出 " + checked + " 个 entrypoint，解析多半是坏的");
+        // 活性下限：去掉可选兼容后本移植有 5 个 entrypoint，认不出这么多就是解析坏了
+        assertTrue(checked >= 5, "只解析出 " + checked + " 个 entrypoint，解析多半是坏的");
         assertEquals(List.of(), missing,
                 "这些 entrypoint 指向不存在的类：必载入口会崩启动，第三方拉起的入口（REI/JEI/GameTest）"
                         + "在对方不在场时**纯静默**，在场时崩——正是纸面接口形态");

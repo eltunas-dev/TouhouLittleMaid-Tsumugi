@@ -121,7 +121,7 @@ class ConfigBootstrapOrderContractTest {
     }
 
     /**
-     * 两份个人配置必须以 {@code Type.CLIENT} + **显式文件名**注册，实例级那份必须是 {@code Type.COMMON}。
+     * 两份个人配置必须以 {@code Type.CLIENT} + **显式文件名**注册，实例级那份必须是 {@code Type.LOCAL}。
      *
      * <p>文件名不是装饰：不给显式名，FCAP 会按类型取默认名，{@code -ai.toml} 会变成
      * {@code -client.toml}，玩家配好的一切当场「消失」（其实是换了个文件读）。</p>
@@ -134,8 +134,8 @@ class ConfigBootstrapOrderContractTest {
                 "个人偏好必须注册为 Type.CLIENT 且显式指定 GLOBAL_FILE_NAME");
         assertTrue(body.contains("aiClientSpec, ConfigFileMigration.AI_FILE_NAME"),
                 "个人 AI 配置必须显式指定 AI_FILE_NAME，否则 FCAP 会按 Type.CLIENT 的默认名建 -client.toml");
-        assertTrue(body.contains("ModConfig.Type.COMMON, CommonConfig.init()"),
-                "两侧共用的那份必须仍是 Type.COMMON（专服要读 EnableMaidCurios）");
+        assertTrue(body.contains("ModConfig.Type.LOCAL, CommonConfig.init()"),
+                "两侧共用的那份必须仍是 Type.LOCAL（26.4 里 COMMON 的新名字，专服要读 EnableMaidCurios）");
         assertEquals(2, countMatches(body, "ModConfig\\.Type\\.CLIENT"),
                 "活性：Type.CLIENT 恰好出现两次（两份个人配置各一次）");
     }

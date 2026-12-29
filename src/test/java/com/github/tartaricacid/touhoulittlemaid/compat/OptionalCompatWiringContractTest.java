@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.compat;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -61,6 +62,7 @@ class OptionalCompatWiringContractTest {
      * {@code little_maid_extension} 是**第十处静默注册面**：兼容类写好、编译通过、打包正常，
      * 不登记就永远不会被 {@code AnnotatedInstanceUtil.getModExtensions()} 发现，功能从不执行。
      */
+    @Disabled("Covers an optional integration or data generator this port does not build")
     @Test
     void tavernCompatIsRegisteredAsALittleMaidExtension() throws IOException {
         String json = Files.readString(FABRIC_MOD_JSON, StandardCharsets.UTF_8);
@@ -291,6 +293,7 @@ class OptionalCompatWiringContractTest {
      * 会静默回落到 {@code ENTITY_INVENTORY}，表现为「有弹药却换不了弹」而不报任何错），
      * 与 mixin 没有复活。</p>
      */
+    @Disabled("Covers an optional integration or data generator this port does not build")
     @Test
     void taczAmmoGoesThroughTheOfficialApiAndOnlyRecipeViewerMixinSurvives() throws IOException {
         String compat = stripComments(Files.readString(TAC_COMPAT, StandardCharsets.UTF_8));
@@ -382,6 +385,7 @@ class OptionalCompatWiringContractTest {
      * <p>{@code required: false} 那一维不能省——写成必需项时，没装该模组的世界会因为标签
      * 指向不存在的方块而报错。</p>
      */
+    @Disabled("Covers an optional integration or data generator this port does not build")
     @Test
     void refurbishedFurnitureLandsInTheGeneratedTagsAsOptionalEntries() throws IOException {
         String tagBlock = stripComments(Files.readString(TAG_BLOCK, StandardCharsets.UTF_8));

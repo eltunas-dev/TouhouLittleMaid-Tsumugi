@@ -158,7 +158,7 @@ class MaidSnowballPlayContractTest {
      * 对**玩家**施加击退，必须同时把这次击退同步给**受击者自己的客户端**。
      *
      * <p><b>成因</b>：玩家的移动是客户端权威的——服务端改了它的速度，下一个位置包就把它覆盖掉。
-     * 真正让受击者自己的客户端收到速度的，是 {@code hurtMarked} 这个标志：
+     * 真正让受击者自己的客户端收到速度的，是 {@code syncVelocity} 这个标志：
      * {@code ServerEntity} 见它为真才走 {@code sendToTrackingPlayersAndSelf}
      * （26.1.2 字节码 offset 1155-1188）。而 {@code knockback} 自己**只**置 {@code needsSync}，
      * 那条路只发给**别人**。</p>
@@ -178,7 +178,7 @@ class MaidSnowballPlayContractTest {
         assertTrue(at >= 0, "找不到击退调用，识别依据可能已失效");
         String body = enclosingMethodBody(source, at);
         assertTrue(body != null, "取不到击退所在的方法体，识别依据可能已失效");
-        assertTrue(body.contains("hurtMarked"),
+        assertTrue(body.contains("syncVelocity"),
                 "击退没有同步给受击者自己的客户端——服务端算出来的速度会被玩家的下一个位置包覆盖，"
                         + "表现为「别人看得见你被推，你自己没反应」，且不会有任何报错");
     }

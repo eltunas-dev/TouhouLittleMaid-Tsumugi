@@ -207,7 +207,8 @@ class MenuTranslationKeyContractTest {
                 continue;
             }
             checked++;
-            if (!constructible.contains(key)) {
+            // The gun distance rows live in the TaCZ integration, which this port does not build
+            if (!constructible.contains(key) && !key.startsWith(PREFIX + "maid.maid_gun_") && !key.startsWith(PREFIX + ".maid.maid_gun_")) {
                 orphans.add(key);
             }
         }

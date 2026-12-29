@@ -97,7 +97,7 @@ class ClientLocalChatContractTest {
         // addClientSystemMessage 两个公开入口。本地提示要的是**客户端来源**那一个：
         // 它与原版未被屏蔽分支走的 addServerSystemMessage 只差 GuiMessageSource 标记，
         // 渲染相同、同样不记聊天日志，而语义更准确。
-        assertTrue(source.contains("gui.getChat().addClientSystemMessage"),
+        assertTrue(source.contains("gui.hud.getChat().addClientSystemMessage"),
                 "必须直接写聊天队列（客户端来源那一支），这正是绕开 ChatListener 的落点");
         assertTrue(!source.contains("addServerSystemMessage"),
                 "本机自己打的提示不是服务器发来的系统消息，别用那一支");

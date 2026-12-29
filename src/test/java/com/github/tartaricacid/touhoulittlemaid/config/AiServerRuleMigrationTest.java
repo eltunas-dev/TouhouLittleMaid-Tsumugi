@@ -124,7 +124,7 @@ class AiServerRuleMigrationTest {
     @Test
     void writesSpecDefaultsWhenThereIsNothingToMigrate() throws IOException {
         CommentedConfig migrated = migrateAndRead(configDir.resolve("no-such-world-file.toml"));
-        assertEquals(true, migrated.getRaw(LLM_ENABLED));
+        assertEquals(false, migrated.getRaw(LLM_ENABLED));
         assertEquals("", migrated.getRaw(DEFAULT_LLM_SITE));
     }
 

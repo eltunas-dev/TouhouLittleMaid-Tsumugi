@@ -60,7 +60,7 @@ public class FeedTaskGameTest {
                 helper.fail(stack.getItem() + " 没有 CONSUMABLE 组件，饮用音效无处可取");
                 return;
             }
-            SoundEvent sound = consumable.sound().value();
+            SoundEvent sound = consumable.sound().orElseThrow().value();
             if (sound == null) {
                 helper.fail(stack.getItem() + " 的 Consumable.sound() 取不到音效");
                 return;
