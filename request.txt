@@ -1,8 +1,2 @@
-sig net.minecraft.client.gui.GuiGraphicsExtractor blitTiledSprite|blitSprite|blitNineSlicedSprite
-sig net.minecraft.world.level.pathfinder.Path debug|Debug
-sigold net.minecraft.world.level.pathfinder.Path debug|Debug
-find renderer/texture/Tick
-find texture/.*Tick
-sig net.minecraft.client.renderer.texture.AbstractTexture
-sig net.minecraft.client.renderer.texture.TextureManager
-sig net.minecraft.SharedConstants PACK|VERSION
+code net.minecraft.world.level.block.state.BlockBehaviour onExplosionHit
+codeold net.minecraft.world.level.block.state.BlockBehaviour onExplosionHit
