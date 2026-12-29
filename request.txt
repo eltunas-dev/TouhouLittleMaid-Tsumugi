@@ -1,9 +1,8 @@
-find client/gametest/v1
-sig net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest
-sig net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext
-sig net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext
-sig net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext
-sig net.fabricmc.fabric.api.client.gametest.v1.context.TestClientLevelContext
-sig net.fabricmc.fabric.api.client.gametest.v1.context.TestClientWorldContext
-sig net.fabricmc.fabric.api.client.gametest.v1.TestInput
-sig net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldBuilder
+sig net.minecraft.client.gui.GuiGraphicsExtractor blitTiledSprite|blitSprite|blitNineSlicedSprite
+sig net.minecraft.world.level.pathfinder.Path debug|Debug
+sigold net.minecraft.world.level.pathfinder.Path debug|Debug
+find renderer/texture/Tick
+find texture/.*Tick
+sig net.minecraft.client.renderer.texture.AbstractTexture
+sig net.minecraft.client.renderer.texture.TextureManager
+sig net.minecraft.SharedConstants PACK|VERSION
