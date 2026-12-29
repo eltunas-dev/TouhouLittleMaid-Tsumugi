@@ -104,7 +104,7 @@ public abstract class AbstractModelDetailsGui<T extends LivingEntity, E extends 
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         if (minecraft == null) {
             return;
         }
@@ -115,7 +115,7 @@ public abstract class AbstractModelDetailsGui<T extends LivingEntity, E extends 
         this.fillGradient(graphics, TOP_STATUS_BAR_SIZE, 0xfe282c34);
         graphics.text(font, getTitle(), 6, 4, 0xffaaaaaa);
         for (Renderable renderable : ((ScreenAccessor) this).tlm$getRenderables()) {
-            renderable.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+            renderable.extractRenderState(graphics);
         }
     }
 

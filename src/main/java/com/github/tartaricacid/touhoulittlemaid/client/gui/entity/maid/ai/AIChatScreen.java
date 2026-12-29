@@ -37,7 +37,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.List;
 import java.util.Map;
@@ -394,12 +394,14 @@ public class AIChatScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         // 不渲染背景
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         if (this.input != null) {
             int x = this.input.getX();
             int y = this.input.getY();
@@ -408,7 +410,7 @@ public class AIChatScreen extends Screen {
             String value = this.input.getValue();
 
             graphics.fill(x - 8, y - 8, x + w + 8, y + h - 6, 0xBF090909);
-            this.input.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+            this.input.extractRenderState(graphics);
 
             if (StringUtils.isEmpty(value)) {
                 MutableComponent text = Component.translatable("ai.touhou_little_maid.chat.input.tip")
@@ -421,7 +423,7 @@ public class AIChatScreen extends Screen {
         this.renderTokenUsage(graphics);
 
         for (Renderable renderable : ((ScreenAccessor) this).tlm$getRenderables()) {
-            renderable.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+            renderable.extractRenderState(graphics);
         }
 
         if (this.openPopup != null) {
@@ -656,7 +658,7 @@ public class AIChatScreen extends Screen {
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         if (this.openPopup != null) {
             // 执行正常下拉框按钮点击
-            if (event.button() == GLFW.GLFW_MOUSE_BUTTON_LEFT && this.tryClickPopup(event.x(), event.y())) {
+            if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && this.tryClickPopup(event.x(), event.y())) {
                 return true;
             }
 
@@ -708,14 +710,14 @@ public class AIChatScreen extends Screen {
 
     @Override
     public boolean keyPressed(KeyEvent event) {
-        if (event.key() == GLFW.GLFW_KEY_ENTER) {
+        if (event.key() == InputConstants.KEY_RETURN) {
             this.sendDoneMessage();
             return true;
         }
-        if (event.key() == GLFW.GLFW_KEY_UP) {
+        if (event.key() == InputConstants.KEY_UP) {
             return this.recallHistory(-1);
         }
-        if (event.key() == GLFW.GLFW_KEY_DOWN) {
+        if (event.key() == InputConstants.KEY_DOWN) {
             return this.recallHistory(1);
         }
         return super.keyPressed(event);

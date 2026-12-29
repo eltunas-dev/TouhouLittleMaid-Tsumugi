@@ -42,7 +42,7 @@ public class TouhouStateSwitchButton extends AbstractWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor pGuiGraphics) {
         int i = this.xTexStart;
         int j = this.yTexStart;
         if (this.isStateTriggered) {

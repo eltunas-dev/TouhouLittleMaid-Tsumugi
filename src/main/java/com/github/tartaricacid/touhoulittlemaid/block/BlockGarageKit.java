@@ -39,7 +39,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -64,7 +64,7 @@ public class BlockGarageKit extends HorizontalDirectionalBlock implements Entity
     public BlockGarageKit(Identifier id) {
         super(BlockBehaviour.Properties.of()
                 .setId(ResourceKey.create(Registries.BLOCK, id))
-                .sound(SoundType.MUD)
+                .sound(BlockSoundSets.MUD)
                 .strength(1, 2)
                 .noOcclusion());
         this.registerDefaultState(this.stateDefinition.any()

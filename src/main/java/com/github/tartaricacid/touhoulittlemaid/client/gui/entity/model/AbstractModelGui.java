@@ -23,8 +23,6 @@ import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.texture.AbstractTexture;
-import net.minecraft.client.renderer.texture.SimpleTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.MutableComponent;
@@ -49,7 +47,6 @@ public abstract class AbstractModelGui<T extends LivingEntity, E extends IModelI
     private static final Identifier SIDE = IdentifierUtil.modLoc("textures/gui/skin_select_side.png");
     private static final Identifier EMPTY_ICON = IdentifierUtil.modLoc("textures/gui/empty_model_pack_icon.png");
 
-    private static final SimpleTexture EMPTY_ICON_TEXTURE = new SimpleTexture(EMPTY_ICON);
 
     protected final T entity;
     private final SkinGuiNumber<E> guiNumber;
@@ -328,8 +325,11 @@ public abstract class AbstractModelGui<T extends LivingEntity, E extends IModelI
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTicks = graphics.partialTicks();
+        super.extractRenderState(graphics);
         // 中心点
         int middleX = this.width / 2 + 50;
         int middleY = this.height / 2;
@@ -382,10 +382,6 @@ public abstract class AbstractModelGui<T extends LivingEntity, E extends IModelI
             CustomModelPack<E> pack = modelPackList.get(guiNumber.tabToPackIndex(index, getPageIndex()));
             Identifier icon = pack.getIcon();
             if (icon != null) {
-                AbstractTexture iconTexture = Minecraft.getInstance().getTextureManager().getTexture(icon);
-                if (EMPTY_ICON_TEXTURE.equals(iconTexture)) {
-                    icon = EMPTY_ICON;
-                }
                 if (pack.getIconAnimation() == CustomModelPack.AnimationState.UNCHECK) {
                     checkIconAnimation(pack, icon);
                 }
@@ -408,8 +404,8 @@ public abstract class AbstractModelGui<T extends LivingEntity, E extends IModelI
     }
 
     private void checkIconAnimation(CustomModelPack<E> pack, Identifier icon) {
-        AbstractTexture iconText = Screens.getMinecraft(this).getTextureManager().getTexture(icon);
-        if (iconText instanceof SizeTexture sizeTexture) {
+        SizeTexture sizeTexture = SizeTexture.get(icon);
+        if (sizeTexture != null) {
             int width = sizeTexture.getWidth();
             int height = sizeTexture.getHeight();
             if (width >= height) {

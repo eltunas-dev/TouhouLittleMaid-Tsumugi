@@ -254,7 +254,10 @@ public class TTSSiteEditorScreen extends Screen implements SiteCheckResultDispla
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
         graphics.fillGradient(0, 0, this.width, this.height, 0xc0101010, 0xc0101010);
 
         // 居中标题
@@ -277,7 +280,7 @@ public class TTSSiteEditorScreen extends Screen implements SiteCheckResultDispla
             this.renderModelArea(graphics, mouseX, mouseY, partialTick);
         }
 
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
 
         // 保存提示
         if (System.currentTimeMillis() - this.tipTimestamp < 2000) {

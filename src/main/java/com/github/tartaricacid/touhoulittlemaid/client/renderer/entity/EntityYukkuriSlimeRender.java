@@ -13,7 +13,7 @@ import net.minecraft.client.renderer.entity.state.SlimeRenderState;
 // 26.1.2：CameraRenderState 挪进 state.level 子包
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.monster.Slime;
+import net.minecraft.world.entity.monster.cubemob.Slime;
 
 public class EntityYukkuriSlimeRender extends MobRenderer<Slime, SlimeRenderState, SimpleBedrockEntityModel<SlimeRenderState>> {
     private static final Identifier TEXTURE = IdentifierUtil.modLoc("textures/bedrock/entity/reimu_yukkuri.png");

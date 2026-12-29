@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.client.renderer.entity.chatbubble.implement;
 
+import com.github.tartaricacid.touhoulittlemaid.client.renderer.texture.SizeTexture;
 import com.github.tartaricacid.touhoulittlemaid.util.IdentifierUtil;
 import com.github.tartaricacid.touhoulittlemaid.client.renderer.entity.EntityMaidRenderer;
 import com.github.tartaricacid.touhoulittlemaid.client.renderer.entity.chatbubble.EntityGraphics;
@@ -7,7 +8,6 @@ import com.github.tartaricacid.touhoulittlemaid.client.renderer.entity.chatbubbl
 import com.github.tartaricacid.touhoulittlemaid.client.renderer.texture.GifTexture;
 import com.github.tartaricacid.touhoulittlemaid.client.resource.listener.EmojiReloadListener;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
 
 import java.util.Collections;
@@ -50,11 +50,10 @@ public class EmojiChatBubbleRenderer implements IChatBubbleRenderer {
         if (!REGISTERED_GIFS.add(this.emoji)) {
             return;
         }
-        TextureManager manager = Minecraft.getInstance().getTextureManager();
         if (!Minecraft.getInstance().isSameThread()) {
-            Minecraft.getInstance().execute(() -> manager.registerAndLoad(this.emoji, new GifTexture(this.emoji)));
+            Minecraft.getInstance().execute(() -> SizeTexture.registerAndLoad(this.emoji, new GifTexture(this.emoji)));
         } else {
-            manager.registerAndLoad(this.emoji, new GifTexture(this.emoji));
+            SizeTexture.registerAndLoad(this.emoji, new GifTexture(this.emoji));
         }
     }
 

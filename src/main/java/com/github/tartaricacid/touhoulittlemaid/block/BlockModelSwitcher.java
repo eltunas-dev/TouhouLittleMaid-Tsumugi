@@ -45,7 +45,7 @@ public class BlockModelSwitcher extends BaseEntityBlock implements IRedstoneConn
     public BlockModelSwitcher(Identifier id) {
         super(BlockBehaviour.Properties.of()
                 .setId(ResourceKey.create(Registries.BLOCK, id))
-                .sound(SoundType.STONE)
+                .sound(BlockSoundSets.STONE)
                 .strength(50.0F, 1200.0F));
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH));

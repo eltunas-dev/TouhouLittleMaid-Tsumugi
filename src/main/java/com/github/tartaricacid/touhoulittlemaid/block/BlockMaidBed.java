@@ -54,7 +54,7 @@ public class BlockMaidBed extends HorizontalDirectionalBlock implements EntityBl
         super(BlockBehaviour.Properties.of()
                 .mapColor(color)
                 .setId(ResourceKey.create(Registries.BLOCK, id))
-                .sound(SoundType.WOOD)
+                .sound(BlockSoundSets.WOOD)
                 .strength(0.2F)
                 .bounceRestitution(0.75F)
                 .noOcclusion()

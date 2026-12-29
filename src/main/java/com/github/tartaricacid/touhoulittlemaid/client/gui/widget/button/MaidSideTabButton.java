@@ -30,7 +30,7 @@ public class MaidSideTabButton extends Button implements ITooltipButton {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractContents(GuiGraphicsExtractor graphics) {
         if (!this.active) {
             GuiTools.guiBlit(graphics, SIDE, this.getX() + 2, this.getY(), 209, top, this.width, this.height);
         }

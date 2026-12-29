@@ -40,7 +40,6 @@ public final class TouhouLittleMaid {
         InitContainer.init();
         InitSounds.init();
         InitRecipes.init();
-        InitCommand.init();
         InitPoi.init();
         InitTrigger.init();
         InitDataAttachment.init();

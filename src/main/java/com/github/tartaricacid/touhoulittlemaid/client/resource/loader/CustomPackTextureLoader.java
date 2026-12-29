@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.client.resource.loader;
 
+import com.github.tartaricacid.touhoulittlemaid.client.renderer.texture.SizeTexture;
 import com.github.tartaricacid.touhoulittlemaid.client.renderer.texture.CustomPackTexture;
 import com.github.tartaricacid.touhoulittlemaid.client.resource.accessor.ResourceAccessor;
 import com.google.common.collect.Sets;
@@ -31,7 +32,7 @@ final class CustomPackTextureLoader {
                 // （javap 实查 GlDevice/GlTexture 均为 0 处），所以它不会像 1.21.11 那样当场断言，
                 // 失败形态更安静——这使它更该被显式分派，而不是更不该。
                 Minecraft minecraft = Minecraft.getInstance();
-                minecraft.execute(() -> minecraft.getTextureManager().registerAndLoad(texturePath, texture));
+                minecraft.execute(() -> SizeTexture.registerAndLoad(texturePath, texture));
                 TMP_REGISTER_TEXTURE.add(texturePath);
             }
         }

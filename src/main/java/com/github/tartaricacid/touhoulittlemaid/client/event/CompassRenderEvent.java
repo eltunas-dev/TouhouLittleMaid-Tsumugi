@@ -4,7 +4,7 @@ package com.github.tartaricacid.touhoulittlemaid.client.event;
 import com.github.tartaricacid.touhoulittlemaid.config.subconfig.MaidConfig;
 import com.github.tartaricacid.touhoulittlemaid.init.InitItems;
 import com.github.tartaricacid.touhoulittlemaid.item.ItemKappaCompass;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.BlockPos;
@@ -21,7 +21,7 @@ import com.github.tartaricacid.touhoulittlemaid.config.ServerRuleConfig;
 
 public class CompassRenderEvent {
     //AfterOpaqueFeatures
-    public static void onRender(LevelRenderContext context) {
+    public static void onRender(LevelSubmitContext context) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) {
             return;

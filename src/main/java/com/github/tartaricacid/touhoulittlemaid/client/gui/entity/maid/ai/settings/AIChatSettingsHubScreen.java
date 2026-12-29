@@ -33,7 +33,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -415,7 +415,7 @@ public abstract class AIChatSettingsHubScreen extends Screen {
             int bottom = this.popupY + this.popupVisible * POPUP_ROW_HEIGHT;
             boolean inside = event.x() >= this.popupX && event.x() < this.popupX + this.popupWidth
                     && event.y() >= this.popupY && event.y() < bottom;
-            if (inside && event.button() == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+            if (inside && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
                 int index = this.popupScroll + (int) ((event.y() - this.popupY) / POPUP_ROW_HEIGHT);
                 if (index < this.popupEntries.size()) {
                     Runnable onPick = this.popupEntries.get(index).onPick();
@@ -443,7 +443,7 @@ public abstract class AIChatSettingsHubScreen extends Screen {
 
     @Override
     public boolean keyPressed(KeyEvent event) {
-        if (this.popupEntries != null && event.key() == GLFW.GLFW_KEY_ESCAPE) {
+        if (this.popupEntries != null && event.key() == InputConstants.KEY_ESCAPE) {
             this.closeHubPopup();
             return true;
         }

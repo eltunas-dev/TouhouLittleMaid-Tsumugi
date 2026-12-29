@@ -55,7 +55,7 @@ public class BlockShrine extends BaseEntityBlock {
         super(BlockBehaviour.Properties.of()
                 .setId(ResourceKey.create(Registries.BLOCK, id))
                 .mapColor(MapColor.WOOD)
-                .sound(SoundType.WOOD)
+                .sound(BlockSoundSets.WOOD)
                 .strength(2.0F, 3.0F)
                 .noOcclusion());
         this.registerDefaultState(this.stateDefinition.any()

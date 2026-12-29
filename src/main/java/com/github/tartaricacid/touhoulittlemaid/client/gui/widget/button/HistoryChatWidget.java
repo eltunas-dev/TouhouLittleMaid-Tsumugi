@@ -74,7 +74,7 @@ public class HistoryChatWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         if (this.isTool) {
             this.renderToolText(graphics, Minecraft.getInstance().font);
         } else {

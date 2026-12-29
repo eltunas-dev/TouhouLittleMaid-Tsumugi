@@ -1,11 +1,14 @@
 package com.github.tartaricacid.touhoulittlemaid.client.renderer.texture;
 
+import java.util.Set;
+import org.jspecify.annotations.Nullable;
+import net.minecraft.client.renderer.texture.TextureResources;
+import com.google.common.collect.Sets;
 import com.github.tartaricacid.touhoulittlemaid.TouhouLittleMaid;
 import com.github.tartaricacid.touhoulittlemaid.api.client.decoder.GifDecoder;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.renderer.texture.TextureContents;
-import net.minecraft.client.renderer.texture.TickableTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 
@@ -15,22 +18,14 @@ import java.io.IOException;
 import java.io.InputStream;
 
 /**
- * 26.1.2 与 1.21.9+ 同形（javap 实查：{@link TickableTexture}、
- * {@code AbstractTexture.texture} 字段、{@code CommandEncoder.writeToTexture(GpuTexture, NativeImage)}
- * 均未再漂移）：
- * <ul>
- *   <li>{@code TextureManager.tick()} 遍历 {@code Set<TickableTexture>} 逐个 tick，
- *       故本类必须 implements {@link TickableTexture}——历史教训：注释掉 implements 后
- *       {@code tick()} 不覆盖任何东西、永不被调用，GIF 动画静默冻结。</li>
- *   <li>加载走 {@code loadContents -> TextureContents}，首帧由引擎上传；
- *       ⚠️ 注册必须走 {@code TextureManager.registerAndLoad}（26.1.2 的 {@code register}
- *       只入表不调 loadContents，贴图永不上传 = 空气泡）。</li>
- *   <li>逐帧切换用 {@code writeToTexture}；{@code setPixelABGR} 入参本就是 ABGR 打包值，
- *       与本类 {@code (a<<24)|(b<<16)|(g<<8)|r} 的打包顺序精确对应。</li>
- * </ul>
+ * An animated GIF. The engine uploads the first frame; later frames are written into the same GPU texture once per
+ * client tick by {@link #tickAll()}, because 26.4 no longer ticks textures itself.
  */
-public class GifTexture extends SizeTexture implements TickableTexture {
+public class GifTexture extends SizeTexture {
+    private static final Set<GifTexture> ACTIVE = Sets.newConcurrentHashSet();
     private final Identifier texturePath;
+    @Nullable
+    private TextureResources uploaded;
     private NativeImage[] frames;
     private int[] frameDelays;
     private int currentFrame = 0;
@@ -44,7 +39,7 @@ public class GifTexture extends SizeTexture implements TickableTexture {
     }
 
     @Override
-    public TextureContents loadContents(ResourceManager manager) throws IOException {
+    protected TextureContents loadContents(ResourceManager manager) throws IOException {
         try (InputStream stream = manager.open(this.texturePath)) {
             GifDecoder decoder = new GifDecoder();
             decoder.read(stream);
@@ -108,16 +103,34 @@ public class GifTexture extends SizeTexture implements TickableTexture {
     }
 
     @Override
-    public void tick() {
-        if (frames == null || frames.length == 0 || this.texture == null) {
+    public TextureResources createTexture(TextureContents contents, Identifier id) {
+        this.uploaded = super.createTexture(contents, id);
+        ACTIVE.add(this);
+        return this.uploaded;
+    }
+
+    @Override
+    public void releaseTexture(TextureResources resources) {
+        if (this.uploaded == resources) {
+            this.uploaded = null;
+            ACTIVE.remove(this);
+        }
+        super.releaseTexture(resources);
+    }
+
+    public static void tickAll() {
+        ACTIVE.forEach(GifTexture::tick);
+    }
+
+    private void tick() {
+        if (frames == null || frames.length == 0 || this.uploaded == null) {
             return;
         }
         currentFrameDelay++;
         if (currentFrameDelay >= frameDelays[currentFrame]) {
             currentFrameDelay = 0;
             currentFrame = (currentFrame + 1) % frames.length;
-            RenderSystem.getDevice().createCommandEncoder()
-                    .writeToTexture(this.texture, frames[currentFrame]);
+            frames[currentFrame].writeToGpuTexture(RenderSystem.getDevice().createCommandEncoder(), this.uploaded.texture());
         }
     }
 }

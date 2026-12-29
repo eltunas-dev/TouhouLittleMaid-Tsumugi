@@ -49,8 +49,8 @@ public class OptifineScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         graphics.centeredText(this.font, this.title, this.width / 2, 30, 16777215);
         ActiveTextCollector textRenderer = graphics.textRenderer();
         this.message.visitLines(TextAlignment.CENTER, this.width / 2, 100, 9, textRenderer);

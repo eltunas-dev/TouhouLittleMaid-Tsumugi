@@ -28,7 +28,7 @@ public class CuriosButton extends Button implements ITooltipButton {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         this.renderTexture(graphics, TEXTURE, this.getX(), this.getY(),
                 108, this.vStart, 0, this.getWidth(), this.getHeight(),
                 256, 256);

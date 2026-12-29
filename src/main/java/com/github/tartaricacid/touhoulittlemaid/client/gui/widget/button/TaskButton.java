@@ -67,7 +67,7 @@ public class TaskButton extends Button implements ITooltipButton {
 
     @Override
     @SuppressWarnings("all")
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractContents(GuiGraphicsExtractor graphics) {
         Minecraft minecraft = Minecraft.getInstance();
         int i = this.yTexStart;
         if (this.isHoveredOrFocused()) {

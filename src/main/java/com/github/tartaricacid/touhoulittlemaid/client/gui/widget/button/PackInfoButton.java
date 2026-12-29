@@ -28,7 +28,7 @@ public class PackInfoButton extends FlatColorButton {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float pPartialTick) {
+    public void extractContents(GuiGraphicsExtractor graphics) {
         Minecraft minecraft = Minecraft.getInstance();
         // 背景色
         if (isSelect) {

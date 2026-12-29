@@ -43,9 +43,9 @@ public class EnderChestBackpackContainerScreen extends AbstractMaidContainerGui<
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         // 26.1：renderBg(GuiGraphics,…) → extractBackground(GuiGraphicsExtractor,…)，且改用 GuiTools.guiBlit
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+        super.extractBackground(graphics);
         GuiTools.guiBlit(graphics, BACKPACK, leftPos + 85, topPos + 36, 0, 0, 165, 128);
     }
 }

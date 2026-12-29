@@ -27,7 +27,7 @@ public class CustomPackTexture extends SizeTexture {
     }
 
     @Override
-    public TextureContents loadContents(ResourceManager resourceManager) throws IOException {
+    protected TextureContents loadContents(ResourceManager resourceManager) throws IOException {
         Identifier id = resourceId();
         String path = "assets/%s/%s".formatted(id.getNamespace(), id.getPath());
         if (accessor.exists(path)) {

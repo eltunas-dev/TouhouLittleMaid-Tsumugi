@@ -14,7 +14,7 @@ import net.minecraft.client.renderer.entity.state.SlimeRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.monster.MagmaCube;
+import net.minecraft.world.entity.monster.cubemob.MagmaCube;
 
 public class EntityMarisaYukkuriSlimeRender extends MobRenderer<MagmaCube, SlimeRenderState, SimpleBedrockEntityModel<SlimeRenderState>> {
     private static final Identifier TEXTURE = IdentifierUtil.modLoc("textures/bedrock/entity/marisa_yukkuri.png");

@@ -1,6 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.client.tooltip;
 
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import com.github.tartaricacid.touhoulittlemaid.TouhouLittleMaid;
 import com.github.tartaricacid.touhoulittlemaid.api.game.gomoku.GomokuCodec;
 import com.github.tartaricacid.touhoulittlemaid.api.game.gomoku.Point;
@@ -109,7 +109,7 @@ public class ClientBoardStateTooltip implements ClientTooltipComponent {
         graphics.pose().pushMatrix();
         graphics.pose().scale(0.5f, 0.5f);
         graphics.pose().translate(pX, pY);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, GOMOKU_BG, pX, pY, (float) 0, (float) 0, 151, 151, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, GOMOKU_BG, pX, pY, (float) 0, (float) 0, 151, 151, 256, 256);
 
         for (int y = 0; y <= 14; y++) {
             for (int x = 0; x <= 14; x++) {
@@ -127,7 +127,7 @@ public class ClientBoardStateTooltip implements ClientTooltipComponent {
                 int offsetX = pX + 1 + x * 10;
                 int offsetY = pY + 1 + y * 10;
 
-                graphics.blit(RenderPipelines.GUI_TEXTURED, GOMOKU_BG, offsetX, offsetY, (float) 0, (float) v, 9, 9, 256, 256);
+                graphics.blit(GuiPipeline.TEXTURED, GOMOKU_BG, offsetX, offsetY, (float) 0, (float) v, 9, 9, 256, 256);
             }
         }
 
@@ -135,7 +135,7 @@ public class ClientBoardStateTooltip implements ClientTooltipComponent {
     }
 
     private void renderXiangqi(int pX, int pY, GuiGraphicsExtractor graphics, byte[] data) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, XIANGQI_BG, pX, pY, (float) 0, (float) 0, 128, 126, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, XIANGQI_BG, pX, pY, (float) 0, (float) 0, 128, 126, 256, 256);
 
         for (int y = 3; y <= 12; y++) {
             for (int x = 3; x <= 11; x++) {
@@ -156,7 +156,7 @@ public class ClientBoardStateTooltip implements ClientTooltipComponent {
                 int offsetX = pX - 1 + (x - 3) * 13;
                 int offsetY = pY - 1 + (y - 3) * 13;
 
-                graphics.blit(RenderPipelines.GUI_TEXTURED, XIANGQI_BG, offsetX, offsetY, (float) u, (float) v, 11, 11, 256, 256);
+                graphics.blit(GuiPipeline.TEXTURED, XIANGQI_BG, offsetX, offsetY, (float) u, (float) v, 11, 11, 256, 256);
             }
         }
     }
@@ -165,7 +165,7 @@ public class ClientBoardStateTooltip implements ClientTooltipComponent {
         graphics.pose().pushMatrix();
         graphics.pose().scale(0.5f, 0.5f);
         graphics.pose().translate(pX, pY);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, CHESS_BG, pX, pY, (float) 0, (float) 0, 204, 204, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, CHESS_BG, pX, pY, (float) 0, (float) 0, 204, 204, 256, 256);
 
         for (int y = 0; y <= 7; y++) {
             for (int x = 4; x <= 11; x++) {
@@ -186,7 +186,7 @@ public class ClientBoardStateTooltip implements ClientTooltipComponent {
                 int offsetX = pX + 6 + (x - 4) * 24;
                 int offsetY = pY + 6 + y * 24;
 
-                graphics.blit(RenderPipelines.GUI_TEXTURED, CHESS_BG, offsetX, offsetY, (float) u, (float) v, 24, 24, 256, 256);
+                graphics.blit(GuiPipeline.TEXTURED, CHESS_BG, offsetX, offsetY, (float) u, (float) v, 24, 24, 256, 256);
             }
         }
 

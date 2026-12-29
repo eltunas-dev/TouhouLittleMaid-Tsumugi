@@ -1,5 +1,6 @@
 package cn.sh1rocu.touhoulittlemaid.client;
 
+import com.github.tartaricacid.touhoulittlemaid.client.renderer.texture.GifTexture;
 import cn.sh1rocu.touhoulittlemaid.api.event.KeyInputCallback;
 import cn.sh1rocu.touhoulittlemaid.api.event.PlaySoundEvent;
 import cn.sh1rocu.touhoulittlemaid.api.event.PlaySoundSourceEvent;
@@ -22,7 +23,7 @@ import com.github.tartaricacid.touhoulittlemaid.event.ClientExtensionsEvent;
 import com.github.tartaricacid.touhoulittlemaid.event.ClientTickEvent;
 import com.github.tartaricacid.touhoulittlemaid.network.NetworkHandler;
 import com.github.tartaricacid.touhoulittlemaid.util.EntityCacheUtil;
-import fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents;
+import fuzs.forgeconfigapiport.fabric.api.v6.ModConfigEvents;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -97,5 +98,6 @@ public class TouhouLittleMaidFabricClient implements ClientModInitializer {
         ClientEntityEvents.ENTITY_LOAD.register(EntityCacheUtil::onChangeDim);
         LevelRenderEvents.AFTER_SOLID_FEATURES.register(DebugClientRenderEvent::onRender);
         ClientTickEvents.START_CLIENT_TICK.register(ClientTickEvent::onClientTick);
+        ClientTickEvents.START_CLIENT_TICK.register(_ -> GifTexture.tickAll());
     }
 }

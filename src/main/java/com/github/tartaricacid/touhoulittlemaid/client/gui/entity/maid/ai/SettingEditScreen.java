@@ -29,9 +29,6 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.level.Level;
 import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.NotNull;
-import org.lwjgl.PointerBuffer;
-import org.lwjgl.system.MemoryStack;
-import org.lwjgl.util.tinyfd.TinyFileDialogs;
 
 import javax.annotation.Nullable;
 import java.io.File;
@@ -109,22 +106,11 @@ public class SettingEditScreen extends Screen {
     }
 
     private void exportSetting(MutableComponent export) {
-        try (MemoryStack memoryStack = MemoryStack.stackPush()) {
-            String title = export.getString();
-            String defaultFileName = "%s.yml".formatted(this.maid.getName().getString());
-            String path = SettingReader.getSettingsFolder().resolve(defaultFileName).toString();
-            String fileFilter = Component.translatable("gui.touhou_little_maid.button.maid_ai_chat_config.edit_custom_setting.export.format").getString();
-
-            PointerBuffer filterPattern = memoryStack.mallocPointer(1);
-            filterPattern.put(memoryStack.UTF8("*.yml"));
-            filterPattern.flip();
-
-            String result = TinyFileDialogs.tinyfd_saveFileDialog(title, path, filterPattern, fileFilter);
-            if (StringUtils.isBlank(result)) {
-                return;
-            }
-
-            File exportFile = new File(result);
+        try {
+            // 26.4 no longer bundles a native save dialog, so export next to the other settings
+            String fileName = this.maid.getName().getString().replaceAll("[\\/:*?\"<>|]", "_");
+            File exportFile = SettingReader.getSettingsFolder().resolve("%s.yml".formatted(fileName)).toFile();
+            String result = exportFile.getPath();
             MetaData metaData = getMetaData();
             CharacterSetting setting = new CharacterSetting(metaData, this.customSetting.getValue());
             setting.save(exportFile);
@@ -165,9 +151,9 @@ public class SettingEditScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         graphics.fillGradient(0, 0, this.width, this.height, 0xc0101010, 0xc0101010);
-        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics);
 
         graphics.text(font, Component.translatable("gui.touhou_little_maid.button.maid_ai_chat_config.owner_name"),
                 ownerName.getX() + 2, ownerName.getY() - 12, 0xFFFFFF);

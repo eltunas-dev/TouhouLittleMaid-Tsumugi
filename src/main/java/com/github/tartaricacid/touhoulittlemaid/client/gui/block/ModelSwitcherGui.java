@@ -161,7 +161,7 @@ public class ModelSwitcherGui extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int pMouseX, int pMouseY, float pPartialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         if (this.maid == null) {
             return;
         }
@@ -184,10 +184,10 @@ public class ModelSwitcherGui extends Screen {
                     leftPos + 45,
                     topPos + 45,
                     maid);
-            this.description.extractRenderState(graphics, pMouseX, pMouseY, pPartialTick);
+            this.description.extractRenderState(graphics);
         }
         for (Renderable renderable : ((ScreenAccessor) this).tlm$getRenderables()) {
-            renderable.extractRenderState(graphics, pMouseX, pMouseY, pPartialTick);
+            renderable.extractRenderState(graphics);
         }
         this.renderListButtonName(graphics);
     }

@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.client.gui.entity.cache;
 
+import com.github.tartaricacid.touhoulittlemaid.client.renderer.texture.SizeTexture;
 import com.github.tartaricacid.touhoulittlemaid.TouhouLittleMaid;
 import com.github.tartaricacid.touhoulittlemaid.client.renderer.texture.CacheIconTexture;
 import com.github.tartaricacid.touhoulittlemaid.client.resource.pojo.IModelInfo;
@@ -86,8 +87,8 @@ public class CacheScreen<T extends LivingEntity, E extends IModelInfo> extends S
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
 
         if (modelInfos.isEmpty() && processingInfo == null) {
             stopWatch.stop();
@@ -178,7 +179,7 @@ public class CacheScreen<T extends LivingEntity, E extends IModelInfo> extends S
         CacheIconTexture cacheIconTexture = new CacheIconTexture(modelInfo.getModelId(), icon);
         // 26.1.2 的 register 只入表不上传（TextureManager 反编译实查），
         // ReloadableTexture 必须走 registerAndLoad 当场 load + 上传；本回调已在渲染线程，满足其线程约束
-        Minecraft.getInstance().getTextureManager().registerAndLoad(modelInfo.getCacheIconId(), cacheIconTexture);
+        SizeTexture.registerAndLoad(modelInfo.getCacheIconId(), cacheIconTexture);
         CacheIconManager.markIconCached(modelInfo.getCacheIconId());
         this.processingInfo = null;
     }

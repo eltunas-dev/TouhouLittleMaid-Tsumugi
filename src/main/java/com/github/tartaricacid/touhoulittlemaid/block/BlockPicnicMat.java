@@ -58,7 +58,7 @@ public class BlockPicnicMat extends Block implements EntityBlock, IBlockExploded
         super(BlockBehaviour.Properties.of()
                 .setId(ResourceKey.create(Registries.BLOCK, id))
                 .mapColor(MapColor.WOOD)
-                .sound(SoundType.WOOD)
+                .sound(BlockSoundSets.WOOD)
                 .strength(2.0F, 3.0F)
                 .forceSolidOn()
                 .noOcclusion());

@@ -65,3 +65,5 @@ accessible class net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Te
 accessible class net/minecraft/client/renderer/gizmos/DrawableGizmoPrimitives$Group
 
 inject-interface net/minecraft/client/renderer/entity/state/EntityRenderState cn/sh1rocu/touhoulittlemaid/api/mixin/IEntityRenderStatePartialTick
+
+accessible method net/minecraft/world/entity/ai/village/poi/PoiTypes register (Lnet/minecraft/resources/ResourceKey;Ljava/util/Set;II)Lnet/minecraft/core/Holder;

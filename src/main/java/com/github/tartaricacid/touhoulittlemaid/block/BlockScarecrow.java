@@ -48,8 +48,8 @@ public class BlockScarecrow extends HorizontalDirectionalBlock {
     public BlockScarecrow(Identifier id) {
         super(BlockBehaviour.Properties.of()
                 .setId(ResourceKey.create(Registries.BLOCK, id))
-                .sound(SoundType.GRASS)
-                .sound(SoundType.GRASS)
+                .sound(BlockSoundSets.GRASS)
+                .sound(BlockSoundSets.GRASS)
                 .strength(0.2F)
                 .noOcclusion());
         this.registerDefaultState(this.stateDefinition.any()

@@ -37,7 +37,7 @@ public class BlockStatue extends HorizontalDirectionalBlock implements EntityBlo
     public BlockStatue(Identifier id) {
         super(BlockBehaviour.Properties.of()
                 .setId(ResourceKey.create(Registries.BLOCK, id))
-                .sound(SoundType.MUD)
+                .sound(BlockSoundSets.MUD)
                 .strength(1, 2)
                 .noOcclusion());
         this.registerDefaultState(this.stateDefinition.any()

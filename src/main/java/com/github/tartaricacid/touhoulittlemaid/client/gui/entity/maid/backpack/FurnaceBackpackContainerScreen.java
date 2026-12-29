@@ -42,8 +42,8 @@ public class FurnaceBackpackContainerScreen extends AbstractMaidContainerGui<Fur
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         GuiTools.guiBlit(graphics, BACKPACK, leftPos + 85, topPos + 36, 0, 0, 165, 128);
         // 燃烧火焰（自下而上收缩）与烧炼进度箭头，uv 坐标与行为基准逐字相同
         if (this.menu.isLit()) {

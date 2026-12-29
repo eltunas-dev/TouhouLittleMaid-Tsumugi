@@ -251,9 +251,11 @@ public class AIChatSettingsSTTConfigScreen extends AIChatSettingsHubScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         graphics.fillGradient(0, 0, this.width, this.height, 0xc0101010, 0xc0101010);
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
         this.renderSavedFlash(graphics);
         // 本页也要显示 *：带着别页的未保存改动切过来时，玩家得看得出还有东西没提交
         if (this.saveButton != null) {
