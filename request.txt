@@ -1,36 +1,32 @@
-find net/minecraft/world/level/block/[A-Za-z$]*Sound
-find net/minecraft/client/renderer/texture/
-find net/minecraft/commands/[A-Z]
-find ArgumentInfo|ArgumentTypes|SuggestionSource|CommandSuggest
-find world/entity/ai/village/poi
-find net/minecraft/client/gui/render|GuiPipeline
-find SimpleCriterionTrigger|LootItemConditions|ContextAware|EntityPredicate|LootContextCondition
-find (?i)filedialog|sdl
-sig net/minecraft/world/level/block/state/BlockBehaviour$Properties
-sig net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase [sS]ound
-sig net/minecraft/client/renderer/texture/TextureManager
-sig net/minecraft/client/renderer/texture/TextureProvider
-sig net/minecraft/client/renderer/texture/TextureProvider$IntermediaryResources
-sig net/minecraft/client/renderer/texture/TextureHandle
-sig net/minecraft/client/renderer/texture/TextureResources
-sig net/minecraft/client/renderer/texture/TextureContents
-sig net/minecraft/client/renderer/texture/DynamicTexture
-sig net/minecraft/advancements/triggers/SimpleCriterionTrigger
-sig net/minecraft/advancements/triggers/SimpleCriterionTrigger$SimpleInstance
-sig net/minecraft/advancements/predicates/entity/EntityPredicate
-sig net/minecraft/client/renderer/pipeline/RenderPipelines (GUI|gui|Gui)
-sig net/fabricmc/fabric/api/client/rendering/v1/level/AbstractLevelRenderContext
-sig net/fabricmc/fabric/api/client/rendering/v1/level/LevelRenderPassRenderContext
-sig net/fabricmc/fabric/api/client/rendering/v1/level/LevelRenderEvents
-sig net/fabricmc/fabric/api/client/rendering/v1/level/LevelRenderEvents$CollectSubmits
-sig net/fabricmc/fabric/api/client/rendering/v1/level/LevelRenderEvents$BeforeGizmos
-sig net/fabricmc/fabric/api/client/rendering/v1/level/LevelRenderEvents$EndMain
-sig net/minecraft/client/renderer/FirstPersonHandsAndItemsRenderer
-sig net/minecraft/client/player/FirstPersonHandsAndItems
-sig net/minecraft/world/level/block/RedstoneWireBlock
-sig fuzs/forgeconfigapiport/fabric/api/v6/ConfigRegistry
-sig fuzs/forgeconfigapiport/fabric/api/v6/ModConfigEvents
-sig fuzs/forgeconfigapiport/fabric/api/v6/ModConfigEvents$Loading
-sig fuzs/forgeconfigapiport/fabric/fml/config/ModConfig
-sig fuzs/forgeconfigapiport/fabric/neoforge/client/gui/ConfigurationScreen <init>|ConfigurationScreen\(
-sig net/minecraft/commands/CommandSourceStack
+find BlockSoundSet
+find fabric/api/(object|registry|event/registry|block|villager|content)
+sig net/minecraft/world/level/block/sounds/BlockSoundSet
+sig net/minecraft/world/entity/ai/village/poi/PoiTypes
+sig net/minecraft/world/entity/ai/village/poi/PoiType
+code net/minecraft/world/entity/ai/village/poi/PoiTypes (register|registerBlockStates|forState)\(
+sig net/minecraft/client/renderer/texture/TextureProvider2d
+sig net/minecraft/client/renderer/texture/TextureProviderMipped2d
+sig net/minecraft/client/renderer/texture/VanillaTextureProvider2d
+sig net/minecraft/client/renderer/texture/ExternalTextureProvider
+sig net/minecraft/client/renderer/texture/ExternalTextureProvider$ExternalTexture
+sig net/minecraft/client/renderer/texture/ExternalTextureProvider$Dumper
+sig net/minecraft/client/renderer/texture/TextureManager$Entry
+code net/minecraft/client/renderer/texture/TextureManager (registerProvider|getTexture|release|reload)\(
+code net/minecraft/client/renderer/texture/TextureProvider2d (prepareState|createTexture|releaseTexture|missingState|loadContents)\(
+code net/minecraft/client/renderer/texture/TextureResources from2dImage
+sig com/mojang/renderpearl/api/commands/CommandEncoder
+sig net/minecraft/client/gui/GuiPipeline
+sig net/minecraft/client/gui/render/TextureSetup
+sig net/minecraft/commands/arguments/SerializableArgumentTypes
+sig net/minecraft/commands/ArgumentUtils
+sig net/minecraft/commands/suggestions/SuggestionProviders
+sig net/fabricmc/fabric/api/client/rendering/v1/level/LevelSubmitContext
+sig net/fabricmc/fabric/api/client/rendering/v1/level/LevelTerrainRenderContext
+sig net/minecraft/client/renderer/state/level/LevelRenderState
+sig net/minecraft/client/renderer/entity/player/PlayerRenderState
+sig net/minecraft/world/item/Item$Properties shovel|Shovel
+sig net/minecraft/world/level/storage/loot/predicates/LootItemCondition
+sig net/minecraft/world/entity/monster/cubemob/Slime
+sig net/minecraft/world/entity/monster/cubemob/MagmaCube
+sig net/minecraft/client/renderer/entity/state/SlimeRenderState
+code net/minecraft/client/renderer/LevelRenderer (render|addMainThreadGizmos|collectPerFrameRenderThreadGizmos)\(
