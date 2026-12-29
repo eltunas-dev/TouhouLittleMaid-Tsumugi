@@ -1,9 +1,36 @@
-find fuzs/forgeconfigapiport
-find neoforged/fml/config
-find neoforged/neoforge/common/ModConfigSpec$
-find minecraft/(client/)?.*(RedStoneWire|RedstoneWire|ItemInHand|HandRenderer|FirstPerson)
-find /SoundType|/AbstractTexture|ReloadableTexture|SimpleTexture|TickableTexture
-find SuggestionProvider|SingletonArgumentInfo|ArgumentTypeInfo|Shovel
-find fabric/api/.*(poi|Poi|ArgumentType|LevelRender|command/v2)
-find net/minecraft/advancements/(triggers|predicates)/[A-Z]
-find com/mojang/renderpearl/api
+find net/minecraft/world/level/block/[A-Za-z$]*Sound
+find net/minecraft/client/renderer/texture/
+find net/minecraft/commands/[A-Z]
+find ArgumentInfo|ArgumentTypes|SuggestionSource|CommandSuggest
+find world/entity/ai/village/poi
+find net/minecraft/client/gui/render|GuiPipeline
+find SimpleCriterionTrigger|LootItemConditions|ContextAware|EntityPredicate|LootContextCondition
+find (?i)filedialog|sdl
+sig net/minecraft/world/level/block/state/BlockBehaviour$Properties
+sig net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase [sS]ound
+sig net/minecraft/client/renderer/texture/TextureManager
+sig net/minecraft/client/renderer/texture/TextureProvider
+sig net/minecraft/client/renderer/texture/TextureProvider$IntermediaryResources
+sig net/minecraft/client/renderer/texture/TextureHandle
+sig net/minecraft/client/renderer/texture/TextureResources
+sig net/minecraft/client/renderer/texture/TextureContents
+sig net/minecraft/client/renderer/texture/DynamicTexture
+sig net/minecraft/advancements/triggers/SimpleCriterionTrigger
+sig net/minecraft/advancements/triggers/SimpleCriterionTrigger$SimpleInstance
+sig net/minecraft/advancements/predicates/entity/EntityPredicate
+sig net/minecraft/client/renderer/pipeline/RenderPipelines (GUI|gui|Gui)
+sig net/fabricmc/fabric/api/client/rendering/v1/level/AbstractLevelRenderContext
+sig net/fabricmc/fabric/api/client/rendering/v1/level/LevelRenderPassRenderContext
+sig net/fabricmc/fabric/api/client/rendering/v1/level/LevelRenderEvents
+sig net/fabricmc/fabric/api/client/rendering/v1/level/LevelRenderEvents$CollectSubmits
+sig net/fabricmc/fabric/api/client/rendering/v1/level/LevelRenderEvents$BeforeGizmos
+sig net/fabricmc/fabric/api/client/rendering/v1/level/LevelRenderEvents$EndMain
+sig net/minecraft/client/renderer/FirstPersonHandsAndItemsRenderer
+sig net/minecraft/client/player/FirstPersonHandsAndItems
+sig net/minecraft/world/level/block/RedstoneWireBlock
+sig fuzs/forgeconfigapiport/fabric/api/v6/ConfigRegistry
+sig fuzs/forgeconfigapiport/fabric/api/v6/ModConfigEvents
+sig fuzs/forgeconfigapiport/fabric/api/v6/ModConfigEvents$Loading
+sig fuzs/forgeconfigapiport/fabric/fml/config/ModConfig
+sig fuzs/forgeconfigapiport/fabric/neoforge/client/gui/ConfigurationScreen <init>|ConfigurationScreen\(
+sig net/minecraft/commands/CommandSourceStack
