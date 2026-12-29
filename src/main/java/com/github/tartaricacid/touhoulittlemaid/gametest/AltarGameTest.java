@@ -63,8 +63,8 @@ public class AltarGameTest {
     public void onlyTheHeadOfAMaidBedDropsTheBed(GameTestHelper helper) {
         BlockState bed = InitBlocks.PINK_MAID_BED.defaultBlockState();
         BlockPos pos = helper.absolutePos(new BlockPos(1, 2, 1));
-        int head = Block.getDrops(bed.setValue(BlockMaidBed.PART, BedPart.HEAD), helper.getLevel(), pos, null).size();
-        int foot = Block.getDrops(bed.setValue(BlockMaidBed.PART, BedPart.FOOT), helper.getLevel(), pos, null).size();
+        int head = Block.getDrops(bed.setValue(BlockMaidBed.PART, BedPart.HEAD), helper.getLevel(), pos, null, null, ItemStack.EMPTY).size();
+        int foot = Block.getDrops(bed.setValue(BlockMaidBed.PART, BedPart.FOOT), helper.getLevel(), pos, null, null, ItemStack.EMPTY).size();
         helper.assertTrue(head == 1 && foot == 0, "bed drops: head " + head + ", foot " + foot);
         helper.succeed();
     }

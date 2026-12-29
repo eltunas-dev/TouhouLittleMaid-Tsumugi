@@ -752,6 +752,7 @@ public abstract class AbstractMaidContainerGui<T extends AbstractMaidContainer> 
 
     // 绘制侧边栏底部贴图
     private void drawSideTabGui(GuiGraphicsExtractor graphics, float partialTicks, int x, int y) {
-        GuiTools.guiBlit(graphics, SIDE, leftPos + 251 + 5, topPos + 28 + 9, 235, 107, 21, 50);
+        // Only the config tab remains, the manual tab above it needs Patchouli
+        GuiTools.guiBlit(graphics, SIDE, leftPos + 251 + 5, topPos + 28 + 9 + 25, 235, 107 + 25, 21, 25);
     }
 }
