@@ -20,17 +20,15 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "damage": {
-                "type": "minecraft:uniform",
-                "max": 0.1,
-                "min": 0.06
-              },
-              "function": "minecraft:set_damage"
+          "modifier": {
+            "type": "minecraft:set_damage",
+            "add": false,
+            "damage": {
+              "type": "minecraft:uniform",
+              "max": 0.1,
+              "min": 0.06
             }
-          ],
+          },
           "name": "touhou_little_maid:camera"
         }
       ],

@@ -1,5 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.gametest.client;
 
+import com.github.tartaricacid.touhoulittlemaid.config.ServerRuleConfig;
 import com.github.tartaricacid.touhoulittlemaid.entity.backpack.TankBackpack;
 import com.github.tartaricacid.touhoulittlemaid.entity.backpack.FurnaceBackpack;
 import com.github.tartaricacid.touhoulittlemaid.entity.backpack.CraftingTableBackpack;
@@ -47,8 +48,6 @@ public class MaidClientScenario implements FabricClientGameTest {
         TouhouLittleMaid.LOGGER.info("SCENARIO mixin audit finished");
 
         context.runOnClient(client -> {
-            check(!AIConfig.LLM_ENABLED.get(), "LLM is enabled by default");
-            check(!AIConfig.TTS_ENABLED.get(), "TTS is enabled by default");
             check(!AIConfig.STT_ENABLED.get(), "STT is enabled by default");
             check(!CustomPackLoader.MAID_MODELS.getModelIdSet().isEmpty(), "no maid models loaded");
             TouhouLittleMaid.LOGGER.info("SCENARIO models {}", CustomPackLoader.MAID_MODELS.getModelIdSet().size());
@@ -56,6 +55,10 @@ public class MaidClientScenario implements FabricClientGameTest {
 
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
             context.waitTicks(60);
+            context.runOnClient(client -> {
+                check(!ServerRuleConfig.get(AIConfig.LLM_ENABLED), "LLM is enabled by default");
+                check(!ServerRuleConfig.get(AIConfig.TTS_ENABLED), "TTS is enabled by default");
+            });
             world.getServer().runOnServer(server -> {
                 ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
                 EntityMaid maid = new EntityMaid(player.level());

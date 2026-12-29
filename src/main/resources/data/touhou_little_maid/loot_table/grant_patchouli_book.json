@@ -14,14 +14,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "patchouli:book": "touhou_little_maid:memorizable_gensokyo"
-              },
-              "function": "minecraft:set_components"
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "patchouli:book": "touhou_little_maid:memorizable_gensokyo"
             }
-          ],
+          },
           "name": "patchouli:guide_book"
         }
       ],
