@@ -4,12 +4,10 @@ sig net.minecraft.world.level.block.sounds.BlockSoundSet
 sig net.minecraft.client.core.registries.BuiltInClientRegistries
 sig net.minecraft.client.renderer.special.SpecialModelRenderers
 sig net.neoforged.fml.config.ModConfig$Type
-code net.minecraft.world.entity.LivingEntity (void )?(baseTick|aiStep|tick)\(
 sig net.minecraft.world.entity.SwingState
 code net.minecraft.world.entity.LivingEntity swing\(|getSwingAnimation|isSwinging|getCurrentSwing
 sig net.minecraft.world.level.block.state.StateHolder
 code net.minecraft.client.renderer.entity.EntityRenderers createEntityRenderers|validate|register
-sig net.minecraft.util.ColorCollection
 find ColorCollection$
 sig net.minecraft.world.item.component.Consumable
 sig net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager
@@ -20,3 +18,4 @@ sig net.minecraft.commands.ParseContext
 code net.minecraft.client.gui.screens.social.EntityPortraitWidget extractEntityInInventoryFollowsMouse
 sig net.minecraft.client.renderer.SubmitNodeCollector
 sig net.minecraft.client.renderer.OrderedSubmitNodeCollector
+code net.minecraft.world.entity.LivingEntity ^ P void (baseTick|tick)\(
