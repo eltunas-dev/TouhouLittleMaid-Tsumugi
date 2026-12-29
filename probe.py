@@ -1,6 +1,6 @@
 import subprocess,zipfile,difflib,re,os
 V=('26.1.2','26.4.1')
-cp={v:f'jars/mc-{v}.jar:jars/fapi-{v}.jar' for v in V}
+cp={v:f'jars/mc-{v}.jar:jars/fapi-{v}.jar:jars/fcap-{v}.jar' for v in V}
 idx={v:set(n[:-6] for j in cp[v].split(':') for n in zipfile.ZipFile(j).namelist() if n.endswith('.class')) for v in V}
 def javap(v,cs,fl=('-p',)):
     out={}

@@ -1,0 +1,9 @@
+find fuzs/forgeconfigapiport
+find neoforged/fml/config
+find neoforged/neoforge/common/ModConfigSpec$
+find minecraft/(client/)?.*(RedStoneWire|RedstoneWire|ItemInHand|HandRenderer|FirstPerson)
+find /SoundType|/AbstractTexture|ReloadableTexture|SimpleTexture|TickableTexture
+find SuggestionProvider|SingletonArgumentInfo|ArgumentTypeInfo|Shovel
+find fabric/api/.*(poi|Poi|ArgumentType|LevelRender|command/v2)
+find net/minecraft/advancements/(triggers|predicates)/[A-Z]
+find com/mojang/renderpearl/api
