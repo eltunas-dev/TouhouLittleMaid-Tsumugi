@@ -52,7 +52,7 @@ public class AIConfig {
         builder.push("ai");
 
         builder.comment("Whether or not to enable the AI LLM feature").translation(translateKey("llm_enabled"));
-        LLM_ENABLED = builder.define("LLMEnabled", true);
+        LLM_ENABLED = builder.define("LLMEnabled", false);
 
         builder.comment("Whether to automatically generate the maid's settings");
         AUTO_GEN_SETTING_ENABLED = builder.define("AutoGenSettingEnabled", true);
@@ -67,7 +67,7 @@ public class AIConfig {
         MAX_TOKENS_PER_PLAYER = builder.defineInRange("MaxTokensPerPlayer", Integer.MAX_VALUE, 1, Integer.MAX_VALUE);
 
         builder.comment("Whether or not to enable the TTS feature").translation(translateKey("tts_enabled"));
-        TTS_ENABLED = builder.define("TTSEnabled", true);
+        TTS_ENABLED = builder.define("TTSEnabled", false);
 
         // 语种是纯女仆属性（T 屏语种按钮是唯一编辑点）——代码宿主这里还有一条「世界默认语种」
         // TTSLanguage 与之重合，但 T 屏把空语种强填成 en_us，默认值实际管不到任何开过聊天屏的
@@ -98,7 +98,7 @@ public class AIConfig {
         builder.push("ai");
 
         builder.comment("Whether or not to enable the STT feature").translation(translateKey("stt_enabled"));
-        STT_ENABLED = builder.define("STTEnabled", true);
+        STT_ENABLED = builder.define("STTEnabled", false);
 
         builder.comment("STT Type, currently support player2 app or aliyun").translation(translateKey("stt_type"));
         STT_TYPE = builder.defineEnum("STTType", STTApiType.PLAYER2, EnumGetMethod.NAME_IGNORECASE);

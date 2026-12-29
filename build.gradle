@@ -1,13 +1,8 @@
 plugins {
     id 'idea'
-    id 'net.fabricmc.fabric-loom' version '1.16-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
     id 'maven-publish'
-    id 'com.gradleup.shadow' version '9.4.1'
-    // OpenRewrite 插件，用于自动化处理 Minecraft 或者 Fabric 更新时的代码修改
-    id "org.openrewrite.rewrite" version "7.35.0"
-    // 质量闸：字节码静态分析（手动跑 spotbugsMain，不进默认构建），配置见文件末尾。
-    // 自 1.21.11 分支照搬（隔离纪律：门禁工具以副本共享）
-    id 'com.github.spotbugs' version '6.5.10'
+    id 'com.gradleup.shadow' version '9.6.1'
 }
 
 version = project.mod_version
@@ -18,22 +13,13 @@ base {
 }
 
 
-fabricApi {
-    configureDataGeneration {
-        client = true
-    }
-}
-
 loom {
     accessWidenerPath = file("src/main/resources/touhou_little_maid.classtweaker")
     mixin {
         defaultRefmapName = "touhou_little_maid.refmap.json"
     }
     runs {
-        datagen {
-            property "fabric-api.datagen.modid", "touhou_little_maid"
-        }
-        gametest {
+        if (project.hasProperty('withGameTests')) gametest {
             server()
             name = "Game Test"
             vmArg "-Dfabric-api.gametest"
@@ -187,31 +173,60 @@ configurations {
     }
 }
 
+def tlm = 'com/github/tartaricacid/touhoulittlemaid'
+def withGameTests = project.hasProperty('withGameTests')
+def excludedSources = [
+        "${tlm}/compat/gun/tacz/**",
+        "${tlm}/compat/patchouli/**",
+        "${tlm}/compat/rei/**",
+        "${tlm}/compat/kaleidoscope/**",
+        "${tlm}/compat/kaleidoscopetavern/**",
+        "${tlm}/compat/tbackpack/**",
+        "${tlm}/compat/slashblade/**",
+        "${tlm}/compat/patpat/**",
+        "${tlm}/compat/ponder/**",
+        "${tlm}/compat/simplehats/**",
+        "${tlm}/compat/immersivemelodies/**",
+        'cn/sh1rocu/touhoulittlemaid/mixin/compat/**',
+        'cn/sh1rocu/touhoulittlemaid/util/compat/tacz/**',
+        // Data generators. TagBlock/TagItem/TagEntity/TagPaintingVariant, EnchantmentKeys and
+        // LootTableGenerator stay: they hold constants the game uses at runtime.
+        "${tlm}/datagen/AdvancementDataGen.java",
+        "${tlm}/datagen/DataGenerator.java",
+        "${tlm}/datagen/GlobalLootModifier.java",
+        "${tlm}/datagen/RecipeGenerator.java",
+        "${tlm}/datagen/RegistryDataGenerator.java",
+        "${tlm}/datagen/TimelinesProvider.java",
+        "${tlm}/datagen/advancement/**",
+        "${tlm}/datagen/builder/**",
+        "${tlm}/datagen/tag/TagDamage.java",
+        "${tlm}/datagen/tag/TagEnchantment.java",
+        "${tlm}/datagen/tag/TagRecipeSerializer.java",
+        "${tlm}/datagen/tag/TagTimeline.java",
+]
+// GameTests never ship. -PwithGameTests compiles them so CI can run them.
+if (!withGameTests) {
+    excludedSources += ["${tlm}/gametest/**", '**/*GameTest.java']
+}
+def excludedResources = [
+        '.cache/**',
+        'data/tacz/**',
+        '**/patchouli_books/**',
+        '**/grant_patchouli_book.json',
+        'assets/touhou_little_maid/ponder/**',
+]
+
 sourceSets.main {
     java {
         srcDir layout.buildDirectory.dir("generated/sources/annotationProcessor/java/main")
+        // Optional integrations that this port does not build. Their sources stay in the tree so
+        // upstream changes keep merging; call sites are neutral.
+        exclude excludedSources
     }
-}
-
-// TACZ 的编译期 jar。不入库，故可能缺席——缺席时让 compileJava 直接说清楚怎么补，
-// 而不是让 javac 抛出几十条「找不到程序包 com.tacz」把人引向别处。
-def taczCompileJar = file("libs/compile_only/TACZ-Refabricated-26.1.2-1.1.8+fabric.26.1.2.R2.jar")
-def patchouliCompileJar = file("libs/compile_only/patchouli-fabric-26.1-94.jar")
-tasks.named('compileJava').configure {
-    doFirst {
-        if (!taczCompileJar.exists()) {
-            throw new GradleException(
-                    "缺少 TACZ 编译期依赖：${taczCompileJar}\n" +
-                    "从 https://github.com/q14433686-arch/TaCZ_Refabricated_Unofficial/releases/tag/26.1.2_R2\n" +
-                    "下载 TACZ-Refabricated-26.1.2-1.1.8+fabric.26.1.2.R2.jar 放到 libs/compile_only/ 下。\n" +
-                    "该 jar 体积大且许可证与本仓库不同，按约定不入库。")
-        }
-        if (!patchouliCompileJar.exists()) {
-            throw new GradleException(
-                    "缺少 Patchouli 编译期依赖：${patchouliCompileJar}\n" +
-                    "从 https://modrinth.com/mod/patchouli/version/26.1-94-beta 下载 patchouli-fabric-26.1-94.jar 放到 libs/compile_only/ 下。\n" +
-                    "该 jar 为可选兼容的 compile-only 依赖，不打进本项目 JAR。")
-        }
+    resources {
+        // Altar recipes, loot tables, tags and advancements. Datagen used to add this directory.
+        srcDir 'src/main/generated'
+        exclude excludedResources
     }
 }
 
@@ -243,83 +258,36 @@ dependencies {
 
     // JEI
     implementation "maven.modrinth:jei:${jei_version}"
-    // REI（宿主注释掉的依赖解开，版本经 1.21.11 交接实测可下载；compileOnly = 软兼容，
-    // 运行期只在 REI 在场时经 rei_client entrypoint 实例化插件）
-    // implementation 而非 compileOnly：开发客户端要能实测 REI 界面（宿主对 JEI 同款做法）。
-    // 生产端仍是软兼容——fabric.mod.json 的 depends 不含它们。
-    implementation "maven.modrinth:architectury-api:${architectury_api_version}"
-    implementation "me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}"
-    implementation("me.shedaniel.cloth:cloth-config-fabric:${cloth_config_version}") {
-        exclude group: 'net.fabricmc.fabric-api'
-    }
+    implementation "maven.modrinth:cloth-config:${cloth_config_version}"
     // EMI
     // compileOnly "maven.modrinth:emi:${emi_version}"
 
     implementation "maven.modrinth:jade:${jade_version}"
 //    compileOnly "maven.modrinth:cyberanner-ironchest:${iron_chests_version}"
 //    compileOnly "maven.modrinth:carry-on:${carry_on_version}"
-    // Patchouli 26.1-94-beta：官方 Fabric 构件；只为编译 API/processor，运行期由玩家另装。
-    compileOnly files(patchouliCompileJar)
-
     // IPN
-    implementation "net.fabricmc:fabric-language-kotlin:1.13.11+kotlin.2.3.21"
-    implementation "maven.modrinth:libipn:fabric-26.1-6.7.2"
-    implementation "maven.modrinth:inventory-profiles-next:fabric-26.1-2.3.2"
+    implementation "net.fabricmc:fabric-language-kotlin:1.14.4+kotlin.2.5.0"
+    implementation "maven.modrinth:libipn:fabric-26.4-6.10.0"
+    implementation "maven.modrinth:inventory-profiles-next:fabric-26.4-2.3.9"
 
-    compileOnly "maven.modrinth:sodium:mc26.1.2-0.8.12-beta.1-fabric"
-    compileOnly "maven.modrinth:iris:1.10.9+26.1-fabric"
+    compileOnly "maven.modrinth:sodium:mc26.4-0.9.4-fabric"
+    compileOnly "maven.modrinth:iris:1.12.5+26.4.1-fabric"
 
     // Forge Config API Port
-    // 26.1.5：TaCZ Refabricated 26.1.2_R1 要求 forgeconfigapiport>=26.1.5（实查其 fabric.mod.json）；
-    // 世界规则层对 FCAP 的字节码取证（ConfigValue.getRaw 抛「before config is loaded」）原是对 26.1.4 做的，
-    // 升级后由既有 JUnit/GameTest 门复验同一行为。
-    implementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:26.1.5"
+    implementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forge_config_api_port_version}"
 
     // ModMenu
-    implementation("com.terraformersmc:modmenu:18.0.0-beta.1")
-
-    // Simple Hats
-//    compileOnly "maven.modrinth:simple-hats:nV0q5j3l"
+    implementation("com.terraformersmc:modmenu:22.0.0-rc.3")
 
     // Trinkets
-    implementation "eu.pb4:trinkets:4.0.0-beta.1+26.1"
-
-    // Immersive Melodies
-//    compileOnly "immersive_melodies:immersive_melodies-fabric:0.6.2+1.21.1"
-
-    // Ponder
-//    compileOnly("net.createmod.ponder:Ponder-Fabric-1.21.1:1.0.61")
+    implementation "eu.pb4:trinkets:4.3.2+26.4.1"
 
     // 精妙背包
 //    compileOnly files("libs/sophisticatedbackpacks-1.21.1-3.23.4.3.106.jar")
 //    compileOnly files("libs/sophisticatedcore-1.21.1-1.2.9.17.157.jar")
 //    compileOnly fileTree(dir: 'libs/compile_only', include: ['*.jar'])
 
-    // 森罗物语：烹饪
-    compileOnly "maven.modrinth:kaleidoscope-cookery-refabricated:1.3.0.6-fabric+mc26.1.2"
-
-    // 森罗物语：酒馆（我们独有的兼容；typed adapter，故需要编译期符号）
-    compileOnly "maven.modrinth:kaleidoscope-tavern-refabricated:1.2.0.5-fabric+mc26.1.2"
-
-    // Improved Mobs
-//    compileOnly "maven.modrinth:improved-mobs:1.21.1-1.14.2-fabric"
-//    compileOnly "maven.modrinth:tenshilib:1.21.1-2.1.1-fabric"
-
-    // TACZ（枪械）—— 非官方 Fabric 移植 q14433686-arch/TaCZ_Refabricated_Unofficial 分支 26.1.2。
-    // 只在 GitHub Releases 发布，没有 Maven 坐标（Modrinth 的 tacz-refabricated 停在 1.21.1），
-    // 故按本地 jar 引入；jar **不入库**（55 MB，且它是 GPL-3.0 而本仓库 MIT+CC）。
-    // 缺文件时由下方 compileJava 守卫给出可执行提示。luaj/bcel/commons-math3 等运行库
-    // 该 jar 已 JiJ 自带（META-INF/jars），编译期不需要单列。
-    // 裸 compileOnly 而非 1.21.11 的 modCompileOnly：26.x 无混淆，loom 1.16 已无 mod* 配置
-    //（宿主全部依赖同样是裸 implementation/compileOnly）。我们不编译期引用其注入接口成员，
-    // mixin 的 @At target 字符串不参与编译解析，故无需 loom 的接口注入处理。
-    compileOnly files(taczCompileJar)
 //    implementation "curse.maven:nonconflictkeys-fabric-865546:4572953"
-
-    // PatPat
-//    compileOnly "maven.modrinth:patpat:1.2.1+1.21.1"
-//    compileOnly "maven.modrinth:proxlib:0.2.4+1.21"
-//    compileOnly "maven.modrinth:fabric-permissions-api:0.3.1"
 
     // 卓越前线
 //    compileOnly "software.bernie.geckolib:geckolib-fabric-1.21.1:4.7.5"
@@ -337,19 +305,13 @@ dependencies {
 //    runtimeOnly "maven.modrinth:xaeros-minimap:fabric-26.1.2-25.3.12"
 //    runtimeOnly "maven.modrinth:xaeros-world-map:fabric-26.1.2-1.40.16"
 
-    // 拔刀剑
-//    compileOnly "cn.sh1rocu:slashblade-refabricated:1.21.1-1.0.1-Resharped-1.7.55"
-
     // 农夫乐事
-    compileOnly("maven.modrinth:farmers-delight-refabricated:26.1-3.6.4") {
+    compileOnly("maven.modrinth:farmers-delight-refabricated:26.4-3.6.32") {
         exclude(group: "net.fabricmc")
     }
     // 更多蛋糕
 //    compileOnly("maven.modrinth:common-network:1.0.21-1.21.1-fabric")
 //    compileOnly("maven.modrinth:just-more-cakes:1.19.2-fabric,1.21.1")
-
-    // 旅行者背包
-    compileOnly("maven.modrinth:travelersbackpack:CoCSwzdR")
 
 //    // 不加就无法run的各种前置
 //    implementation files("libs/LibGui-11.1.0+1.21.jar")
@@ -419,12 +381,25 @@ processResources {
                 "minecraft_version": project.minecraft_version,
                 "loader_version": project.loader_version
     }
+
+    inputs.property "withGameTests", withGameTests
+    if (withGameTests) {
+        def gameTests = fileTree('src/main/java') { include "${tlm}/gametest/**", '**/*GameTest.java' }
+                .matching { include '**/*GameTest.java' }.files
+                .collect { file('src/main/java').toPath().relativize(it.toPath()).toString().replace(File.separator, '.') - '.java' }.sort()
+        doLast {
+            def meta = new File(destinationDir, 'fabric.mod.json')
+            def json = new groovy.json.JsonSlurper().parse(meta)
+            json.entrypoints['fabric-gametest'] = gameTests
+            meta.setText(groovy.json.JsonOutput.toJson(json), 'UTF-8')
+        }
+    }
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 tasks.withType(JavaCompile).configureEach {
-    options.compilerArgs += ['-Xlint:-removal']
+    options.compilerArgs += ['-Xlint:-removal', '-Xmaxerrs', '5000']
     options.encoding = 'UTF-8'
 }
 
@@ -487,35 +462,3 @@ publishing {
         }
     }
 }
-
-rewrite {
-    activeRecipe("com.github.tartaricacid.Upgrade")
-}
-// ============================================================================
-// SpotBugs：字节码静态分析（自 1.21.11 分支照搬的门禁工具副本）。
-// 手写的「扫源码 + 断言」是在土法重造工业工具，且两条分支各因识别依据栽过。
-//
-// ⚠️ **不进默认构建**：手动跑 `gradlew spotbugsMain` → build/reports/spotbugs/main.html。
-//    发布门禁暂不接——按 tree_equiv 假绿那次教训，新闸得先红测、确认真的会红，再谈纳入。
-//
-// 📌 PIT（变异测试）在 1.21.11 分支评估过、用户裁决未采用：它的 minion 不继承
-//    test 任务的 workingDir 与 loom classpath，且对「扫源码文本」型契约测试天然无能为力。
-//    本分支同构，不必再试一遍。
-// ============================================================================
-
-spotbugs {
-    ignoreFailures = true          // 先报告不拦路，避免一上来被历史噪音淹没
-    showStackTraces = false
-    reportLevel = com.github.spotbugs.snom.Confidence.valueOf('HIGH')
-    effort = com.github.spotbugs.snom.Effort.valueOf('MAX')
-}
-
-tasks.named('spotbugsMain') {
-    reports {
-        html { required = true }
-        xml { required = false }
-    }
-}
-
-// 测试类分析价值低且噪音大，暂不跑
-tasks.matching { it.name == 'spotbugsTest' }.configureEach { enabled = false }

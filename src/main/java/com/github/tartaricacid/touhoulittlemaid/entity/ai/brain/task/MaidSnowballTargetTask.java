@@ -4,7 +4,6 @@ import cn.sh1rocu.touhoulittlemaid.util.PacketDistributor;
 import com.github.tartaricacid.touhoulittlemaid.config.ServerRuleConfig;
 import com.github.tartaricacid.touhoulittlemaid.config.subconfig.ExperimentalConfig;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
-import com.github.tartaricacid.touhoulittlemaid.network.NetworkHandler;
 import com.github.tartaricacid.touhoulittlemaid.network.message.MaidAnimationPackage;
 import com.google.common.collect.ImmutableMap;
 import net.minecraft.server.level.ServerLevel;

@@ -2,7 +2,6 @@ package com.github.tartaricacid.touhoulittlemaid.client.animation.gecko.molang;
 
 import com.github.tartaricacid.touhoulittlemaid.client.animation.gecko.Priority;
 import com.github.tartaricacid.touhoulittlemaid.client.animation.gecko.molang.functions.*;
-import com.github.tartaricacid.touhoulittlemaid.compat.immersivemelodies.client.ImmersiveMelodiesCompat;
 import com.github.tartaricacid.touhoulittlemaid.entity.favorability.Type;
 import com.github.tartaricacid.touhoulittlemaid.entity.item.EntitySit;
 import com.github.tartaricacid.touhoulittlemaid.geckolib3.core.molang.binding.ContextBinding;
@@ -76,7 +75,12 @@ public class CtrlBinding extends ContextBinding {
         function("ride", RideCheck.rideCheck());
 
         // 模组的
-        ImmersiveMelodiesCompat.addBinding(this);
+        // Immersive Melodies is not built, but model packs reference these variables: keep them at zero
+        livingEntityVar("im_pitch", _ -> 0f);
+        livingEntityVar("im_volume", _ -> 0f);
+        livingEntityVar("im_current", _ -> 0f);
+        livingEntityVar("im_delta", _ -> 0L);
+        livingEntityVar("im_time", _ -> 0L);
         addModPlaceholder();
 
         // 硬编码预测函数用

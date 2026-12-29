@@ -33,7 +33,6 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
-import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Player;
@@ -47,9 +46,14 @@ import javax.annotation.Nullable;
 import static net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE;
 import com.github.tartaricacid.touhoulittlemaid.config.ServerRuleConfig;
 
-public class EntityFairy extends Monster implements RangedAttackMob, FlyingAnimal, IHasPowerPoint {
-    public static final EntityType<EntityFairy> TYPE = EntityType.Builder.<EntityFairy>of(EntityFairy::new, MobCategory.MONSTER)
-            .sized(0.6f, 1.5f).clientTrackingRange(10).build(ResourceKey.create(Registries.ENTITY_TYPE, IdentifierUtil.modLoc("fairy")));
+public class EntityFairy extends Monster implements RangedAttackMob, IHasPowerPoint {
+    public static final Identifier ENTITY_ID = IdentifierUtil.modLoc("fairy");
+    public static final ResourceKey<EntityType<?>> ENTITY_KEY = ResourceKey.create(Registries.ENTITY_TYPE, ENTITY_ID);
+    public static final EntityType<EntityFairy> TYPE = EntityType.Builder
+            .<EntityFairy>of(EntityFairy::new, MobCategory.MONSTER)
+            .sized(0.6f, 1.5f)
+            .clientTrackingRange(10)
+            .build(ENTITY_KEY);
 
     private static final Identifier SPEED_MODIFIER_BABY_ID = IdentifierUtil.modLoc("baby");
     private static final AttributeModifier SPEED_MODIFIER_BABY = new AttributeModifier(SPEED_MODIFIER_BABY_ID, 0.2, ADD_MULTIPLIED_BASE);
@@ -202,8 +206,8 @@ public class EntityFairy extends Monster implements RangedAttackMob, FlyingAnima
     }
 
     @Override
-    public boolean isFlying() {
-        return !this.onGround();
+    protected boolean omnidirectionalAirMover() {
+        return true;
     }
 
     @Override

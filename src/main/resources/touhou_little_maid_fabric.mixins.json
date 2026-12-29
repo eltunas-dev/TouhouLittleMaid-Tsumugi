@@ -40,8 +40,7 @@
     "common.ServerLevelMixin",
     "common.ServerLevelMixin$EntityCallbacksMixin",
     "common.ShulkerBulletMixin",
-    "common.ThrowableProjectileMixin",
-    "compat.improvedmobs.EventHandlerMixin"
+    "common.ThrowableProjectileMixin"
   ],
   "client": [
     "accessor.AbstractContainerScreenAccessor",
@@ -57,8 +56,7 @@
     "client.ItemInHandRendererMixin",
     "client.KeyboardHandlerMixin",
     "client.RemotePlayerMixin",
-    "client.SoundEngineMixin",
-    "compat.tacz.client.RecipeViewerReloadBridgeMixin"
+    "client.SoundEngineMixin"
   ],
   "injectors": {
     "defaultRequire": 1

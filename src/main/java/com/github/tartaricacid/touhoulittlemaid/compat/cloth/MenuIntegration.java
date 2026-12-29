@@ -3,7 +3,6 @@ package com.github.tartaricacid.touhoulittlemaid.compat.cloth;
 import com.github.tartaricacid.touhoulittlemaid.api.event.client.AddClothConfigEvent;
 import com.github.tartaricacid.touhoulittlemaid.client.gui.entity.maid.ai.settings.AIChatSettingsHubScreen;
 import com.github.tartaricacid.touhoulittlemaid.compat.curios.CuriosCompat;
-import com.github.tartaricacid.touhoulittlemaid.compat.gun.tacz.TacCompat;
 import com.github.tartaricacid.touhoulittlemaid.config.ServerConfig;
 import com.github.tartaricacid.touhoulittlemaid.config.subconfig.ChairConfig;
 import com.github.tartaricacid.touhoulittlemaid.config.subconfig.ExperimentalConfig;
@@ -101,14 +100,6 @@ public class MenuIntegration {
         combat.add(serverSlider(entries, "maid.cross_bow_range", MaidConfig.CROSS_BOW_RANGE, 8, 192, session));
         combat.add(serverSlider(entries, "maid.danmaku_range", MaidConfig.DANMAKU_RANGE, 8, 192, session));
         combat.add(serverSlider(entries, "maid.trident_range", MaidConfig.TRIDENT_RANGE, 8, 192, session));
-        // 枪械三档距离只服务 TaCZ，模组专属选项按 isModLoaded 动态显示——
-        // 只在装了 TaCZ 时露面，免得没装的人看到一组永远不起作用的滑条。
-        // 三键是世界规则（ServerRuleConfig.values() 认领），读写走 session，与上面的射程滑条同款
-        if (FabricLoader.getInstance().isModLoaded(TacCompat.TACZ_ID)) {
-            combat.add(serverSlider(entries, "maid.maid_gun_long_distance", MaidConfig.MAID_GUN_LONG_DISTANCE, 0, 512, session));
-            combat.add(serverSlider(entries, "maid.maid_gun_medium_distance", MaidConfig.MAID_GUN_MEDIUM_DISTANCE, 0, 512, session));
-            combat.add(serverSlider(entries, "maid.maid_gun_near_distance", MaidConfig.MAID_GUN_NEAR_DISTANCE, 0, 512, session));
-        }
         combat.add(serverList(entries, "maid.maid_attack_ignore", MaidConfig.MAID_ATTACK_IGNORE, session));
         combat.add(serverList(entries, "maid.maid_ranged_attack_ignore", MaidConfig.MAID_RANGED_ATTACK_IGNORE, session));
         category.addEntry(combat.build());
@@ -135,9 +126,6 @@ public class MenuIntegration {
         world.add(serverList(entries, "misc.maid_fairy_blacklist_dimension", MiscConfig.MAID_FAIRY_BLACKLIST_DIMENSION, session));
         world.add(serverDouble(entries, "misc.player_death_loss_power_point", MiscConfig.PLAYER_DEATH_LOSS_POWER_POINT, 0, 5, session));
         world.add(serverBoolean(entries, "misc.give_smart_slab", MiscConfig.GIVE_SMART_SLAB, session));
-        if (FabricLoader.getInstance().isModLoaded(CompatRegistry.PATCHOULI)) {
-            world.add(serverBoolean(entries, "misc.give_patchouli_book", MiscConfig.GIVE_PATCHOULI_BOOK, session));
-        }
         world.add(serverDouble(entries, "misc.shrine_lamp_effect_cost", MiscConfig.SHRINE_LAMP_EFFECT_COST, 0, Double.MAX_VALUE, session));
         world.add(serverDouble(entries, "misc.shrine_lamp_max_storage", MiscConfig.SHRINE_LAMP_MAX_STORAGE, 0, Double.MAX_VALUE, session));
         world.add(serverInt(entries, "misc.shrine_lamp_max_range", MiscConfig.SHRINE_LAMP_MAX_RANGE, 0, Integer.MAX_VALUE, session));

@@ -1,23 +1,14 @@
 package com.github.tartaricacid.touhoulittlemaid.datagen.tag;
 
-import com.github.tartaricacid.touhoulittlemaid.init.InitItems;
 import com.github.tartaricacid.touhoulittlemaid.util.IdentifierUtil;
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
-import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
-import org.jetbrains.annotations.NotNull;
 
-import java.util.concurrent.CompletableFuture;
 
-public class TagItem extends FabricTagsProvider.ItemTagsProvider {
+public class TagItem {
     /**
      * 能够附魔御币专属附魔的物品
      */
@@ -68,10 +59,6 @@ public class TagItem extends FabricTagsProvider.ItemTagsProvider {
      */
     public static final TagKey<Item> MAID_BED = createTagKey("maid_bed");
 
-    public TagItem(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> completableFuture) {
-        super(output, completableFuture);
-    }
-
     public static TagKey<Item> createTagKey(String name) {
         return TagKey.create(Registries.ITEM, IdentifierUtil.modLoc(name));
     }
@@ -82,64 +69,5 @@ public class TagItem extends FabricTagsProvider.ItemTagsProvider {
 
     public static ResourceKey<Item> createResourceKey(Identifier resourceLocation) {
         return ResourceKey.create(Registries.ITEM, resourceLocation);
-    }
-
-    @Override
-    protected void addTags(HolderLookup.@NotNull Provider provider) {
-        this.valueLookupBuilder(GOHEI_ENCHANTABLE).add(InitItems.HAKUREI_GOHEI);
-        this.valueLookupBuilder(GOHEI_ENCHANTABLE).add(InitItems.SANAE_GOHEI);
-
-        this.valueLookupBuilder(ItemTags.DURABILITY_ENCHANTABLE).add(InitItems.HAKUREI_GOHEI)
-                .add(InitItems.SANAE_GOHEI)
-                .add(InitItems.ULTRAMARINE_ORB_ELIXIR)
-                .add(InitItems.EXPLOSION_PROTECT_BAUBLE)
-                .add(InitItems.FIRE_PROTECT_BAUBLE)
-                .add(InitItems.PROJECTILE_PROTECT_BAUBLE)
-                .add(InitItems.MAGIC_PROTECT_BAUBLE)
-                .add(InitItems.FALL_PROTECT_BAUBLE)
-                .add(InitItems.DROWN_PROTECT_BAUBLE)
-                .add(InitItems.NIMBLE_FABRIC);
-
-        this.valueLookupBuilder(MAID_PLANTABLE_SEEDS)
-                .forceAddTag(ItemTags.VILLAGER_PLANTABLE_SEEDS)
-                .forceAddTag(ConventionalItemTags.SEEDS)
-                .addOptionalTag(createTagKey(Identifier.parse("kaleidoscope_cookery:cookery_mod_seeds")));
-        this.valueLookupBuilder(MAID_PLANTABLE_SEEDS).add(Items.NETHER_WART);
-
-        this.addCakeItems(MAID_TAMED_ITEM);
-        this.addCakeItems(MAID_TEMPTATION_ITEM);
-
-        this.valueLookupBuilder(MAID_MENDING_BLOCKLIST_ITEM).add(InitItems.ULTRAMARINE_ORB_ELIXIR);
-        this.valueLookupBuilder(MAID_VANISHING_BLOCKLIST_ITEM).add(InitItems.ULTRAMARINE_ORB_ELIXIR);
-
-        // 森罗物语辣椒
-        this.builder(MAID_EAT_BLOCKLIST_ITEM)
-                .addOptional(createResourceKey(Identifier.parse("kaleidoscope_cookery:red_chili")))
-                .addOptional(createResourceKey(Identifier.parse("kaleidoscope_cookery:green_chili")));
-
-        this.valueLookupBuilder(MAID_BED)
-                .add(InitItems.PINK_MAID_BED)
-                .add(InitItems.WHITE_MAID_BED)
-                .add(InitItems.BLACK_MAID_BED)
-                .add(InitItems.YELLOW_MAID_BED)
-                .add(InitItems.BLUE_MAID_BED)
-                .add(InitItems.GREEN_MAID_BED)
-                .add(InitItems.PURPLE_MAID_BED);
-    }
-
-    private void addCakeItems(TagKey<Item> tagKey) {
-        this.valueLookupBuilder(tagKey)
-                .add(Items.CAKE)
-                .addOptionalTag(createTagKey(Identifier.parse("forge:cakes")))
-                .addOptionalTag(createTagKey(Identifier.parse("c:cakes")))
-                .addOptionalTag(createTagKey(Identifier.parse("jmc:cakes")));
-        this.builder(tagKey)
-                .addOptional(createResourceKey(Identifier.parse("kawaiidishes:cheese_cake")))
-                .addOptional(createResourceKey(Identifier.parse("kawaiidishes:honey_cheese_cake")))
-                .addOptional(createResourceKey(Identifier.parse("kawaiidishes:chocolate_cheese_cake")))
-                .addOptional(createResourceKey(Identifier.parse("kawaiidishes:piece_of_cake")))
-                .addOptional(createResourceKey(Identifier.parse("kawaiidishes:piece_of_cheesecake")))
-                .addOptional(createResourceKey(Identifier.parse("kawaiidishes:piece_of_chocolate_cheesecake")))
-                .addOptional(createResourceKey(Identifier.parse("kawaiidishes:piece_of_honey_cheesecake")));
     }
 }

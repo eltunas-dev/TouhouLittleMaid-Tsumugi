@@ -1,6 +1,5 @@
 package com.github.tartaricacid.touhoulittlemaid.init.registry;
 
-import com.github.tartaricacid.touhoulittlemaid.compat.patchouli.PatchouliCompat;
 import com.github.tartaricacid.touhoulittlemaid.compat.refurbishedfurniture.RefurbishedFurnitureCompat;
 import net.fabricmc.loader.api.FabricLoader;
 
@@ -18,7 +17,6 @@ public final class CompatRegistry {
     public static final String REFURBISHED_FURNITURE = RefurbishedFurnitureCompat.MOD_ID;
 
     public static void onEnqueue() {
-        checkModLoad(PATCHOULI, PatchouliCompat::init);
         // checkModLoad(SBACKPACK, SBackpackCompat::init);
         // checkModLoad(TRINKETS, CuriosCompat::init);
         checkModLoad(REFURBISHED_FURNITURE, RefurbishedFurnitureCompat::init);

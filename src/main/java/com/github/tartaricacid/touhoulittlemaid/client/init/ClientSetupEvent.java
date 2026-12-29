@@ -7,12 +7,8 @@ import com.github.tartaricacid.touhoulittlemaid.client.overlay.MaidTipsOverlay;
 import com.github.tartaricacid.touhoulittlemaid.client.overlay.ShowPowerOverlay;
 import com.github.tartaricacid.touhoulittlemaid.client.overlay.TrackerMarkerOverlay;
 import com.github.tartaricacid.touhoulittlemaid.compat.embeddium.EmbeddiumCompat;
-import com.github.tartaricacid.touhoulittlemaid.compat.immersivemelodies.client.ImmersiveMelodiesCompat;
 import com.github.tartaricacid.touhoulittlemaid.compat.iris.IrisCompat;
 import com.github.tartaricacid.touhoulittlemaid.compat.oculus.OculusCompat;
-import com.github.tartaricacid.touhoulittlemaid.compat.patpat.PatPatCompat;
-import com.github.tartaricacid.touhoulittlemaid.compat.ponder.PonderCompat;
-import com.github.tartaricacid.touhoulittlemaid.compat.simplehats.SimpleHatsCompat;
 import com.github.tartaricacid.touhoulittlemaid.compat.sodium.SodiumCompat;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
@@ -27,14 +23,10 @@ public class ClientSetupEvent {
         KeyMappingRegister.onRegisterKeyMappings();
 
         // 客户端兼容
-        SimpleHatsCompat.init();
-        ImmersiveMelodiesCompat.init();
         SodiumCompat.init();
         EmbeddiumCompat.init();
         IrisCompat.init();
         OculusCompat.init();
-        PatPatCompat.init();
-        PonderCompat.register();
     }
 
     public static void onRegisterGuiLayers() {
